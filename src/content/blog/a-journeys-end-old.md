@@ -1,16 +1,19 @@
 ---
 title: A journey's end
 description: As I walked through the lush green valleys, it suddenly dawned on me how drastically different my life was going to be. Only a few months ago, I was…
-publishedAt: 2024-06-18T11:24:56.000Z
-updatedAt: 2026-01-13T18:06:15.000Z
+updatedDate: 2026-01-13T18:06:15.000Z
 draft: true
-featured: false
 tags:
   - ea
   - sanctuary
-featureImage: /content/images/2024/06/1995520_20240619131231_1.png
-ghostId: 66716e885594667871a154a9
-ghostUuid: 40149602-11de-4172-8581-a1caca068a04
+hero:
+  image: ../../assets/blog/a-journeys-end-old/hero.png
+  alt: A cloaked character looking across a mountain lake in Pax Dei.
+  credit:
+    kind: screenshot
+    creator: Sayak Mukhopadhyay
+    provider: Pax Dei
+    providerUrl: https://playpaxdei.com/
 ---
 
 As I walked through the lush green valleys, it suddenly dawned on me how drastically different my life was going to be. Only a few months ago, I was invincible and highly trusted and now, I am an outcast on the run, spending months on foot to ensure that I have erased all my tracks. I was forced to stay away from villages, towns and cities and away from well-trodden roads, lest I was discovered or reported by those chasing me.

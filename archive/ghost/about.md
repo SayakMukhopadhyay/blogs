@@ -1,11 +1,8 @@
 ---
 title: About this site
-description: Garud Karmadei is an independent publication launched in June 2024 by Garud Karmadei. If you subscribe today, you'll get full access to the website as well…
-updatedAt: 2024-06-18T11:27:00.000Z
-draft: true
-showTitleAndFeatureImage: true
-ghostId: 66716e895594667871a154ab
-ghostUuid: 46a405d0-13fa-47ea-8374-ef92179b4127
+archived: true
+reason: Obsolete Ghost-generated membership and newsletter page.
+sourceUpdatedAt: 2024-06-18T11:27:00.000Z
 ---
 
 Garud Karmadei is an independent publication launched in June 2024 by Garud Karmadei. If you subscribe today, you'll get full access to the website as well as email newsletters about new content when it's available. Your subscription makes this site possible, and allows Garud Karmadei to continue to exist. Thank you!

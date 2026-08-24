@@ -1,14 +1,18 @@
 ---
 title: A journey's end
 description: As I walked through the lush green valleys, it suddenly dawned on me how drastically different my life would be. Only a few months ago, I was well respected…
-publishedAt: 2026-01-13T17:54:11.000Z
-updatedAt: 2026-01-13T18:06:28.000Z
+pubDate: 2026-01-13T17:54:11.000Z
+updatedDate: 2026-01-13T18:06:28.000Z
 draft: false
-featured: false
 tags: []
-featureImage: /content/images/2026/01/Screenshot_48.png
-ghostId: 69667a295594667871a156c2
-ghostUuid: 2cfedbbf-36d8-49a4-8827-981c90bd80a1
+hero:
+  image: ../../assets/blog/a-journeys-end/hero.png
+  alt: A fortified lakeside settlement surrounded by forest in Pax Dei.
+  credit:
+    kind: screenshot
+    creator: Sayak Mukhopadhyay
+    provider: Pax Dei
+    providerUrl: https://playpaxdei.com/
 ---
 
 As I walked through the lush green valleys, it suddenly dawned on me how drastically different my life would be. Only a few months ago, I was well respected and highly trusted; now I am an outcast on the run, spending months on foot to erase all my tracks. I was forced to stay away from villages, towns and cities and away from well-trodden roads, lest I be discovered or reported by those chasing me.
