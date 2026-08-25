@@ -8,7 +8,7 @@ Authoritative source monorepo for the three Astro sites:
 
 The applications share build-time, server-rendered Astro code through the private `@blogs/blog-theme` workspace. GitHub Actions builds each application once, sends its immutable artifact to the corresponding destination repository, and deploys it there with GitHub Pages. Generated output is never committed.
 
-See [GitHub Pages deployment](docs/deployment.md) for the publishing architecture, GitHub App permissions, repository configuration, and destination contract.
+See [GitHub Pages deployment](docs/deployment.md) for the publishing architecture, fine-grained personal access token permissions, repository configuration, and destination contract.
 
 ## Local development
 

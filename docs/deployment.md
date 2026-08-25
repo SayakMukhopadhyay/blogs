@@ -16,15 +16,15 @@ This repository is the authoritative source for three independently deployed Git
 
 `.github/workflows/publish.yml` runs for pushes to `main` and for manual runs selected on `main`. Its build matrix installs the root lockfile, validates and builds each application through npm's workspace selector, and uploads each generated `dist` directory as a seven-day immutable workflow artifact. Each application's production output is built exactly once per run.
 
-The dispatch matrix starts only after the complete build matrix succeeds. Each dispatch job mints a short-lived GitHub App token scoped to one destination repository and sends a `deploy-pages` repository-dispatch event containing the source repository, workflow run ID, commit SHA, application name, and artifact name. It does not check out, modify, commit to, or push to a destination repository.
+The dispatch matrix starts only after the complete build matrix succeeds. Each dispatch job uses the `BLOGS_PUBLISHER_TOKEN` fine-grained personal access token to send a `deploy-pages` repository-dispatch event containing the source repository, workflow run ID, commit SHA, application name, and artifact name. It does not check out, modify, commit to, or push to a destination repository.
 
-Each destination workflow validates the fixed source repository, application name, and artifact name. It creates a separate short-lived GitHub App token scoped to the `blogs` source repository with Actions read permission, downloads the artifact from the exact source workflow run, validates the output, repackages it with `actions/upload-pages-artifact`, and deploys it with `actions/deploy-pages`.
+Each destination workflow validates the fixed source repository, application name, and artifact name. It uses the same fine-grained personal access token to download the artifact from the exact source workflow run, validates the output, repackages it with `actions/upload-pages-artifact`, and deploys it with `actions/deploy-pages`.
 
 Production source runs are serialized without cancellation. Destination deployments are also serialized independently. The three deployments cannot form a distributed transaction, so a destination-specific authentication, repository, or Pages failure can still leave a partial release; rerun the failed destination workflow with the same source run ID after resolving the failure.
 
-## GitHub App
+## Fine-grained personal access token
 
-Create a private GitHub App, such as `blogs-publisher`, and install it on exactly these selected repositories:
+Create one fine-grained personal access token owned by `SayakMukhopadhyay` and grant it access to exactly these selected repositories:
 
 - `SayakMukhopadhyay/blogs`
 - `SayakMukhopadhyay/sayakm-me`
@@ -37,18 +37,29 @@ Grant only these repository permissions:
 - Actions: read
 - Contents: read and write
 
-Contents write is required only for the source workflow to create repository-dispatch events in the destinations. Actions read is required only for destination workflows to download artifacts from the source repository. Each workflow explicitly narrows its installation token to the single repository and permission required for that step.
+Contents write is required for the source workflow to create repository-dispatch events in the destinations. Actions read is required for destination workflows to download artifacts from the private source repository. Fine-grained personal access token permissions apply uniformly to every selected repository, so the token has both permissions on all four repositories even though each workflow uses only the capability it needs.
 
-The App does not need Administration, Pages, or Workflows permission and does not need webhook subscriptions. In particular, withholding Workflows permission prevents it from modifying files under `.github/workflows/`.
+The token does not need Administration, Pages, or Workflows permission. Use an expiration date and rotate the token before it expires. Do not use a classic personal access token with the broad `repo` scope.
 
-Configure the following setting in the `blogs` repository and in each of the three destination repositories:
+Configure the following Actions secret in the `blogs` repository and in each of the three destination repositories:
 
-| GitHub setting              | Name                          | Value                                              |
-| --------------------------- | ----------------------------- | -------------------------------------------------- |
-| Actions repository variable | `BLOGS_PUBLISHER_CLIENT_ID`   | The GitHub App client ID                           |
-| Actions repository secret   | `BLOGS_PUBLISHER_PRIVATE_KEY` | The complete PEM private key generated for the App |
+| GitHub setting            | Name                    | Value                                  |
+| ------------------------- | ----------------------- | -------------------------------------- |
+| Actions repository secret | `BLOGS_PUBLISHER_TOKEN` | The fine-grained personal access token |
 
-GitHub personal accounts do not provide organization-level Actions secrets across these repositories, so the App credentials must be configured in all four repositories. Never include an installation token or private key in the repository-dispatch payload.
+GitHub personal accounts do not provide organization-level Actions secrets across these repositories, so the same token must be configured as a repository secret in all four repositories. Never include the token in the repository-dispatch payload.
+
+## Initial GitHub setup
+
+1. Create `SayakMukhopadhyay/blogs` as a private repository without initializing it with generated files.
+2. Ensure the three destination repositories exist and are public: `sayakm-me`, `cmdrgarud-blog`, and `garudkarmadei-blog`.
+3. Generate the fine-grained personal access token only after all four repositories exist so they can be selected explicitly. Set `Actions` to read-only and `Contents` to read and write.
+4. Add the token to all four repositories under **Settings > Secrets and variables > Actions > New repository secret**, using the exact name `BLOGS_PUBLISHER_TOKEN`.
+5. Push the three destination repositories before the source repository so their `repository_dispatch` workflows are available when the first source build completes.
+6. In each destination repository, open **Settings > Pages** and select **GitHub Actions** as the publishing source.
+7. Configure each destination's custom domain according to the mapping above. Preserve the full `.me` and `.blog` domains.
+8. Add the private source repository as the `origin` remote for this monorepo and push `main`. The first push builds all three applications, uploads their artifacts, dispatches all three destinations, and starts their Pages deployments.
+9. Verify the source `Publish sites` workflow and each destination `Deploy to GitHub Pages` workflow in the Actions tab. A destination can be retried manually with the successful source workflow run ID while its artifact is retained.
 
 ## Destination repository contract
 
@@ -59,14 +70,13 @@ The destination deployment workflow listens for its validated `deploy-pages` rep
 It uses these GitHub-maintained actions:
 
 ```yaml
-- uses: actions/create-github-app-token@v3
 - uses: actions/download-artifact@v8
 - uses: actions/configure-pages@v6
 - uses: actions/upload-pages-artifact@v5
 - uses: actions/deploy-pages@v5
 ```
 
-The deployment job grants its automatic `GITHUB_TOKEN` only `pages: write` and `id-token: write` in addition to read-only contents. Cross-repository artifact access uses the separately scoped GitHub App installation token.
+The deployment job grants its automatic `GITHUB_TOKEN` only `pages: write` and `id-token: write` in addition to read-only contents. Cross-repository artifact access uses `BLOGS_PUBLISHER_TOKEN`; the personal access token does not perform the Pages deployment itself.
 
 In each destination's Pages settings, select **GitHub Actions** as the publishing source and preserve the exact custom domain shown in the mapping table. With an Actions publishing source, GitHub stores the custom domain in repository Pages settings; a committed `CNAME` file is not required.
 
@@ -77,4 +87,4 @@ In each destination's Pages settings, select **GitHub Actions** as the publishin
 - A destination deployment failure leaves the previous Pages release active.
 - To retry during the retention window, manually run the destination workflow with the source workflow run ID and optional source commit SHA.
 - After artifact expiry, rerun the source publishing workflow to create fresh artifacts and dispatch all three destinations.
-- Pull-request validation has no event path to the App credentials.
+- Pull-request validation has no event path to `BLOGS_PUBLISHER_TOKEN`.

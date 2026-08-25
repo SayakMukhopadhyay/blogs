@@ -84,16 +84,6 @@ jobs:
             destination: sayakm-me
 
     steps:
-      - name: Create destination token
-        id: app-token
-        uses: actions/create-github-app-token@v3
-        with:
-          client-id: ${{ vars.BLOGS_PUBLISHER_CLIENT_ID }}
-          private-key: ${{ secrets.BLOGS_PUBLISHER_PRIVATE_KEY }}
-          owner: SayakMukhopadhyay
-          repositories: ${{ matrix.destination }}
-          permission-contents: write
-
       - name: Dispatch destination deployment
         uses: actions/github-script@v9
         env:
@@ -104,7 +94,7 @@ jobs:
           SOURCE_RUN_ID: ${{ github.run_id }}
           SOURCE_SHA: ${{ github.sha }}
         with:
-          github-token: ${{ steps.app-token.outputs.token }}
+          github-token: ${{ secrets.BLOGS_PUBLISHER_TOKEN }}
           retries: 3
           script: |
             await github.rest.repos.createDispatchEvent({

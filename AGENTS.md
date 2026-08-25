@@ -24,4 +24,4 @@ Update the root `ASSET-CREDITS.md` whenever image media is added, replaced, or r
 
 ## Deployment
 
-Source publishing must build and validate every application before dispatching any destination. A least-privilege GitHub App may dispatch destination workflows and read source artifacts, but cannot modify workflows. Destination repositories download the fixed artifact for their site, repackage it as a Pages artifact, and deploy it through official GitHub Pages actions without committing generated files.
+Source publishing must build and validate every application before dispatching any destination. Cross-repository dispatch and artifact access use the fine-grained personal access token stored as the `BLOGS_PUBLISHER_TOKEN` Actions secret. Destination repositories download the fixed artifact for their site, repackage it as a Pages artifact, and deploy it through official GitHub Pages actions without committing generated files.
