@@ -2,11 +2,9 @@
 
 The software and written-content licenses in this repository do not relicense third-party material or media.
 
-## Unsplash photographs
+## Asset records
 
-The site contains ten photographs obtained from Unsplash: the site cover, seven post feature images, and two images on the Uses page. They are credited in the corresponding site configuration or Markdown frontmatter to Josh Redd, Tandem X Visuals, Patrick Fore, Growtika, rupixen, Ferdinand Stöhr, orva studio, Shahadat Rahman, Daniel Eliashevskyi, and Christin Hume.
-
-Those photographs remain subject to the [Unsplash License](https://unsplash.com/license). The stored attribution metadata identifies each creator, creator profile, original photo page, and downloaded source URL where verified.
+The repository's maintained inventory of third-party and separately licensed media, including creator and source links, is in [ASSET-CREDITS.md](ASSET-CREDITS.md). Unsplash photographs remain subject to the [Unsplash License](https://unsplash.com/license).
 
 ## Other media
 
