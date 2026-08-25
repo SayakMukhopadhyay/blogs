@@ -4,7 +4,7 @@ This is the maintained provenance inventory for original artwork, game screensho
 
 | Local asset | Creator | Kind and source |
 | --- | --- | --- |
-| `src/assets/site/garud-karmadei-emblem.png` | Sayak Mukhopadhyay | Original artwork |
+| `src/assets/site/logo.png` | Sayak Mukhopadhyay | Original artwork |
 | `src/assets/site/cover.png` | Sayak Mukhopadhyay | Screenshot captured in [*Pax Dei*](https://playpaxdei.com/) |
 | `src/assets/site/author.png` | Sayak Mukhopadhyay | Screenshot captured in [*Pax Dei*](https://playpaxdei.com/) |
 | `src/assets/blog/a-journeys-end/hero.png` | Sayak Mukhopadhyay | Screenshot captured in [*Pax Dei*](https://playpaxdei.com/) |

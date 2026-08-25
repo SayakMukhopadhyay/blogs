@@ -4,13 +4,15 @@ The software and written-content licenses in this repository do not relicense th
 
 ## Asset records
 
-The repository's maintained inventory of screenshots, original artwork, and separately licensed media is in [ASSET-CREDITS.md](ASSET-CREDITS.md).
+The repository's maintained inventory of screenshots, original artwork, and separately licensed media is in [ASSET-CREDITS.md](ASSET-CREDITS.md). The inventory documents provenance and attribution; it does not grant additional rights to an asset. The corresponding site configuration or Markdown frontmatter preserves visible creator credits where applicable.
 
-## Media and game material
+## Media ownership
 
-Screenshots captured in *Pax Dei* are excluded from the MIT and Creative Commons licenses. They contain game assets and other material owned by third parties, and their inclusion does not grant rights in the underlying game, trademarks, or depicted works.
+Logos, branding, profile images, original artwork, and other media are not covered by the MIT or Creative Commons licenses. Where Sayak Mukhopadhyay owns the applicable rights, all rights are reserved.
 
-Original artwork, logos, branding, profile images, and other media are not covered by the MIT or Creative Commons licenses. Where Sayak Mukhopadhyay owns the applicable rights, all rights are reserved.
+## Third-party material and trademarks
+
+Screenshots and imagery depicting *Pax Dei* contain or may contain game assets and other material owned by third parties. Their inclusion does not grant additional rights in the underlying game, trademarks, or other depicted works.
 
 All product names, trademarks, and registered trademarks remain the property of their respective owners.
 
