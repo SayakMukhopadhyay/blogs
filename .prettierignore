@@ -1,0 +1,11 @@
+# Generated files and installed dependencies
+**/.astro/
+**/dist/
+**/node_modules/
+
+# Preserve canonical licence text verbatim
+LICENSE-*.md
+
+# Migrated prose is reviewed content, not source-code formatting input
+apps/*/src/content/blog/**/*.md
+apps/*/src/pages/**/*.md

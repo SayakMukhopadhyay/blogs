@@ -23,6 +23,17 @@ Replace the workspace name with `cmdrgarud-blog` or `garudkarmadei-blog` as need
 
 Run all diagnostics or production builds with `npm run check` and `npm run build`. The application manifests retain their exact Astro dependency contracts, while the repository root owns the single npm lockfile.
 
+Run the repository-wide code-quality tools from the root:
+
+```console
+npm run lint
+npm run lint:fix
+npm run format:check
+npm run format
+```
+
+ESLint checks JavaScript, TypeScript, and Astro components. Prettier formats the repository's code and configuration files with the Astro plugin. Migrated blog posts and standalone Markdown pages are intentionally excluded so formatting cannot rewrite published prose.
+
 ## Licensing
 
 - Shared and application software is available under the [MIT License](LICENSE-CODE.md).

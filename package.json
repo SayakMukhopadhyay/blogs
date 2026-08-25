@@ -8,16 +8,30 @@
     "packages/*"
   ],
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=26.3.0"
   },
   "scripts": {
     "build": "npm run build --workspaces --if-present",
     "check": "npm run check --workspaces --if-present",
+    "lint": "eslint . --cache",
+    "lint:fix": "eslint . --cache --fix",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
     "build:sayakm-me": "npm run build --workspace=sayakm-me",
     "build:cmdrgarud-blog": "npm run build --workspace=cmdrgarud-blog",
     "build:garudkarmadei-blog": "npm run build --workspace=garudkarmadei-blog"
   },
   "allowScripts": {
     "esbuild": true
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.9.1",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-astro": "3.1.0",
+    "globals": "17.11.0",
+    "prettier": "3.9.6",
+    "prettier-plugin-astro": "0.14.1",
+    "typescript-eslint": "8.68.0"
   }
 }
