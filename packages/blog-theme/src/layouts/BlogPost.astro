@@ -6,9 +6,42 @@ import FeatureImage from '../components/FeatureImage.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import { createRoutes } from '../lib/routes';
 type Props = CollectionEntry<'blog'>['data'] & { siteConfig: SiteConfig };
-const { siteConfig, title, description, pubDate, updatedDate, tags, hero } = Astro.props;
+const { siteConfig, title, description, pubDate, updatedDate, tags, hero } =
+  Astro.props;
 if (!pubDate) throw new Error(`Published post ${title} has no pubDate`);
 const showUpdated = updatedDate && updatedDate.getTime() !== pubDate.getTime();
 const { tagLabel, tagPath } = createRoutes(siteConfig);
 ---
-<BaseLayout siteConfig={siteConfig} title={title} description={description} image={hero?.image} type="article" pubDate={pubDate} updatedDate={showUpdated ? updatedDate : undefined}><article class="article"><header class="article-header"><FormattedDate siteConfig={siteConfig} date={pubDate} />{showUpdated && <p class="updated-date">Updated <FormattedDate siteConfig={siteConfig} date={updatedDate} /></p>}<h1>{title}</h1>{tags.length > 0 && <ul class="tag-list" aria-label="Tags">{tags.map((tag) => <li><a href={tagPath(tag)}>#{tagLabel(tag)}</a></li>)}</ul>}</header>{hero && <FeatureImage hero={hero} />}<div class="prose"><slot /></div></article></BaseLayout>
+
+<BaseLayout
+  siteConfig={siteConfig}
+  title={title}
+  description={description}
+  image={hero?.image}
+  type="article"
+  pubDate={pubDate}
+  updatedDate={showUpdated ? updatedDate : undefined}
+  ><article class="article">
+    <header class="article-header">
+      <FormattedDate siteConfig={siteConfig} date={pubDate} />{
+        showUpdated && (
+          <p class="updated-date">
+            Updated <FormattedDate siteConfig={siteConfig} date={updatedDate} />
+          </p>
+        )
+      }<h1>{title}</h1>{
+        tags.length > 0 && (
+          <ul class="tag-list" aria-label="Tags">
+            {tags.map((tag) => (
+              <li>
+                <a href={tagPath(tag)}>#{tagLabel(tag)}</a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </header>{hero && <FeatureImage hero={hero} />}<div class="prose">
+      <slot />
+    </div>
+  </article></BaseLayout
+>

@@ -1,6 +1,19 @@
 ---
 import type { SiteConfig } from '../config/types';
-interface Props { siteConfig: SiteConfig; date: Date; }
+interface Props {
+  siteConfig: SiteConfig;
+  date: Date;
+}
 const { siteConfig, date } = Astro.props;
 ---
-<time datetime={date.toISOString()}>{date.toLocaleDateString(siteConfig.locale, { year: 'numeric', month: 'long', day: 'numeric', timeZone: siteConfig.timezone })}</time>
+
+<time datetime={date.toISOString()}
+  >{
+    date.toLocaleDateString(siteConfig.locale, {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      timeZone: siteConfig.timezone,
+    })
+  }</time
+>

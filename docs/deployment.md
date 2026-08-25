@@ -2,10 +2,10 @@
 
 This repository is the authoritative source for three independently deployed GitHub Pages sites:
 
-| Source application | Destination repository | Artifact | Custom domain |
-| --- | --- | --- | --- |
-| `apps/sayakm-me` | `SayakMukhopadhyay/sayakm-me` | `site-sayakm-me` | `sayakm.me` |
-| `apps/cmdrgarud-blog` | `SayakMukhopadhyay/cmdrgarud-blog` | `site-cmdrgarud-blog` | `cmdrgarud.blog` |
+| Source application        | Destination repository                 | Artifact                  | Custom domain        |
+| ------------------------- | -------------------------------------- | ------------------------- | -------------------- |
+| `apps/sayakm-me`          | `SayakMukhopadhyay/sayakm-me`          | `site-sayakm-me`          | `sayakm.me`          |
+| `apps/cmdrgarud-blog`     | `SayakMukhopadhyay/cmdrgarud-blog`     | `site-cmdrgarud-blog`     | `cmdrgarud.blog`     |
 | `apps/garudkarmadei-blog` | `SayakMukhopadhyay/garudkarmadei-blog` | `site-garudkarmadei-blog` | `garudkarmadei.blog` |
 
 `me` and `blog` are top-level domains. They are part of the application and repository identities, not removable descriptive suffixes. All three Astro applications build for the root of their custom domain, without a repository-name base path.
@@ -43,10 +43,10 @@ The App does not need Administration, Pages, or Workflows permission and does no
 
 Configure the following setting in the `blogs` repository and in each of the three destination repositories:
 
-| GitHub setting | Name | Value |
-| --- | --- | --- |
-| Actions repository variable | `BLOGS_PUBLISHER_CLIENT_ID` | The GitHub App client ID |
-| Actions repository secret | `BLOGS_PUBLISHER_PRIVATE_KEY` | The complete PEM private key generated for the App |
+| GitHub setting              | Name                          | Value                                              |
+| --------------------------- | ----------------------------- | -------------------------------------------------- |
+| Actions repository variable | `BLOGS_PUBLISHER_CLIENT_ID`   | The GitHub App client ID                           |
+| Actions repository secret   | `BLOGS_PUBLISHER_PRIVATE_KEY` | The complete PEM private key generated for the App |
 
 GitHub personal accounts do not provide organization-level Actions secrets across these repositories, so the App credentials must be configured in all four repositories. Never include an installation token or private key in the repository-dispatch payload.
 

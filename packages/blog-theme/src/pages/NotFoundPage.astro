@@ -1,10 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import type { SiteConfig } from '../config/types';
-interface Props { siteConfig: SiteConfig; }
+interface Props {
+  siteConfig: SiteConfig;
+}
 const { siteConfig } = Astro.props;
 ---
-<BaseLayout siteConfig={siteConfig} title="Page not found" description="The requested page could not be found." canonicalPath="/404.html">
+
+<BaseLayout
+  siteConfig={siteConfig}
+  title="Page not found"
+  description="The requested page could not be found."
+  canonicalPath="/404.html"
+>
   <section class="not-found">
     <p class="eyebrow">404</p>
     <h1>Page not found</h1>

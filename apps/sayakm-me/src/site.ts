@@ -5,14 +5,14 @@ import authorImage from './assets/site/author.png';
 
 export const siteConfig: SiteConfig = {
   title: "Sayak's Blog",
-  description: "Overengineering everything",
-  locale: "en",
-  timezone: "Asia/Kolkata",
-  accentColor: "#e3c859",
+  description: 'Overengineering everything',
+  locale: 'en',
+  timezone: 'Asia/Kolkata',
+  accentColor: '#e3c859',
   logo: logoImage,
   cover: {
     image: coverImage,
-    alt: "Close-up view of the gears inside an antique watch.",
+    alt: 'Close-up view of the gears inside an antique watch.',
     credit: {
       kind: 'photo',
       creator: 'Josh Redd',
@@ -20,59 +20,59 @@ export const siteConfig: SiteConfig = {
       provider: 'Unsplash',
       providerUrl: 'https://unsplash.com/',
       sourcePageUrl: 'https://unsplash.com/photos/zBtM8P2OaeA',
-      licenseUrl: 'https://unsplash.com/license'
-    }
+      licenseUrl: 'https://unsplash.com/license',
+    },
   },
   author: {
-    name: "Sayak Mukhopadhyay",
-    slug: "sayak",
-    bio: "Developer, engineer, running after the next shiny piece of technology",
-    location: "Kolkata, India",
+    name: 'Sayak Mukhopadhyay',
+    slug: 'sayak',
+    bio: 'Developer, engineer, running after the next shiny piece of technology',
+    location: 'Kolkata, India',
     profileImage: authorImage,
-    profileAlt: "Sayak Mukhopadhyay",
+    profileAlt: 'Sayak Mukhopadhyay',
     profileCredit: {
       kind: 'photo',
-      creator: 'Sayak Mukhopadhyay'
+      creator: 'Sayak Mukhopadhyay',
     },
-    website: null
+    website: null,
   },
   navigation: [
     {
-      "label": "Home",
-      "href": "/"
+      label: 'Home',
+      href: '/',
     },
     {
-      "label": "Uses",
-      "href": "/uses/"
+      label: 'Uses',
+      href: '/uses/',
     },
     {
-      "label": "About Me",
-      "href": "/about-me/"
+      label: 'About Me',
+      href: '/about-me/',
     },
     {
-      "label": "GitHub",
-      "href": "https://github.com/SayakMukhopadhyay"
+      label: 'GitHub',
+      href: 'https://github.com/SayakMukhopadhyay',
     },
     {
-      "label": "LinkedIn",
-      "href": "https://www.linkedin.com/in/sayak-mukhopadhyay-90852790/"
-    }
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/sayak-mukhopadhyay-90852790/',
+    },
   ],
   tagLabels: {
-    "blender": "Blender",
-    "elite-dangerous": "Elite Dangerous",
-    "gaea": "Gaea",
-    "gamedev": "GameDev",
-    "getting-started": "Getting Started",
-    "ghost-tag": "Ghost",
-    "javascript": "JavaScript",
-    "kubernetes": "Kubernetes",
-    "news": "News",
-    "programming": "Programming",
-    "rant": "Rant",
-    "security": "Security",
-    "sysadmin": "Sysadmin",
-    "typescript": "TypeScript",
-    "unreal-engine": "Unreal Engine"
-  }
+    blender: 'Blender',
+    'elite-dangerous': 'Elite Dangerous',
+    gaea: 'Gaea',
+    gamedev: 'GameDev',
+    'getting-started': 'Getting Started',
+    'ghost-tag': 'Ghost',
+    javascript: 'JavaScript',
+    kubernetes: 'Kubernetes',
+    news: 'News',
+    programming: 'Programming',
+    rant: 'Rant',
+    security: 'Security',
+    sysadmin: 'Sysadmin',
+    typescript: 'TypeScript',
+    'unreal-engine': 'Unreal Engine',
+  },
 };

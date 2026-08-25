@@ -4,10 +4,47 @@ import type { CollectionEntry } from 'astro:content';
 import type { SiteConfig } from '../config/types';
 import FormattedDate from './FormattedDate.astro';
 import { createRoutes } from '../lib/routes';
-interface Props { siteConfig: SiteConfig; post: CollectionEntry<'blog'>; }
+interface Props {
+  siteConfig: SiteConfig;
+  post: CollectionEntry<'blog'>;
+}
 const { siteConfig, post } = Astro.props;
 const { title, description, pubDate, tags, hero } = post.data;
 const { postPath, tagLabel, tagPath } = createRoutes(siteConfig);
 if (!pubDate) throw new Error(`Published post ${post.id} has no pubDate`);
 ---
-<article class="post-card">{hero && <a class="post-card-image" href={postPath(post.id)} tabindex="-1" aria-hidden="true"><Image src={hero.image} alt="" widths={[320, 480]} sizes="208px" loading="lazy" /></a>}<div><FormattedDate siteConfig={siteConfig} date={pubDate} /><h2><a href={postPath(post.id)}>{title}</a></h2>{description && <p>{description}</p>}{tags.length > 0 && <ul class="tag-list" aria-label="Tags">{tags.map((tag) => <li><a href={tagPath(tag)}>#{tagLabel(tag)}</a></li>)}</ul>}</div></article>
+
+<article class="post-card">
+  {
+    hero && (
+      <a
+        class="post-card-image"
+        href={postPath(post.id)}
+        tabindex="-1"
+        aria-hidden="true"
+      >
+        <Image
+          src={hero.image}
+          alt=""
+          widths={[320, 480]}
+          sizes="208px"
+          loading="lazy"
+        />
+      </a>
+    )
+  }<div>
+    <FormattedDate siteConfig={siteConfig} date={pubDate} /><h2>
+      <a href={postPath(post.id)}>{title}</a>
+    </h2>{description && <p>{description}</p>}{
+      tags.length > 0 && (
+        <ul class="tag-list" aria-label="Tags">
+          {tags.map((tag) => (
+            <li>
+              <a href={tagPath(tag)}>#{tagLabel(tag)}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</article>

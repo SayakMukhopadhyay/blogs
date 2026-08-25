@@ -4,46 +4,46 @@ import coverImage from './assets/site/cover.png';
 import authorImage from './assets/site/author.png';
 
 export const siteConfig: SiteConfig = {
-  title: "Garud Karmadei",
-  description: "The diary of Garud",
-  locale: "en",
-  timezone: "Asia/Kolkata",
-  accentColor: "#22ff4d",
+  title: 'Garud Karmadei',
+  description: 'The diary of Garud',
+  locale: 'en',
+  timezone: 'Asia/Kolkata',
+  accentColor: '#22ff4d',
   logo: logoImage,
   cover: {
     image: coverImage,
-    alt: "A character overlooking a lakeside settlement in Pax Dei.",
+    alt: 'A character overlooking a lakeside settlement in Pax Dei.',
     credit: {
       kind: 'screenshot',
       creator: 'Sayak Mukhopadhyay',
       provider: 'Pax Dei',
-      providerUrl: 'https://playpaxdei.com/'
-    }
+      providerUrl: 'https://playpaxdei.com/',
+    },
   },
   author: {
-    name: "Garud Karmadei",
-    slug: "garud",
+    name: 'Garud Karmadei',
+    slug: 'garud',
     bio: null,
-    location: "Nones, Innis Galia, Danu",
+    location: 'Nones, Innis Galia, Danu',
     profileImage: authorImage,
-    profileAlt: "Garud Karmadei",
+    profileAlt: 'Garud Karmadei',
     profileCredit: {
       kind: 'screenshot',
       creator: 'Sayak Mukhopadhyay',
       provider: 'Pax Dei',
-      providerUrl: 'https://playpaxdei.com/'
+      providerUrl: 'https://playpaxdei.com/',
     },
-    website: "https://sayakm.me"
+    website: 'https://sayakm.me',
   },
   navigation: [
     {
-      "label": "Home",
-      "href": "/"
-    }
+      label: 'Home',
+      href: '/',
+    },
   ],
   tagLabels: {
-    "ea": "EA",
-    "news": "News",
-    "sanctuary": "Sanctuary"
-  }
+    ea: 'EA',
+    news: 'News',
+    sanctuary: 'Sanctuary',
+  },
 };

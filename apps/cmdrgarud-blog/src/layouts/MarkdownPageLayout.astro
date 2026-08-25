@@ -3,4 +3,7 @@ import MarkdownPageLayout from '@blogs/blog-theme/layouts/MarkdownPageLayout.ast
 import { siteConfig } from '../site';
 const { frontmatter } = Astro.props;
 ---
-<MarkdownPageLayout siteConfig={siteConfig} frontmatter={frontmatter}><slot /></MarkdownPageLayout>
+
+<MarkdownPageLayout siteConfig={siteConfig} frontmatter={frontmatter}
+  ><slot /></MarkdownPageLayout
+>
