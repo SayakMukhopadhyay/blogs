@@ -1,6 +1,6 @@
 # Asset credits
 
-This is the maintained provenance inventory for third-party and separately licensed media used by the site. Update this file when such assets are added, replaced, or removed. The credits below do not grant rights beyond the applicable source license or permission.
+This is the maintained provenance inventory for attributed media used by the site. Update this file when such assets are added, replaced, or removed. The credits below do not grant rights beyond the applicable source license, permission, or ownership.
 
 ## Unsplash photographs
 
@@ -20,3 +20,9 @@ All photographs in this section remain subject to the [Unsplash License](https:/
 | `src/assets/pages/uses/christin-hume-mfB1B1s4sMc-unsplash.jpg` | [Christin Hume](https://unsplash.com/@christinhumephoto) | [Photo page](https://unsplash.com/photos/person-using-laptop-computer-Hcfwew744z4) |
 
 Exact downloaded CDN URLs, where available, remain stored with the corresponding site configuration or Markdown frontmatter.
+
+## Original photographs
+
+| Local asset | Creator | Description |
+| --- | --- | --- |
+| `src/assets/site/author.png` | Sayak Mukhopadhyay | Self-portrait photograph |

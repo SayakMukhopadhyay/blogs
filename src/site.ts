@@ -30,29 +30,49 @@ export const siteConfig: SiteConfig = {
     location: "Kolkata, India",
     profileImage: authorImage,
     profileAlt: "Sayak Mukhopadhyay",
+    profileCredit: {
+      kind: 'photo',
+      creator: 'Sayak Mukhopadhyay'
+    },
     website: null
   },
   navigation: [
-  {
-    "label": "Home",
-    "href": "/"
-  },
-  {
-    "label": "Uses",
-    "href": "/uses/"
-  },
-  {
-    "label": "About Me",
-    "href": "/about-me/"
-  },
-  {
-    "label": "GitHub",
-    "href": "https://github.com/SayakMukhopadhyay"
-  },
-  {
-    "label": "LinkedIn",
-    "href": "https://www.linkedin.com/in/sayak-mukhopadhyay-90852790/"
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Uses",
+      "href": "/uses/"
+    },
+    {
+      "label": "About Me",
+      "href": "/about-me/"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/SayakMukhopadhyay"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/sayak-mukhopadhyay-90852790/"
+    }
+  ],
+  tagLabels: {
+    "blender": "Blender",
+    "elite-dangerous": "Elite Dangerous",
+    "gaea": "Gaea",
+    "gamedev": "GameDev",
+    "getting-started": "Getting Started",
+    "ghost-tag": "Ghost",
+    "javascript": "JavaScript",
+    "kubernetes": "Kubernetes",
+    "news": "News",
+    "programming": "Programming",
+    "rant": "Rant",
+    "security": "Security",
+    "sysadmin": "Sysadmin",
+    "typescript": "TypeScript",
+    "unreal-engine": "Unreal Engine"
   }
-],
-  tagLabels: {}
 };
