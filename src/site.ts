@@ -27,19 +27,23 @@ export const siteConfig: SiteConfig = {
     location: "Nones, Innis Galia, Danu",
     profileImage: authorImage,
     profileAlt: "Garud Karmadei",
-      profileCredit: {
-        kind: 'screenshot',
-        creator: 'Sayak Mukhopadhyay',
-        provider: 'Pax Dei',
-        providerUrl: 'https://playpaxdei.com/'
-      },
+    profileCredit: {
+      kind: 'screenshot',
+      creator: 'Sayak Mukhopadhyay',
+      provider: 'Pax Dei',
+      providerUrl: 'https://playpaxdei.com/'
+    },
     website: "https://sayakm.me"
   },
   navigation: [
-  {
-    "label": "Home",
-    "href": "/"
+    {
+      "label": "Home",
+      "href": "/"
+    }
+  ],
+  tagLabels: {
+    "ea": "EA",
+    "news": "News",
+    "sanctuary": "Sanctuary"
   }
-],
-  tagLabels: {}
 };
