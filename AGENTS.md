@@ -20,7 +20,7 @@ When starting a development server for automated work, use Astro's background mo
 
 ## Asset provenance
 
-Update the root `ASSET-CREDITS.md` whenever image media is added, replaced, or removed. Record every image exactly once under its site with its creator and source; do not infer missing provenance. Keep exact remote source URLs, where available, in the corresponding site configuration or Markdown frontmatter. Consult the root `THIRD-PARTY-NOTICES.md` for the media-rights policy.
+Update the root `ASSET-CREDITS.md` whenever image media is added, replaced, or removed. Organize it by asset type using level-two sections and one shared table per type, with the site in the first column. Paths for site-owned assets are relative to the application identified by that column; use monorepo-relative paths only for assets outside an application directory. Record every image exactly once with its creator and source; do not infer missing provenance. Keep exact remote source URLs, where available, in the corresponding site configuration or Markdown frontmatter. Consult the root `THIRD-PARTY-NOTICES.md` for the media-rights policy.
 
 ## Deployment
 
