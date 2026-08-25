@@ -7,10 +7,15 @@ This is the maintained provenance inventory for media used by this site. Paths i
 | Local asset | Creator | Kind and source |
 | --- | --- | --- |
 | `src/assets/site/author.png` | Sayak Mukhopadhyay | Self-portrait photograph |
+| `src/assets/site/author-cover.png` | Sayak Mukhopadhyay | Landscape photograph |
+| `src/assets/blog/deploying-a-ha-kubernetes-cluster-on-raspberry-pi-using-kubeadm/hero.jpg` | Sayak Mukhopadhyay | Raspberry Pi cluster photograph |
+| `src/assets/blog/deploying-a-ha-kubernetes-cluster-on-raspberry-pi-using-kubeadm/IMG_20211112_234951.jpg` | Sayak Mukhopadhyay | Raspberry Pi cluster photograph |
 
 ## Original artwork and branding
 
-No assets are currently recorded in this category.
+| Local asset | Creator | Kind and source |
+| --- | --- | --- |
+| `src/assets/site/logo.png` | Sayak Mukhopadhyay | Original site branding |
 
 ## Game screenshots
 
@@ -68,18 +73,3 @@ All photographs in this section remain subject to the [Unsplash License](https:/
 | `src/assets/blog/upgrading-a-multi-instance-ghost-setup/hero.jpg` | [Tandem X Visuals](https://unsplash.com/@tandemxvisuals) | [Original photo](https://unsplash.com/photos/person-in-white-robe-standing-on-brown-dried-leaves-during-daytime-5Tu5NRhXric) |
 | `src/assets/pages/uses/daniel-eliashevskyi-aTg26S0_OC0-unsplash.jpg` | [Daniel Eliashevskyi](https://unsplash.com/@deni_eliash) | [Original photo](https://unsplash.com/photos/black-flat-screen-computer-monitor-beside-black-computer-keyboard-aTg26S0_OC0) |
 | `src/assets/pages/uses/christin-hume-mfB1B1s4sMc-unsplash.jpg` | [Christin Hume](https://unsplash.com/@christinhumephoto) | [Original photo](https://unsplash.com/photos/person-using-laptop-computer-Hcfwew744z4) |
-
-## Unresolved provenance
-
-The sanitized migration source did not record a creator or original source for these files. They remain listed here so their provenance is not silently assumed.
-
-| Local asset | Creator | Kind and source |
-| --- | --- | --- |
-| `src/assets/site/logo.png` | Not recorded | Site branding |
-| `src/assets/site/author-cover.png` | Not recorded | Landscape photograph |
-| `src/assets/blog/deploying-a-ha-kubernetes-cluster-on-raspberry-pi-using-kubeadm/hero.jpg` | Not recorded | Raspberry Pi cluster photograph |
-| `src/assets/blog/deploying-a-ha-kubernetes-cluster-on-raspberry-pi-using-kubeadm/IMG_20211112_234951.jpg` | Not recorded | Raspberry Pi cluster photograph |
-
-## Maintenance
-
-Update this inventory whenever media is added, replaced, or removed. Exact remote source URLs, where available, remain stored with the corresponding site configuration or Markdown frontmatter. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for the repository's media-rights policy.
