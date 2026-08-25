@@ -21,10 +21,6 @@ No assets are currently recorded in this category.
 | `src/assets/site/author.png` | Sayak Mukhopadhyay | Screenshot captured in [*Pax Dei*](https://playpaxdei.com/) |
 | `src/assets/site/cover.png` | Sayak Mukhopadhyay | Screenshot captured in [*Pax Dei*](https://playpaxdei.com/) |
 
-## Software and development screenshots
-
-No assets are currently recorded in this category.
-
 ## Community-provided media
 
 No assets are currently recorded in this category.
@@ -39,11 +35,3 @@ No assets are currently recorded in this category.
 ## Unsplash photographs
 
 No assets are currently recorded in this category.
-
-## Unresolved provenance
-
-No assets are currently recorded in this category.
-
-## Maintenance
-
-Update this inventory whenever media is added, replaced, or removed. Exact remote source URLs, where available, remain stored with the corresponding site configuration or Markdown frontmatter. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for the repository's media-rights policy.
