@@ -1,6 +1,6 @@
 # sayakm.me
 
-Provider-neutral static Astro migration of the former Ghost site. Content is validated Markdown, and the production build contains no client-side JavaScript.
+Astro-native static successor to the former Ghost site. Content is validated Markdown, and the production build contains no client-side JavaScript.
 
 ## Commands
 
@@ -9,4 +9,12 @@ Provider-neutral static Astro migration of the former Ghost site. Content is val
 - `npm run check` — run Astro and TypeScript diagnostics
 - `npm run build` — run diagnostics and create the static production build
 
-Canonical URLs, feeds, sitemap, deployment workflows, and hosting adapters are intentionally deferred until the public routes and hosting provider are finalized.
+Canonical URLs, RSS, sitemap generation, and a GitHub Pages deployment workflow are configured for the production domain.
+
+## Licensing
+
+This repository deliberately separates software, written content, and media rights:
+
+- Original software and configuration are available under the [MIT License](LICENSE-CODE.md).
+- Original written content is available under [CC BY-NC-ND 4.0](LICENSE-CONTENT.md).
+- Images, artwork, branding, résumés, and third-party material are excluded from those grants and documented in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
