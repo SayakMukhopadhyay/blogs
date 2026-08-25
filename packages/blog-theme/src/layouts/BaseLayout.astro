@@ -1,0 +1,11 @@
+---
+import type { ImageMetadata } from 'astro';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import type { SiteConfig } from '../config/types';
+import '../styles/global.css';
+interface Props { siteConfig: SiteConfig; title?: string; description?: string; image?: ImageMetadata; type?: 'website' | 'article'; pubDate?: Date; updatedDate?: Date; canonicalPath?: string; }
+const { siteConfig, ...headProps } = Astro.props;
+---
+<!doctype html><html lang={siteConfig.locale} style={`--accent: ${siteConfig.accentColor}`}><head><BaseHead siteConfig={siteConfig} {...headProps} /></head><body><a class="skip-link" href="#main-content">Skip to content</a><div class="shell"><SiteHeader siteConfig={siteConfig} /><main id="main-content"><slot /></main><Footer siteConfig={siteConfig} /></div></body></html>

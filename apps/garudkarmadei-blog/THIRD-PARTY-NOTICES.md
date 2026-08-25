@@ -20,8 +20,8 @@ All product names, trademarks, and registered trademarks remain the property of 
 
 ## Fonts
 
-The bundled Atkinson Hyperlegible regular and bold font files are Copyright 2020 Braille Institute of America, Inc. and are distributed under the SIL Open Font License, Version 1.1. See [LICENSE-FONT.md](LICENSE-FONT.md).
+The bundled Atkinson Hyperlegible regular and bold font files are Copyright 2020 Braille Institute of America, Inc. and are distributed under the SIL Open Font License, Version 1.1. See the monorepo [font license](../../LICENSE-FONT.md).
 
 ## Dependencies
 
-Third-party packages referenced by `package.json` and `package-lock.json` remain subject to the licenses selected by their respective copyright holders.
+Third-party packages referenced by this application's `package.json` and the monorepo root `package-lock.json` remain subject to the licenses selected by their respective copyright holders.

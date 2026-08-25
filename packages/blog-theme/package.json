@@ -1,0 +1,24 @@
+{
+  "name": "@blogs/blog-theme",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "exports": {
+    "./astro-config": {
+      "types": "./src/astro-config.d.ts",
+      "default": "./src/astro-config.mjs"
+    },
+    "./components/*": "./src/components/*",
+    "./config": "./src/config/types.ts",
+    "./content": "./src/content.ts",
+    "./layouts/*": "./src/layouts/*",
+    "./pages/*": "./src/pages/*",
+    "./rss": "./src/rss.ts"
+  },
+  "peerDependencies": {
+    "@astrojs/mdx": "^7.0.8",
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.3",
+    "astro": "^7.2.6"
+  }
+}

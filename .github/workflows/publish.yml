@@ -1,0 +1,154 @@
+name: Publish sites
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blogs-publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build ${{ matrix.app }}
+    if: ${{ github.event_name == 'push' || github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        app:
+          - cmdrgarud-blog
+          - garudkarmadei-blog
+          - sayakm-me
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check site
+        run: npm run check --workspace="${{ matrix.app }}"
+
+      - name: Build site
+        run: npm run build --workspace="${{ matrix.app }}"
+
+      - name: Validate generated output
+        shell: bash
+        run: |
+          test -f "apps/${{ matrix.app }}/dist/index.html"
+
+          if find "apps/${{ matrix.app }}/dist" -type l -print -quit | grep -q .; then
+            echo "Generated output must not contain symbolic links." >&2
+            exit 1
+          fi
+
+      - name: Upload generated site
+        uses: actions/upload-artifact@v7
+        with:
+          name: site-${{ matrix.app }}
+          path: apps/${{ matrix.app }}/dist
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 1
+
+  publish:
+    name: Publish ${{ matrix.app }}
+    needs: build
+    if: ${{ needs.build.result == 'success' && (github.event_name == 'push' || github.ref == 'refs/heads/main') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: cmdrgarud-blog
+            destination: cmdrgarud-blog
+          - app: garudkarmadei-blog
+            destination: garudkarmadei-blog
+          - app: sayakm-me
+            destination: sayakm-me
+
+    steps:
+      - name: Download generated site
+        uses: actions/download-artifact@v8
+        with:
+          name: site-${{ matrix.app }}
+          path: generated-site
+
+      - name: Create destination token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.BLOGS_PUBLISHER_CLIENT_ID }}
+          private-key: ${{ secrets.BLOGS_PUBLISHER_PRIVATE_KEY }}
+          owner: SayakMukhopadhyay
+          repositories: ${{ matrix.destination }}
+          permission-contents: write
+
+      - name: Check out destination repository
+        uses: actions/checkout@v7
+        with:
+          repository: SayakMukhopadhyay/${{ matrix.destination }}
+          ref: main
+          token: ${{ steps.app-token.outputs.token }}
+          path: destination
+
+      - name: Synchronize generated site
+        shell: bash
+        run: |
+          mkdir -p destination/site
+          rsync --archive --delete generated-site/ destination/site/
+
+      - name: Resolve GitHub App identity
+        id: app-user
+        shell: bash
+        env:
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          app_user_id="$(gh api "/users/${APP_SLUG}[bot]" --jq .id)"
+          echo "id=${app_user_id}" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and push generated site
+        shell: bash
+        working-directory: destination
+        env:
+          APP_NAME: ${{ matrix.app }}
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+          APP_USER_ID: ${{ steps.app-user.outputs.id }}
+          SOURCE_REPOSITORY: ${{ github.repository }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          git config user.name "${APP_SLUG}[bot]"
+          git config user.email "${APP_USER_ID}+${APP_SLUG}[bot]@users.noreply.github.com"
+          git add --all -- site
+
+          if git diff --cached --quiet -- site; then
+            echo "Generated output for ${APP_NAME} is unchanged; no destination commit is needed."
+            exit 0
+          fi
+
+          unexpected_paths="$(git diff --cached --name-only | grep -Ev '^site/' || true)"
+          if [[ -n "${unexpected_paths}" ]]; then
+            echo "Refusing to commit paths outside site/:" >&2
+            echo "${unexpected_paths}" >&2
+            exit 1
+          fi
+
+          git commit -m "chore(deploy): publish ${APP_NAME} from ${SOURCE_REPOSITORY}@${SOURCE_SHA}"
+          git push origin HEAD:main

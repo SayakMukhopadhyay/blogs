@@ -1,8 +1,6 @@
 ---
-import BaseLayout from './BaseLayout.astro';
-import FormattedDate from '../components/FormattedDate.astro';
-interface Frontmatter { title: string; description: string; updatedDate?: string | Date; }
-const { frontmatter } = Astro.props as { frontmatter: Frontmatter };
-const updatedDate = frontmatter.updatedDate ? new Date(frontmatter.updatedDate) : undefined;
+import MarkdownPageLayout from '@blogs/blog-theme/layouts/MarkdownPageLayout.astro';
+import { siteConfig } from '../site';
+const { frontmatter } = Astro.props;
 ---
-<BaseLayout title={frontmatter.title} description={frontmatter.description} updatedDate={updatedDate}><article class="article"><header class="article-header"><h1>{frontmatter.title}</h1>{updatedDate && <p class="updated-date">Updated <FormattedDate date={updatedDate} /></p>}</header><div class="prose"><slot /></div></article></BaseLayout>
+<MarkdownPageLayout siteConfig={siteConfig} frontmatter={frontmatter}><slot /></MarkdownPageLayout>

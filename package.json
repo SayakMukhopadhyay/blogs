@@ -1,0 +1,23 @@
+{
+  "name": "blogs",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "check": "npm run check --workspaces --if-present",
+    "build:sayakm-me": "npm run build --workspace=sayakm-me",
+    "build:cmdrgarud-blog": "npm run build --workspace=cmdrgarud-blog",
+    "build:garudkarmadei-blog": "npm run build --workspace=garudkarmadei-blog"
+  },
+  "allowScripts": {
+    "esbuild": true
+  }
+}
