@@ -1,7 +1,7 @@
 import type { SiteConfig } from './config/types';
 import logoImage from './assets/site/logo.png';
-import coverImage from './assets/site/cover.jpg';
-import authorImage from './assets/site/author.jpg';
+import coverImage from './assets/site/cover.png';
+import authorImage from './assets/site/author.png';
 
 export const siteConfig: SiteConfig = {
   title: "Sayak's Blog",

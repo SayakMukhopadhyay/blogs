@@ -8,7 +8,7 @@ All photographs in this section remain subject to the [Unsplash License](https:/
 
 | Local asset | Creator | Original photo |
 | --- | --- | --- |
-| `src/assets/site/cover.jpg` | [Josh Redd](https://unsplash.com/@joshredd) | [Photo page](https://unsplash.com/photos/zBtM8P2OaeA) |
+| `src/assets/site/cover.png` | [Josh Redd](https://unsplash.com/@joshredd) | [Photo page](https://unsplash.com/photos/zBtM8P2OaeA) |
 | `src/assets/blog/banking-applications-please-listen-to-your-security-experts/hero.jpg` | [rupixen](https://unsplash.com/@rupixen) | [Photo page](https://unsplash.com/photos/500-indian-rupee-banknote-4kIM7ED8F1A) |
 | `src/assets/blog/gaea-exporting-landscapes-unreal/hero.jpg` | [Ferdinand Stöhr](https://unsplash.com/@fellowferdi) | [Photo page](https://unsplash.com/photos/sNxw4-jqYrY) |
 | `src/assets/blog/getting-started-with-developing-kubernetes-on-windows/hero.jpg` | [Growtika](https://unsplash.com/@growtika) | [Photo page](https://unsplash.com/photos/a-few-small-metal-objects-CPvnvwfBU_o) |
