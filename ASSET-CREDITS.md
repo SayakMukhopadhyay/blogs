@@ -15,9 +15,11 @@ This is the maintained provenance inventory for media used by the three sites in
 
 ### Original artwork and branding
 
-| Local asset                               | Creator            | Kind and source        |
-| ----------------------------------------- | ------------------ | ---------------------- |
-| `apps/sayakm-me/src/assets/site/logo.png` | Sayak Mukhopadhyay | Original site branding |
+| Local asset                                  | Creator            | Kind and source                        |
+| -------------------------------------------- | ------------------ | -------------------------------------- |
+| `apps/sayakm-me/src/assets/site/logo.png`    | Sayak Mukhopadhyay | Original site branding                 |
+| `apps/sayakm-me/public/favicon.png`          | Sayak Mukhopadhyay | Favicon derived from the site branding |
+| `apps/sayakm-me/public/apple-touch-icon.png` | Sayak Mukhopadhyay | Touch icon derived from site branding  |
 
 ### Game screenshots
 
@@ -52,13 +54,6 @@ This is the maintained provenance inventory for media used by the three sites in
 
 No assets are currently recorded in this category.
 
-### Framework-provided assets
-
-| Local asset                         | Creator | Kind and source                                     |
-| ----------------------------------- | ------- | --------------------------------------------------- |
-| `apps/sayakm-me/public/favicon.ico` | Astro   | Default favicon supplied by the Astro blog template |
-| `apps/sayakm-me/public/favicon.svg` | Astro   | Default favicon supplied by the Astro blog template |
-
 ### Unsplash photographs
 
 All photographs in this section remain subject to the [Unsplash License](https://unsplash.com/license). Creator profiles and original photo pages are linked where they were verified.
@@ -80,9 +75,11 @@ All photographs in this section remain subject to the [Unsplash License](https:/
 
 ### Original artwork and branding
 
-| Local asset                                    | Creator            | Kind and source        |
-| ---------------------------------------------- | ------------------ | ---------------------- |
-| `apps/cmdrgarud-blog/src/assets/site/logo.png` | Sayak Mukhopadhyay | Original site branding |
+| Local asset                                       | Creator            | Kind and source                        |
+| ------------------------------------------------- | ------------------ | -------------------------------------- |
+| `apps/cmdrgarud-blog/src/assets/site/logo.png`    | Sayak Mukhopadhyay | Original site branding                 |
+| `apps/cmdrgarud-blog/public/favicon.png`          | Sayak Mukhopadhyay | Favicon derived from the site branding |
+| `apps/cmdrgarud-blog/public/apple-touch-icon.png` | Sayak Mukhopadhyay | Touch icon derived from site branding  |
 
 ### Game screenshots
 
@@ -135,13 +132,6 @@ All photographs in this section remain subject to the [Unsplash License](https:/
 | `apps/cmdrgarud-blog/src/assets/blog/reclaiming-what-is-ours/hero.png`                   | CMDR Robert Trebor | Community-provided _Elite Dangerous_ screenshot |
 | `apps/cmdrgarud-blog/src/assets/blog/the-return-of-the-knights/roudybeest-colonia-1.png` | CMDR Roudybeest    | Community-provided _Elite Dangerous_ screenshot |
 
-### Framework-provided assets
-
-| Local asset                              | Creator | Kind and source                                     |
-| ---------------------------------------- | ------- | --------------------------------------------------- |
-| `apps/cmdrgarud-blog/public/favicon.ico` | Astro   | Default favicon supplied by the Astro blog template |
-| `apps/cmdrgarud-blog/public/favicon.svg` | Astro   | Default favicon supplied by the Astro blog template |
-
 ### Unsplash photographs
 
 No assets are currently recorded in this category.
@@ -154,9 +144,11 @@ No assets are currently recorded in this category.
 
 ### Original artwork and branding
 
-| Local asset                                        | Creator            | Kind and source  |
-| -------------------------------------------------- | ------------------ | ---------------- |
-| `apps/garudkarmadei-blog/src/assets/site/logo.png` | Sayak Mukhopadhyay | Original artwork |
+| Local asset                                           | Creator            | Kind and source                     |
+| ----------------------------------------------------- | ------------------ | ----------------------------------- |
+| `apps/garudkarmadei-blog/src/assets/site/logo.png`    | Sayak Mukhopadhyay | Original artwork                    |
+| `apps/garudkarmadei-blog/public/favicon.png`          | Sayak Mukhopadhyay | Favicon derived from the artwork    |
+| `apps/garudkarmadei-blog/public/apple-touch-icon.png` | Sayak Mukhopadhyay | Touch icon derived from the artwork |
 
 ### Game screenshots
 
@@ -170,13 +162,6 @@ No assets are currently recorded in this category.
 ### Community-provided media
 
 No assets are currently recorded in this category.
-
-### Framework-provided assets
-
-| Local asset                                  | Creator | Kind and source                                     |
-| -------------------------------------------- | ------- | --------------------------------------------------- |
-| `apps/garudkarmadei-blog/public/favicon.ico` | Astro   | Default favicon supplied by the Astro blog template |
-| `apps/garudkarmadei-blog/public/favicon.svg` | Astro   | Default favicon supplied by the Astro blog template |
 
 ### Unsplash photographs
 
