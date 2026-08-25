@@ -18,10 +18,14 @@ npm run build --workspace=sayakm-me
 
 When starting a development server for automated work, use Astro's background mode through the selected workspace and stop it before handing work back.
 
+## Content authoring
+
+Follow `docs/authoring.md` for post filenames and routes, strict frontmatter, draft handling, asset placement, visible attribution, provenance inventory rows, local checks, and publication verification. Prefer Markdown; use MDX only for necessary build-time component composition, and preserve the zero-client-JavaScript contract.
+
 ## Asset provenance
 
 Update the root `ASSET-CREDITS.md` whenever image media is added, replaced, or removed. Organize it by asset type using level-two sections and one shared table per type, with the site in the first column. Paths for site-owned assets are relative to the application identified by that column; use monorepo-relative paths only for assets outside an application directory. Record every image exactly once with its creator and source; do not infer missing provenance. Keep exact remote source URLs, where available, in the corresponding site configuration or Markdown frontmatter. Consult the root `THIRD-PARTY-NOTICES.md` for the media-rights policy.
 
 ## Deployment
 
-Source publishing must build and validate every application before dispatching any destination. Cross-repository dispatch and artifact access use the fine-grained personal access token stored as the `BLOGS_PUBLISHER_TOKEN` Actions secret. Destination repositories download the fixed artifact for their site, repackage it as a Pages artifact, and deploy it through official GitHub Pages actions without committing generated files.
+Source publishing must build and validate every application before dispatching any destination. Keep the publishing workflow's push-path allowlist synchronized with every production build input; documentation, licence, provenance, lint, and formatting-only changes must not trigger deployment. Cross-repository dispatch and artifact access use the fine-grained personal access token stored as the `BLOGS_PUBLISHER_TOKEN` Actions secret. Destination repositories download the fixed artifact for their site, repackage it as a Pages artifact, and deploy it through official GitHub Pages actions without committing generated files.

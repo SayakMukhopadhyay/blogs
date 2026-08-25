@@ -10,6 +10,8 @@ The applications share build-time, server-rendered Astro code through the privat
 
 See [GitHub Pages deployment](docs/deployment.md) for the publishing architecture, fine-grained personal access token permissions, repository configuration, and destination contract.
 
+See [Authoring posts](docs/authoring.md) for the content schema, asset placement and attribution rules, draft workflow, local checks, and publication process.
+
 ## Local development
 
 Use the installed npm executable from the repository root:

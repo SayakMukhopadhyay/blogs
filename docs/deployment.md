@@ -14,7 +14,9 @@ This repository is the authoritative source for three independently deployed Git
 
 `.github/workflows/validate.yml` builds all three applications for every pull request targeting `main`. It has read-only repository permissions and never references publishing credentials.
 
-`.github/workflows/publish.yml` runs for pushes to `main` and for manual runs selected on `main`. Its build matrix installs the root lockfile, validates and builds each application through npm's workspace selector, and uploads each generated `dist` directory as a seven-day immutable workflow artifact. Each application's production output is built exactly once per run.
+`.github/workflows/publish.yml` runs for pushes to `main` that change a production build input, and for manual runs selected on `main`. Production inputs are the three application trees, the shared package tree, the publishing workflow, the Node.js version, the npm manifests and lockfile, and the shared TypeScript configuration. Repository-only documentation, licence, provenance, lint, and formatting changes do not start a production deployment. Manual runs remain available when a full redeployment is needed without a source change.
+
+The build matrix installs the root lockfile, validates and builds each application through npm's workspace selector, and uploads each generated `dist` directory as a seven-day immutable workflow artifact. If any production input changes, all three applications are validated and released together so a shared-theme or dependency change cannot leave the sites on structurally different versions. Each application's production output is built exactly once per run.
 
 The dispatch matrix starts only after the complete build matrix succeeds. Each dispatch job uses the `BLOGS_PUBLISHER_TOKEN` fine-grained personal access token to send a `deploy-pages` repository-dispatch event containing the source repository, workflow run ID, commit SHA, application name, and artifact name. It does not check out, modify, commit to, or push to a destination repository.
 

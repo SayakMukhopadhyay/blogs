@@ -4,6 +4,15 @@ on:
   push:
     branches:
       - main
+    paths:
+      - .github/workflows/publish.yml
+      - .nvmrc
+      - .npmrc
+      - package.json
+      - package-lock.json
+      - tsconfig.base.json
+      - apps/**
+      - packages/**
   workflow_dispatch:
 
 permissions:
