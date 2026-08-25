@@ -2,7 +2,7 @@
 
 The MIT License below applies to the original software source code, style sheets, configuration, CI workflows, and project documentation in this monorepo.
 
-It does not apply to written blog content, archived material, images, artwork, branding, downloadable documents, or other media. Those materials are covered by the `LICENSE-CONTENT.md`, `THIRD-PARTY-NOTICES.md`, and `ASSET-CREDITS.md` files within the corresponding application under `apps/`.
+It does not apply to written blog content, images, artwork, branding, downloadable documents, or other media. Those materials are covered by the root `LICENSE-CONTENT.md`, `THIRD-PARTY-NOTICES.md`, and `ASSET-CREDITS.md` files.
 
 Third-party dependencies remain subject to their own licenses.
 

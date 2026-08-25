@@ -2,9 +2,9 @@
 
 This npm-workspaces monorepo is the only authoritative source for `sayakm.me`, `cmdrgarud.blog`, and `garudkarmadei.blog`. Preserve the full domain-derived application names; `me` and `blog` represent top-level domains and are not removable suffixes.
 
-Keep site-specific content, assets, identity, credits, notices, and content licences within the corresponding directory under `apps/`. Put genuinely shared Astro implementation in `packages/blog-theme` and keep it server-rendered with no hydration directives or client scripts.
+Keep site-specific content, assets, and identity within the corresponding directory under `apps/`. Maintain the consolidated content licence, media-rights notice, and provenance inventory at the repository root. Put genuinely shared Astro implementation in `packages/blog-theme` and keep it server-rendered with no hydration directives or client scripts.
 
-The sibling repositories `sayakm-me`, `cmdrgarud-blog`, and `garudkarmadei-blog` are generated-output GitHub Pages destinations. Do not edit their `site/` directories manually; change the source application and let the source publishing workflow update them.
+The sibling repositories `sayakm-me`, `cmdrgarud-blog`, and `garudkarmadei-blog` are GitHub Pages deployment endpoints. They do not store generated output. Change the source application here and let the source publishing workflow dispatch an immutable artifact to the matching destination workflow.
 
 ## Development
 
@@ -20,9 +20,8 @@ When starting a development server for automated work, use Astro's background mo
 
 ## Asset provenance
 
-Update the application's `ASSET-CREDITS.md` whenever image media is added, replaced, or removed. Record every image exactly once with its creator and source; do not infer missing provenance. Keep exact remote source URLs, where available, in the corresponding site configuration or Markdown frontmatter. Consult the application's `THIRD-PARTY-NOTICES.md` for its media-rights policy.
+Update the root `ASSET-CREDITS.md` whenever image media is added, replaced, or removed. Record every image exactly once under its site with its creator and source; do not infer missing provenance. Keep exact remote source URLs, where available, in the corresponding site configuration or Markdown frontmatter. Consult the root `THIRD-PARTY-NOTICES.md` for the media-rights policy.
 
 ## Deployment
 
-Source publishing must build and validate every application before modifying any destination. Cross-repository writes use a least-privilege GitHub App that can write repository contents but cannot modify workflows. Destination repositories deploy only their committed `site/` directory through official GitHub Pages actions.
-
+Source publishing must build and validate every application before dispatching any destination. A least-privilege GitHub App may dispatch destination workflows and read source artifacts, but cannot modify workflows. Destination repositories download the fixed artifact for their site, repackage it as a Pages artifact, and deploy it through official GitHub Pages actions without committing generated files.

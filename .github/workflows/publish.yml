@@ -64,14 +64,14 @@ jobs:
           path: apps/${{ matrix.app }}/dist
           if-no-files-found: error
           include-hidden-files: true
-          retention-days: 1
+          retention-days: 7
 
-  publish:
-    name: Publish ${{ matrix.app }}
+  dispatch:
+    name: Dispatch ${{ matrix.app }}
     needs: build
     if: ${{ needs.build.result == 'success' && (github.event_name == 'push' || github.ref == 'refs/heads/main') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     strategy:
       fail-fast: false
       matrix:
@@ -84,12 +84,6 @@ jobs:
             destination: sayakm-me
 
     steps:
-      - name: Download generated site
-        uses: actions/download-artifact@v8
-        with:
-          name: site-${{ matrix.app }}
-          path: generated-site
-
       - name: Create destination token
         id: app-token
         uses: actions/create-github-app-token@v3
@@ -100,55 +94,28 @@ jobs:
           repositories: ${{ matrix.destination }}
           permission-contents: write
 
-      - name: Check out destination repository
-        uses: actions/checkout@v7
-        with:
-          repository: SayakMukhopadhyay/${{ matrix.destination }}
-          ref: main
-          token: ${{ steps.app-token.outputs.token }}
-          path: destination
-
-      - name: Synchronize generated site
-        shell: bash
-        run: |
-          mkdir -p destination/site
-          rsync --archive --delete generated-site/ destination/site/
-
-      - name: Resolve GitHub App identity
-        id: app-user
-        shell: bash
-        env:
-          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-        run: |
-          app_user_id="$(gh api "/users/${APP_SLUG}[bot]" --jq .id)"
-          echo "id=${app_user_id}" >> "$GITHUB_OUTPUT"
-
-      - name: Commit and push generated site
-        shell: bash
-        working-directory: destination
+      - name: Dispatch destination deployment
+        uses: actions/github-script@v9
         env:
           APP_NAME: ${{ matrix.app }}
-          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
-          APP_USER_ID: ${{ steps.app-user.outputs.id }}
+          ARTIFACT_NAME: site-${{ matrix.app }}
+          DESTINATION_REPOSITORY: ${{ matrix.destination }}
           SOURCE_REPOSITORY: ${{ github.repository }}
+          SOURCE_RUN_ID: ${{ github.run_id }}
           SOURCE_SHA: ${{ github.sha }}
-        run: |
-          git config user.name "${APP_SLUG}[bot]"
-          git config user.email "${APP_USER_ID}+${APP_SLUG}[bot]@users.noreply.github.com"
-          git add --all -- site
-
-          if git diff --cached --quiet -- site; then
-            echo "Generated output for ${APP_NAME} is unchanged; no destination commit is needed."
-            exit 0
-          fi
-
-          unexpected_paths="$(git diff --cached --name-only | grep -Ev '^site/' || true)"
-          if [[ -n "${unexpected_paths}" ]]; then
-            echo "Refusing to commit paths outside site/:" >&2
-            echo "${unexpected_paths}" >&2
-            exit 1
-          fi
-
-          git commit -m "chore(deploy): publish ${APP_NAME} from ${SOURCE_REPOSITORY}@${SOURCE_SHA}"
-          git push origin HEAD:main
+        with:
+          github-token: ${{ steps.app-token.outputs.token }}
+          retries: 3
+          script: |
+            await github.rest.repos.createDispatchEvent({
+              owner: 'SayakMukhopadhyay',
+              repo: process.env.DESTINATION_REPOSITORY,
+              event_type: 'deploy-pages',
+              client_payload: {
+                app: process.env.APP_NAME,
+                artifact_name: process.env.ARTIFACT_NAME,
+                source_repository: process.env.SOURCE_REPOSITORY,
+                source_run_id: process.env.SOURCE_RUN_ID,
+                source_sha: process.env.SOURCE_SHA,
+              },
+            });
