@@ -1,4 +1,4 @@
-name: Validate sites
+name: CI
 
 on:
   pull_request:
@@ -9,12 +9,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: validate-${{ github.event.pull_request.number }}
+  group: ci-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
-  validate:
-    name: Validate ${{ matrix.app }}
+  verify:
+    name: Verify ${{ matrix.app }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -26,7 +26,7 @@ jobs:
           - sayakm-me
 
     steps:
-      - name: Check out repository
+      - name: Checkout
         uses: actions/checkout@v7
 
       - name: Set up Node.js
@@ -34,12 +34,11 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-          cache-dependency-path: package-lock.json
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Check site
+      - name: Check formatting
         run: npm run check --workspace="${{ matrix.app }}"
 
       - name: Build site

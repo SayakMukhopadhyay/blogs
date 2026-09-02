@@ -1,4 +1,4 @@
-name: Publish sites
+name: Trigger Deployment to GitHub Pages
 
 on:
   push:
@@ -19,7 +19,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: blogs-publish
+  group: trigger-pages
   cancel-in-progress: false
 
 jobs:
@@ -37,7 +37,7 @@ jobs:
           - sayakm-me
 
     steps:
-      - name: Check out repository
+      - name: Checkout
         uses: actions/checkout@v7
 
       - name: Set up Node.js
@@ -45,12 +45,11 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-          cache-dependency-path: package-lock.json
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Check site
+      - name: Check formatting
         run: npm run check --workspace="${{ matrix.app }}"
 
       - name: Build site
