@@ -21,12 +21,8 @@ const { siteConfig, ...headProps } = Astro.props;
 <!doctype html>
 <html lang={siteConfig.locale} style={`--accent: ${siteConfig.accentColor}`}>
   <head><BaseHead siteConfig={siteConfig} {...headProps} /></head><body
-    ><a class="skip-link" href="#main-content">Skip to content</a><div
-      class="shell"
-    >
-      <SiteHeader siteConfig={siteConfig} /><main id="main-content">
-        <slot />
-      </main><Footer siteConfig={siteConfig} />
-    </div></body
-  >
+    ><a class="skip-link" href="#main-content">Skip to content</a><SiteHeader
+      siteConfig={siteConfig}
+    /><main id="main-content"><slot /></main><Footer siteConfig={siteConfig} />
+  </body>
 </html>

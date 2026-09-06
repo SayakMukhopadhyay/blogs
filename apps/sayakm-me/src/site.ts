@@ -13,6 +13,7 @@ export const siteConfig: SiteConfig = {
   cover: {
     image: coverImage,
     alt: 'Close-up view of the gears inside an antique watch.',
+    focalPoint: { x: 50, y: 50 },
     credit: {
       kind: 'photo',
       creator: 'Josh Redd',
@@ -40,6 +41,7 @@ export const siteConfig: SiteConfig = {
     {
       label: 'Home',
       href: '/',
+      icon: 'home',
     },
     {
       label: 'Uses',
@@ -52,10 +54,12 @@ export const siteConfig: SiteConfig = {
     {
       label: 'GitHub',
       href: 'https://github.com/SayakMukhopadhyay',
+      icon: 'github',
     },
     {
       label: 'LinkedIn',
       href: 'https://www.linkedin.com/in/sayak-mukhopadhyay-90852790/',
+      icon: 'linkedin',
     },
   ],
   tagLabels: {

@@ -1,6 +1,6 @@
 ---
-import { Image } from 'astro:assets';
 import type { SiteConfig } from '../config/types';
+import NavigationIcon from './NavigationIcon.astro';
 interface Props {
   siteConfig: SiteConfig;
 }
@@ -9,31 +9,43 @@ const currentPath = Astro.url.pathname;
 ---
 
 <header class="site-header">
-  <a class="brand" href="/" aria-label={`${siteConfig.title} home`}
-    ><Image src={siteConfig.logo} alt="" width={52} height={52} /><span
-      ><strong>{siteConfig.title}</strong><small>{siteConfig.description}</small
-      ></span
-    ></a
-  >
-  <nav aria-label="Primary navigation">
-    <ul>
-      {
-        siteConfig.navigation.map((item) => {
-          const external = item.href.startsWith('http');
-          return (
-            <li>
-              <a
-                href={item.href}
-                aria-current={
-                  !external && currentPath === item.href ? 'page' : undefined
-                }
-              >
-                {item.label}
-              </a>
-            </li>
-          );
-        })
-      }
-    </ul>
-  </nav>
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label={`${siteConfig.title} home`}>
+      {siteConfig.title}
+    </a>
+    <nav aria-label="Primary navigation">
+      <ul>
+        {
+          siteConfig.navigation.map((item) => {
+            const external = item.href.startsWith('http');
+            const current =
+              !external && currentPath === item.href ? 'page' : undefined;
+            return (
+              <li>
+                {item.icon ? (
+                  <a
+                    class="nav-icon-link"
+                    href={item.href}
+                    aria-current={current}
+                    aria-label={item.label}
+                    data-tooltip={item.label}
+                  >
+                    <NavigationIcon icon={item.icon} />
+                  </a>
+                ) : (
+                  <a
+                    class="nav-text-link"
+                    href={item.href}
+                    aria-current={current}
+                  >
+                    {item.label}
+                  </a>
+                )}
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+  </div>
 </header>

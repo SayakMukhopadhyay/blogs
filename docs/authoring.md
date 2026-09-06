@@ -64,6 +64,9 @@ Add an optional hero through frontmatter:
 hero:
   image: ../../assets/blog/my-new-post/hero.jpg
   alt: Meaningful description of the hero image.
+  focalPoint:
+    x: 50
+    y: 40
   caption: Photograph by Example Creator
   credit:
     kind: photo
@@ -75,6 +78,11 @@ hero:
     originalAssetUrl: https://cdn.example.com/exact-downloaded-file.jpg
     licenseUrl: https://example.com/license
 ```
+
+Hero images use a responsive cinematic crop. When the centred default clips an
+important subject, add `focalPoint` with percentage coordinates from `0` to
+`100`: `x` moves the focus from left to right and `y` moves it from top to
+bottom. Omit `focalPoint` when `{ x: 50, y: 50 }` is appropriate.
 
 `credit.kind` must be `photo`, `screenshot`, or `artwork`. Only `creator` is required inside `credit`; include every other field that is known and applicable. Never invent a creator, source page, provider, or licence. An intentionally decorative hero may use an empty `alt`, but content-bearing images require meaningful alternative text.
 

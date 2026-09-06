@@ -11,14 +11,24 @@ export interface ImageCredit {
   licenseUrl?: string;
 }
 
+export interface FocalPoint {
+  x: number;
+  y: number;
+}
+
 export interface SiteImage {
   image: ImageMetadata;
   alt: string;
   credit?: ImageCredit;
+  focalPoint?: FocalPoint;
 }
+
+export type NavigationIcon = 'home' | 'github' | 'linkedin';
+
 export interface NavigationItem {
   label: string;
   href: string;
+  icon?: NavigationIcon;
 }
 export interface SiteConfig {
   title: string;

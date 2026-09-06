@@ -13,6 +13,7 @@ export const siteConfig: SiteConfig = {
   cover: {
     image: coverImage,
     alt: 'A dark ringed planet against a star field in Elite Dangerous.',
+    focalPoint: { x: 50, y: 50 },
     credit: {
       kind: 'screenshot',
       creator: 'Sayak Mukhopadhyay',
@@ -39,6 +40,7 @@ export const siteConfig: SiteConfig = {
     {
       label: 'Home',
       href: '/',
+      icon: 'home',
     },
     {
       label: 'Nebula Visit Log',

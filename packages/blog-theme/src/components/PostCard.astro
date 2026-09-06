@@ -12,6 +12,7 @@ const { siteConfig, post } = Astro.props;
 const { title, description, pubDate, tags, hero } = post.data;
 const { postPath, tagLabel, tagPath } = createRoutes(siteConfig);
 if (!pubDate) throw new Error(`Published post ${post.id} has no pubDate`);
+const focalPoint = hero?.focalPoint ?? { x: 50, y: 50 };
 ---
 
 <article class="post-card">
@@ -22,6 +23,7 @@ if (!pubDate) throw new Error(`Published post ${post.id} has no pubDate`);
         href={postPath(post.id)}
         tabindex="-1"
         aria-hidden="true"
+        style={`--focal-x: ${focalPoint.x}%; --focal-y: ${focalPoint.y}%`}
       >
         <Image
           src={hero.image}

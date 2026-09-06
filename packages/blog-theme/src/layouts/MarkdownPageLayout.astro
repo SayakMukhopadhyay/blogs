@@ -23,7 +23,7 @@ const updatedDate = frontmatter.updatedDate
   description={frontmatter.description}
   updatedDate={updatedDate}
   ><article class="article">
-    <header class="article-header">
+    <header class="article-header reading-column">
       <h1>{frontmatter.title}</h1>{
         updatedDate && (
           <p class="updated-date">
@@ -31,6 +31,6 @@ const updatedDate = frontmatter.updatedDate
           </p>
         )
       }
-    </header><div class="prose"><slot /></div>
+    </header><div class="prose reading-column"><slot /></div>
   </article></BaseLayout
 >
