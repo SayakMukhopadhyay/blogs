@@ -408,7 +408,7 @@ a:focus-visible {
 
 .feature-image {
   width: 100%;
-  height: min(45vw, 62svh);
+  height: min(36vw, 50svh);
   max-width: none;
   object-fit: cover;
   object-position: var(--focal-x) var(--focal-y);
@@ -588,8 +588,8 @@ a:focus-visible {
   }
 
   .feature-image {
-    height: 60vw;
-    max-height: 62svh;
+    height: 48vw;
+    max-height: 50svh;
   }
 
   .post-card {
