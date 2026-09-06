@@ -22,7 +22,9 @@ const { tagLabel, tagPath } = createRoutes(siteConfig);
   pubDate={pubDate}
   updatedDate={showUpdated ? updatedDate : undefined}
   ><article class="article">
-    <header class="article-header reading-column">
+    {hero && <FeatureImage hero={hero} />}<header
+      class="article-header reading-column"
+    >
       <FormattedDate siteConfig={siteConfig} date={pubDate} />{
         showUpdated && (
           <p class="updated-date">
@@ -40,9 +42,7 @@ const { tagLabel, tagPath } = createRoutes(siteConfig);
           </ul>
         )
       }
-    </header>{hero && <FeatureImage hero={hero} />}<div
-      class="prose reading-column"
-    >
+    </header><div class="prose reading-column">
       <slot />
     </div>
   </article></BaseLayout
