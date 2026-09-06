@@ -14,7 +14,7 @@ const { siteConfig } = Astro.props;
   title={siteConfig.author.name}
   description={siteConfig.author.bio ?? siteConfig.description}
   image={siteConfig.author.profileImage}
-  ><article class="author-profile">
+  ><article class="content-shell page-section author-profile">
     <figure>
       <Image
         src={siteConfig.author.profileImage}

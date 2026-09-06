@@ -15,6 +15,14 @@ const credit = z
   })
   .strict();
 
+const focalPoint = z
+  .object({
+    x: z.number().min(0).max(100),
+    y: z.number().min(0).max(100),
+  })
+  .strict()
+  .default({ x: 50, y: 50 });
+
 export function createBlogCollection() {
   return defineCollection({
     loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
@@ -33,6 +41,7 @@ export function createBlogCollection() {
               alt: z.string(),
               caption: z.string().min(1).optional(),
               credit: credit.optional(),
+              focalPoint,
             })
             .strict()
             .optional(),

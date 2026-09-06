@@ -13,6 +13,7 @@ export const siteConfig: SiteConfig = {
   cover: {
     image: coverImage,
     alt: 'A character overlooking a lakeside settlement in Pax Dei.',
+    focalPoint: { x: 50, y: 50 },
     credit: {
       kind: 'screenshot',
       creator: 'Sayak Mukhopadhyay',
@@ -39,6 +40,7 @@ export const siteConfig: SiteConfig = {
     {
       label: 'Home',
       href: '/',
+      icon: 'home',
     },
   ],
   tagLabels: {

@@ -24,6 +24,14 @@ All product names, trademarks, and registered trademarks remain the property of 
 
 The bundled Atkinson Hyperlegible regular and bold font files are Copyright 2020 Braille Institute of America, Inc. and are distributed under the SIL Open Font License, Version 1.1. See the [font license](LICENSE-FONT.md).
 
+## Navigation icons
+
+The GitHub and LinkedIn navigation glyphs use path data adapted from
+[Simple Icons](https://simpleicons.org/), distributed under
+[CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).
+The home navigation glyph is original to this repository. Brand names and
+marks remain the property of their respective owners.
+
 ## Dependencies
 
 Third-party packages referenced by the application manifests and root `package-lock.json` remain subject to the licenses selected by their respective copyright holders.
