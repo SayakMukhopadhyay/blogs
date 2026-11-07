@@ -1,85 +1,21 @@
+# $schema: https://raw.githubusercontent.com/SayakMukhopadhyay/github-actions/v1/schemas/github-workflow.schema.json
 name: Trigger Deployment to GitHub Pages
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - .github/workflows/publish.yml
-      - .nvmrc
-      - .npmrc
-      - package.json
-      - package-lock.json
-      - tsconfig.base.json
-      - apps/**
-      - packages/**
-  workflow_dispatch:
+  workflow_call:
+    secrets:
+      BLOGS_PUBLISHER_TOKEN:
+        description: Token used to dispatch the public Pages repositories
+        required: true
 
-permissions:
-  contents: read
-
-concurrency:
-  group: trigger-pages
-  cancel-in-progress: false
+permissions: {}
 
 jobs:
-  build:
-    name: Build ${{ matrix.app }}
-    if: ${{ github.event_name == 'push' || github.ref == 'refs/heads/main' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        app:
-          - cmdrgarud-blog
-          - garudkarmadei-blog
-          - sayakm-me
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Check formatting
-        run: npm run check --workspace="${{ matrix.app }}"
-
-      - name: Build site
-        run: npm run build --workspace="${{ matrix.app }}"
-
-      - name: Validate generated output
-        shell: bash
-        run: |
-          test -f "apps/${{ matrix.app }}/dist/index.html"
-
-          if find "apps/${{ matrix.app }}/dist" -type l -print -quit | grep -q .; then
-            echo "Generated output must not contain symbolic links." >&2
-            exit 1
-          fi
-
-      - name: Upload generated site
-        uses: actions/upload-artifact@v7
-        with:
-          name: site-${{ matrix.app }}
-          path: apps/${{ matrix.app }}/dist
-          if-no-files-found: error
-          include-hidden-files: true
-          retention-days: 7
-
   dispatch:
     name: Dispatch ${{ matrix.app }}
-    needs: build
-    if: ${{ needs.build.result == 'success' && (github.event_name == 'push' || github.ref == 'refs/heads/main') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions: {}
     strategy:
       fail-fast: false
       matrix:
@@ -93,27 +29,8 @@ jobs:
 
     steps:
       - name: Dispatch destination deployment
-        uses: actions/github-script@v9
-        env:
-          APP_NAME: ${{ matrix.app }}
-          ARTIFACT_NAME: site-${{ matrix.app }}
-          DESTINATION_REPOSITORY: ${{ matrix.destination }}
-          SOURCE_REPOSITORY: ${{ github.repository }}
-          SOURCE_RUN_ID: ${{ github.run_id }}
-          SOURCE_SHA: ${{ github.sha }}
+        uses: SayakMukhopadhyay/github-actions/dispatch-pages-deployment@v1
         with:
           github-token: ${{ secrets.BLOGS_PUBLISHER_TOKEN }}
-          retries: 3
-          script: |
-            await github.rest.repos.createDispatchEvent({
-              owner: 'SayakMukhopadhyay',
-              repo: process.env.DESTINATION_REPOSITORY,
-              event_type: 'deploy-pages',
-              client_payload: {
-                app: process.env.APP_NAME,
-                artifact_name: process.env.ARTIFACT_NAME,
-                source_repository: process.env.SOURCE_REPOSITORY,
-                source_run_id: process.env.SOURCE_RUN_ID,
-                source_sha: process.env.SOURCE_SHA,
-              },
-            });
+          target-repository: SayakMukhopadhyay/${{ matrix.destination }}
+          artifact-name: site-${{ matrix.app }}

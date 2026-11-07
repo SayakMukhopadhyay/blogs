@@ -1,0 +1,46 @@
+# $schema: https://raw.githubusercontent.com/SayakMukhopadhyay/github-actions/v1/schemas/github-workflow.schema.json
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/pipeline.yml
+      - .github/workflows/ci.yml
+      - .github/workflows/trigger-deploy-pages.yml
+      - .nvmrc
+      - package.json
+      - package-lock.json
+      - tsconfig.base.json
+      - apps/**
+      - packages/**
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ci:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+    with:
+      publish-artifacts: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') }}
+
+  deploy-pages:
+    if: >-
+      github.event_name == 'push' ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    needs:
+      - ci
+    permissions: {}
+    uses: ./.github/workflows/trigger-deploy-pages.yml
+    secrets:
+      BLOGS_PUBLISHER_TOKEN: ${{ secrets.BLOGS_PUBLISHER_TOKEN }}
