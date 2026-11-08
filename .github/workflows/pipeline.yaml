@@ -5,9 +5,9 @@ on:
     branches:
       - main
     paths:
-      - .github/workflows/pipeline.yml
-      - .github/workflows/ci.yml
-      - .github/workflows/trigger-deploy-pages.yml
+      - .github/workflows/pipeline.yaml
+      - .github/workflows/ci.yaml
+      - .github/workflows/trigger-deploy-pages.yaml
       - .nvmrc
       - package.json
       - package-lock.json
@@ -29,7 +29,7 @@ jobs:
   ci:
     permissions:
       contents: read
-    uses: ./.github/workflows/ci.yml
+    uses: ./.github/workflows/ci.yaml
     with:
       publish-artifacts: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') }}
 
@@ -40,6 +40,6 @@ jobs:
     needs:
       - ci
     permissions: {}
-    uses: ./.github/workflows/trigger-deploy-pages.yml
+    uses: ./.github/workflows/trigger-deploy-pages.yaml
     secrets:
       BLOGS_PUBLISHER_TOKEN: ${{ secrets.BLOGS_PUBLISHER_TOKEN }}
