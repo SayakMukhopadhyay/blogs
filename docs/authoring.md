@@ -2,11 +2,11 @@
 
 This repository is the only content source for all three sites:
 
-| Site                 | npm workspace        | Post directory                              |
-| -------------------- | -------------------- | ------------------------------------------- |
-| `sayakm.me`          | `sayakm-me`          | `apps/sayakm-me/src/content/blog/`          |
-| `cmdrgarud.blog`     | `cmdrgarud-blog`     | `apps/cmdrgarud-blog/src/content/blog/`     |
-| `garudkarmadei.blog` | `garudkarmadei-blog` | `apps/garudkarmadei-blog/src/content/blog/` |
+| Site                 | npm workspace                | Post directory                              |
+| -------------------- | ---------------------------- | ------------------------------------------- |
+| `sayakm.me`          | `@sayakm/sayakm-me`          | `apps/sayakm-me/src/content/blog/`          |
+| `cmdrgarud.blog`     | `@sayakm/cmdrgarud-blog`     | `apps/cmdrgarud-blog/src/content/blog/`     |
+| `garudkarmadei.blog` | `@sayakm/garudkarmadei-blog` | `apps/garudkarmadei-blog/src/content/blog/` |
 
 ## Create the post
 
@@ -44,10 +44,10 @@ The content schema rejects a published post without `pubDate`, a draft with `pub
 
 ## Add images
 
-Put post-specific images under:
+Put post-specific images under the application directory (for example, `sayakm-me`):
 
 ```text
-apps/<workspace>/src/assets/blog/<post-id>/
+apps/<app-directory>/src/assets/blog/<post-id>/
 ```
 
 Preserve exact filename casing. Prefer descriptive filenames for new material. Do not hotlink a remote image when a licensed local copy is appropriate.

@@ -6,7 +6,7 @@ Authoritative source monorepo for the three Astro sites:
 - `apps/cmdrgarud-blog` publishes to [cmdrgarud.blog](https://cmdrgarud.blog).
 - `apps/garudkarmadei-blog` publishes to [garudkarmadei.blog](https://garudkarmadei.blog).
 
-The applications share build-time, server-rendered Astro code through the private `@blogs/blog-theme` workspace. GitHub Actions builds each application once, sends its immutable artifact to the corresponding destination repository, and deploys it there with GitHub Pages. Generated output is never committed.
+The applications share build-time, server-rendered Astro code through the private `@sayakm/blog-theme` workspace. GitHub Actions builds each application once, sends its immutable artifact to the corresponding destination repository, and deploys it there with GitHub Pages. Generated output is never committed.
 
 See [GitHub Pages deployment](docs/deployment.md) for the publishing architecture, fine-grained personal access token permissions, repository configuration, and destination contract.
 
@@ -18,10 +18,10 @@ Use the installed npm executable from the repository root:
 
 ```console
 npm ci
-npm run dev --workspace=sayakm-me
+npm run dev --workspace=@sayakm/sayakm-me
 ```
 
-Replace the workspace name with `cmdrgarud-blog` or `garudkarmadei-blog` as needed.
+Replace the workspace name with `@sayakm/cmdrgarud-blog` or `@sayakm/garudkarmadei-blog` as needed.
 
 Run all diagnostics or production builds with `npm run check` and `npm run build`. The application manifests retain their exact Astro dependency contracts, while the repository root owns the single npm lockfile.
 
