@@ -1,4 +1,3 @@
-# $schema: https://raw.githubusercontent.com/SayakMukhopadhyay/github-actions/v1/schemas/github-workflow.schema.json
 name: Trigger Deployment to GitHub Pages
 
 on:
