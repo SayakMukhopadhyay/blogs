@@ -1,4 +1,4 @@
-import type { SiteConfig } from '@blogs/blog-theme/config';
+import type { SiteConfig } from '@sayakm/blog-theme/config';
 import logoImage from './assets/site/logo.png';
 import coverImage from './assets/site/cover.png';
 import authorImage from './assets/site/author.png';

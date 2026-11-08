@@ -11,9 +11,9 @@ The sibling repositories `sayakm-me`, `cmdrgarud-blog`, and `garudkarmadei-blog`
 Use npm for dependency management and scripts. Do not introduce pnpm or another workspace manager. Run application commands from the root with `--workspace`, for example:
 
 ```console
-npm run dev --workspace=sayakm-me
-npm run check --workspace=sayakm-me
-npm run build --workspace=sayakm-me
+npm run dev --workspace=@sayakm/sayakm-me
+npm run check --workspace=@sayakm/sayakm-me
+npm run build --workspace=@sayakm/sayakm-me
 ```
 
 When starting a development server for automated work, use Astro's background mode through the selected workspace and stop it before handing work back.

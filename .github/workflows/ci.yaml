@@ -54,7 +54,7 @@ jobs:
           node-version-file: .nvmrc
 
       - name: Check and build site
-        run: npm run build --workspace="${{ matrix.app }}"
+        run: npm run build --workspace="apps/${{ matrix.app }}"
 
       - name: Validate generated site
         uses: SayakMukhopadhyay/github-actions/validate-static-site@v1

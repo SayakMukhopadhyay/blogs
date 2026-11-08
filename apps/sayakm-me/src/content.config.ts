@@ -1,4 +1,4 @@
-import { createBlogCollection } from '@blogs/blog-theme/content';
+import { createBlogCollection } from '@sayakm/blog-theme/content';
 
 const blog = createBlogCollection();
 

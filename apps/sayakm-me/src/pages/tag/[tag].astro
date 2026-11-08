@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { getCollection } from 'astro:content';
-import TagPage from '@blogs/blog-theme/pages/TagPage.astro';
+import TagPage from '@sayakm/blog-theme/pages/TagPage.astro';
 import { siteConfig } from '../../site';
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
