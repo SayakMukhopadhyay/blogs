@@ -6,7 +6,15 @@ import globals from 'globals';
 import typescriptEslint from 'typescript-eslint';
 
 export default defineConfig(
-  globalIgnores(['**/.astro/**', '**/dist/**', '**/node_modules/**']),
+  globalIgnores([
+    '**/.astro/**',
+    '**/.next/**',
+    '**/.source/**',
+    '**/dist/**',
+    '**/out/**',
+    '**/node_modules/**',
+    '**/next-env.d.ts',
+  ]),
   eslint.configs.recommended,
   typescriptEslint.configs.recommended,
   eslintPluginAstro.configs['flat/recommended'],
