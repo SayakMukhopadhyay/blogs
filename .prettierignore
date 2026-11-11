@@ -13,3 +13,11 @@ LICENSE-*.md
 # Migrated prose is reviewed content, not source-code formatting input
 apps/*/src/content/blog/**/*.md
 apps/*/src/pages/**/*.md
+
+node_modules/
+.next/
+.source/
+out/
+tsconfig.tsbuildinfo
+
+next-env.d.ts
