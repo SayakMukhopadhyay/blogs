@@ -23,6 +23,12 @@ npm run dev --workspace=@sayakm/sayakm-me
 
 Replace the workspace name with `@sayakm/cmdrgarud-blog` or `@sayakm/garudkarmadei-blog` as needed.
 
+`apps/sample-blog` is a Next.js and Fumadocs static-export experiment in the
+`@sayakm/sample-blog` workspace. Run it with
+`npm run dev --workspace=@sayakm/sample-blog` from this root. See its
+[README](apps/sample-blog/README.md) for checks and a static preview. It is not part
+of the three production sites' deployment workflows.
+
 Run all diagnostics or production builds with `npm run check` and `npm run build`. The application manifests retain their exact Astro dependency contracts, while the repository root owns the single npm lockfile.
 
 Run the repository-wide code-quality tools from the root:

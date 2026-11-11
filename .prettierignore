@@ -1,7 +1,11 @@
 # Generated files and installed dependencies
 **/.astro/
+**/.next/
+**/.source/
 **/dist/
+**/out/
 **/node_modules/
+**/next-env.d.ts
 
 # Preserve canonical licence text verbatim
 LICENSE-*.md
