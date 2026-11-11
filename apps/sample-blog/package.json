@@ -2,6 +2,7 @@
   "name": "sample-blog",
   "version": "0.0.59",
   "private": true,
+  "type": "module",
   "scripts": {
     "build": "next build",
     "dev": "next dev",
