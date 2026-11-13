@@ -7,6 +7,7 @@
     "build": "next build",
     "dev": "next dev",
     "start": "serve out",
+    "check": "npm run types:check",
     "types:check": "next typegen && tsc --noEmit",
     "lint": "eslint"
   },
