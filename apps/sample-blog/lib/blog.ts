@@ -51,9 +51,9 @@ interface BlogPage {
 /**
  * URL of blog routes, like `getBlogUrl(['tags'], locale)` for the tags page.
  *
- * With i18n, pass your config to it: `createGetUrl('/blog', i18n)`.
+ * With i18n, pass your config to it: `createGetUrl('/', i18n)`.
  */
-export const getBlogUrl = createGetUrl('/blog');
+export const getBlogUrl = createGetUrl('/');
 
 /** lowercase, whitespace replaced by `-` */
 export function tagSlug(tag: string): string {
