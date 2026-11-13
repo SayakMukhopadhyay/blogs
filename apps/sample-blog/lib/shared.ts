@@ -1,29 +1,19 @@
 import { createGetUrl } from 'fumadocs-core/source';
 
 export const appName = 'Sample Blog';
-export const docsRoute = '/docs';
-export const docsImageRoute = '/og/docs';
-export const docsContentRoute = '/llms.mdx/docs';
+export const blogsContentRoute = '/llms.mdx/blog';
 
 // fill this with your actual GitHub info, for example:
 export const gitConfig = {
-  user: 'fuma-nama',
-  repo: 'fumadocs',
+  user: 'SayakMukhopadhyay',
+  repo: 'blogs',
   branch: 'main',
 };
 
-const getContentUrl = createGetUrl(docsContentRoute);
+const getMarkdownUrl = createGetUrl(blogsContentRoute);
 
-export function getPageMarkdownUrl(page: { slugs: string[]; locale?: string }) {
+export function getBlogMarkdownUrl(page: { slugs: string[]; locale?: string }) {
   const segments = [...page.slugs, 'content.md'];
 
-  return { segments, url: getContentUrl(segments, page.locale) };
-}
-
-const getImageUrl = createGetUrl(docsImageRoute);
-
-export function getPageImageUrl(page: { slugs: string[]; locale?: string }) {
-  const segments = [...page.slugs, 'image.png'];
-
-  return { segments, url: getImageUrl(segments, page.locale) };
+  return { segments, url: getMarkdownUrl(segments, page.locale) };
 }

@@ -1,8 +1,8 @@
 # Sample blog
 
 Next.js static-export experiment using Fumadocs Core/UI 16.18.4 and Fumadocs MDX
-15.5.3. The installed CLI blog components are integrated with the existing docs
-app. This workspace is separate from the three production Astro sites.
+15.5.3. The site contains the blog and its tag archives, using the installed CLI
+blog components. This workspace is separate from the three production Astro sites.
 
 ## Develop and check
 
@@ -25,24 +25,42 @@ The workspace's `check` script also participates in the root `npm run check`.
 The installed Next.js 16.4.5 exporter writes some React Server Component segment
 assets under nested paths on Windows, while the browser requests dotted
 filenames. Those prefetch requests return 404 in the static preview, and
-navigation falls back to a full page load. This affects the existing docs as well
-as the blog. Direct HTML routes and the exported search index work. The production
-build also retains the scaffold's warning about an unset `metadataBase`; choose
-the final deployment origin before configuring social image URLs.
+navigation falls back to a full page load. Direct HTML routes and the exported
+search index work.
 
 ## Routes and content
 
-- `/blog` lists posts, newest first.
-- `/blog/<slug>` renders a post with author, date, tags, table of contents, sharing,
+- `/` lists posts, newest first.
+- `/<slug>` renders a post with author, date, tags, table of contents, sharing,
   and newer/older navigation.
-- `/blog/tags` lists tags with post counts; `/blog/tags/<tag>` lists matching posts.
-- `/docs` retains the existing documentation. Search covers both docs and posts
-  through the exported `/api/search` index.
+- `/tags` lists tags with post counts; `/tags/<tag>` lists matching posts.
+- Search covers blog posts through the exported `/api/search` index.
+
+The listing lives in `app/(home)/page.tsx` and uses the home layout. Article and
+tag pages live in the `app/(blogs)` route group and use its own layout.
+
+## LLM text endpoints
+
+- `/llms.txt` indexes the blog posts and links directly to their Markdown versions.
+- `/llms.mdx/blog/<slug>/content.md` serves one processed Markdown article.
+- `/llms-full.txt` combines the articles into one text file. This convenience is
+  included for the current small collection; clients can use individual articles
+  as the blog grows.
+
+These files are generated during the static build. The Markdown route enumerates
+the blog's slugs, and unknown posts return 404. It does not depend on a running
+Next.js server, a proxy, or request-header negotiation.
+
+Fumadocs MDX exports processed Markdown with `includeProcessedMarkdown: true`.
+Callouts retain their JSX in text exports. Author internal
+links using root-relative public URLs, such as `/writing-posts` and `/tags`; those
+links are preserved in HTML and text exports.
 
 Add flat, lowercase kebab-case `.md` or `.mdx` files to `content/blog`; the filename
-is the post slug. Reserve `index` and `tags` for the blog and tag indexes. Relative
-file links between posts are resolved through the blog loader. Prefer Markdown;
-use MDX when a shared component is needed.
+is the post slug. Root article slugs share a namespace with static endpoints:
+reserve `index`, `tags`, `llms.txt`, and `llms-full.txt`, and avoid the `api` and
+`llms.mdx` namespaces for future routing. Prefer Markdown; use MDX when a shared
+component is needed.
 
 ```yaml
 ---
@@ -78,6 +96,8 @@ export after adding or changing content. Unknown posts and tags return 404.
 - [Fumadocs MDX Macro API](https://www.fumadocs.dev/docs/mdx/macro)
 - [Next.js static build](https://www.fumadocs.dev/docs/next/deploying/static)
 - [Built-in static search](https://www.fumadocs.dev/docs/headless/search/orama#static-mode)
+- [AI and LLM text output](https://www.fumadocs.dev/docs/next/integrations/llms)
+- [Markdown rendering](https://www.fumadocs.dev/docs/headless/utils/markdown)
 
 The collection uses the Macro API already present in this scaffold, so it does
 not need a `source.config.ts` file or a generated `.source` import.

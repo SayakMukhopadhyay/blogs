@@ -1,37 +1,19 @@
 import { llms, loader } from 'fumadocs-core/source';
-import { docsRoute } from './shared';
-import { defineCollections, defineDocs } from 'fumadocs-mdx/macro';
-import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
+import { defineCollections } from 'fumadocs-mdx/macro';
 import { type BlogAuthor, blogPageSchema } from './blog';
-
-const docs = defineDocs({
-  dir: 'content/docs',
-  docs: {
-    schema: pageSchema,
-    postprocess: {
-      includeProcessedMarkdown: true,
-    },
-  },
-  meta: {
-    schema: metaSchema,
-  },
-});
-
-// See https://fumadocs.dev/docs/headless/source-api for more info
-export const source = loader({
-  baseUrl: docsRoute,
-  source: docs.toFumadocsSource(),
-  plugins: [],
-});
+import { getBlogMarkdownUrl } from './shared';
 
 const blog = defineCollections({
   type: 'doc',
   dir: 'content/blog',
   schema: blogPageSchema,
+  postprocess: {
+    includeProcessedMarkdown: true,
+  },
 });
 
 export const blogSource = loader({
-  baseUrl: '/blog',
+  baseUrl: '/',
   source: blog.toFumadocsSource(),
 });
 
@@ -44,7 +26,11 @@ export const blogAuthors: Record<string, BlogAuthor> = {
   },
 };
 
-export const docsLlms = llms(source, {
+export const blogLlms = llms(blogSource, {
+  renderUrl: (node, { lang }) => {
+    const page = blogSource.getNodePage(node, lang);
+    return page ? getBlogMarkdownUrl(page).url : node.url;
+  },
   renderPage: async (page) => `# ${page.data.title} (${page.url})
 
 ${await page.data.getText('processed')}`,
