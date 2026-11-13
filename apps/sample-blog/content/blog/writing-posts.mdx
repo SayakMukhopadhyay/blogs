@@ -1,0 +1,31 @@
+---
+title: Writing blog posts
+description: Add Markdown or MDX posts with frontmatter, tags, and authors.
+date: 2026-11-12
+tags: [Fumadocs, Writing]
+authors: [sayak]
+---
+
+Posts live in `content/blog`. Use Markdown for ordinary prose and MDX when a post
+needs a component.
+
+## Add frontmatter
+
+Give each file a title and description. Set `date` to a calendar date, `tags` to
+the labels readers can browse, and `authors` to keys registered in `lib/source.ts`.
+
+```yaml
+title: My next post
+description: What this post covers.
+date: 2026-11-12
+tags: [Writing]
+authors: [sayak]
+```
+
+## Use shared components
+
+The blog uses the same MDX component mapping as the documentation.
+
+<Callout title="Markdown and MDX">
+  Both file types become static pages, with a table of contents generated from their headings.
+</Callout>

@@ -1,7 +1,8 @@
 import { llms, loader } from 'fumadocs-core/source';
 import { docsContentRoute, docsImageRoute, docsRoute } from './shared';
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { defineCollections, defineDocs } from 'fumadocs-mdx/macro';
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
+import { type BlogAuthor, blogPageSchema } from './blog';
 
 const docs = defineDocs({
   dir: 'content/docs',
@@ -22,6 +23,26 @@ export const source = loader({
   source: docs.toFumadocsSource(),
   plugins: [],
 });
+
+const blog = defineCollections({
+  type: 'doc',
+  dir: 'content/blog',
+  schema: blogPageSchema,
+});
+
+export const blogSource = loader({
+  baseUrl: '/blog',
+  source: blog.toFumadocsSource(),
+});
+
+export const blogAuthors: Record<string, BlogAuthor> = {
+  sayak: {
+    name: 'Sayak Mukhopadhyay',
+    title: 'Author',
+    url: 'https://sayakm.me',
+    image: 'https://avatars.githubusercontent.com/u/13748882',
+  },
+};
 
 export const docsLlms = llms(source, {
   renderPage: async (page) => `# ${page.data.title} (${page.url})
