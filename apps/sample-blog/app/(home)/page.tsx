@@ -1,18 +1,27 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import { BlogCards, BlogDescription, BlogHeader, BlogTitle } from '@/components/blog';
+import { getPosts } from '@/lib/blog';
+import { blogAuthors, blogSource } from '@/lib/source';
 
-export default function HomePage() {
+export const metadata: Metadata = {
+  title: 'Blog',
+  description: 'Browse the latest blog posts.',
+};
+
+export default function Page() {
+  const posts = getPosts(blogSource.getPages(), blogAuthors);
+
   return (
-    <div className="flex flex-col justify-center text-center flex-1">
-      <h1 className="text-2xl font-bold mb-4">Sample Blog</h1>
-      <p className="text-fd-muted-foreground">A blog and documentation powered by Fumadocs.</p>
-      <div className="mt-6 flex justify-center gap-6">
-        <Link href="/blog" className="font-medium underline">
-          Read the blog
+    <div className="mx-auto flex w-full max-w-(--fd-layout-width) flex-col gap-4 px-4 py-12">
+      <BlogHeader>
+        <BlogTitle>Blog</BlogTitle>
+        <BlogDescription>Browse the latest blog posts.</BlogDescription>
+        <Link href="/tags" className="text-sm text-fd-primary hover:underline">
+          Browse tags
         </Link>
-        <Link href="/docs" className="font-medium underline">
-          Read the documentation
-        </Link>
-      </div>
+      </BlogHeader>
+      <BlogCards posts={posts} />
     </div>
   );
 }
