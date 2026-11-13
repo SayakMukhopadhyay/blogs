@@ -6,9 +6,14 @@ tags: [Announcements, Fumadocs]
 authors: [sayak]
 ---
 
-This sample blog shares its layout and Markdown components with the documentation.
+This sample blog uses Fumadocs for its layout, Markdown components, and search.
 
 ## Explore the blog
 
 Each post has an author, publication date, and links to its tags. Use the navigation
 below the post to move between newer and older entries.
+
+## Write a post
+
+Read [Writing blog posts](/writing-posts) for a Markdown and MDX example, or
+browse [all tags](/tags).

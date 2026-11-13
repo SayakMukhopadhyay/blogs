@@ -24,8 +24,8 @@ npm run dev --workspace=@sayakm/sayakm-me
 Replace the workspace name with `@sayakm/cmdrgarud-blog` or `@sayakm/garudkarmadei-blog` as needed.
 
 `apps/sample-blog` is a Next.js and Fumadocs static-export experiment in the
-`@sayakm/sample-blog` workspace. Run it with
-`npm run dev --workspace=@sayakm/sample-blog` from this root. See its
+`sample-blog` workspace. Run it with
+`npm run dev --workspace=sample-blog` from this root. See its
 [README](apps/sample-blog/README.md) for checks and a static preview. It is not part
 of the three production sites' deployment workflows.
 

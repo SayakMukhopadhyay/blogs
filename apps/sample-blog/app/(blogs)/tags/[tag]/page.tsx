@@ -1,9 +1,10 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { BlogCards, BlogHeader, BlogTitle } from '@/components/blog';
+import { BlogBackLink, BlogCards, BlogHeader, BlogTitle } from '@/components/blog';
 import { getPosts, getTagPosts, getTags } from '@/lib/blog';
 import { blogAuthors, blogSource } from '@/lib/source';
 
-export default async function Page(props: PageProps<'/blog/tags/[tag]'>) {
+export default async function Page(props: PageProps<'/tags/[tag]'>) {
   const { tag } = await props.params;
   const result = getTagPosts(getPosts(blogSource.getPages(), blogAuthors), tag);
   if (!result) notFound();
@@ -11,6 +12,7 @@ export default async function Page(props: PageProps<'/blog/tags/[tag]'>) {
   return (
     <div className="mx-auto flex w-full max-w-(--fd-layout-width) flex-col gap-4 px-4 py-12">
       <BlogHeader>
+        <BlogBackLink href="/tags">All Tags</BlogBackLink>
         <BlogTitle>{result.tag.name}</BlogTitle>
       </BlogHeader>
       <BlogCards posts={result.posts} />
@@ -20,4 +22,15 @@ export default async function Page(props: PageProps<'/blog/tags/[tag]'>) {
 
 export function generateStaticParams() {
   return getTags(getPosts(blogSource.getPages())).map((tag) => ({ tag: tag.slug }));
+}
+
+export async function generateMetadata(props: PageProps<'/tags/[tag]'>): Promise<Metadata> {
+  const { tag } = await props.params;
+  const result = getTagPosts(getPosts(blogSource.getPages()), tag);
+  if (!result) notFound();
+
+  return {
+    title: result.tag.name,
+    description: `Blog posts tagged ${result.tag.name}.`,
+  };
 }
