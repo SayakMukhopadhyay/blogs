@@ -1,0 +1,22 @@
+import type { BlogAuthor } from '@sayakm/blog-theme/blog';
+import { createContentSources } from '@sayakm/blog-theme/source';
+import { blog } from '@/.source/server';
+
+export const { blogSource, blogLlms } = createContentSources(blog);
+
+const authors = {
+  sayak: {
+    name: 'Sayak Mukhopadhyay',
+    title: 'Author',
+    url: 'https://sayakm.me',
+    image: '/images/site/author.png',
+    bio: 'Developer, engineer, running after the next shiny piece of technology',
+    location: 'Kolkata, India',
+    imageCredit: {
+      kind: 'photo',
+      creator: 'Sayak Mukhopadhyay',
+    },
+  },
+};
+
+export const blogAuthors: Record<string, BlogAuthor> = authors;

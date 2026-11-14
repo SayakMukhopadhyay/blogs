@@ -22,7 +22,7 @@ All product names, trademarks, and registered trademarks remain the property of 
 
 ## Fonts
 
-The bundled Atkinson Hyperlegible regular and bold font files are Copyright 2020 Braille Institute of America, Inc. and are distributed under the SIL Open Font License, Version 1.1. See the [font license](LICENSE-FONT.md).
+The applications use Inter through Next.js font loading, following the Fumadocs sample. Inter is Copyright 2020 The Inter Project Authors and is distributed under the SIL Open Font License, Version 1.1. See the [font license](LICENSE-FONT.md) and [upstream licence](https://github.com/google/fonts/blob/main/ofl/inter/OFL.txt).
 
 ## Navigation icons
 

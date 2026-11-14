@@ -1,12 +1,12 @@
-import eslint from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import eslintConfigPrettier from 'eslint-config-prettier/flat';
-import eslintPluginAstro from 'eslint-plugin-astro';
+import nextVitals from 'eslint-config-next/core-web-vitals';
+import nextTypeScript from 'eslint-config-next/typescript';
 import globals from 'globals';
-import typescriptEslint from 'typescript-eslint';
 
 export default defineConfig(
   globalIgnores([
+    'apps/sample-blog/**',
     '**/.astro/**',
     '**/.next/**',
     '**/.source/**',
@@ -15,13 +15,15 @@ export default defineConfig(
     '**/node_modules/**',
     '**/next-env.d.ts',
   ]),
-  eslint.configs.recommended,
-  typescriptEslint.configs.recommended,
-  eslintPluginAstro.configs['flat/recommended'],
+  nextVitals,
+  nextTypeScript,
   {
-    files: ['**/*.{js,mjs,ts}'],
+    files: ['**/*.{js,mjs,ts,tsx}'],
     languageOptions: {
-      globals: globals.node,
+      globals: { ...globals.node, ...globals.browser },
+    },
+    settings: {
+      next: { rootDir: ['apps/*/'] },
     },
   },
   eslintConfigPrettier,
