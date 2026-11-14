@@ -7,8 +7,8 @@
     "node": ">=26.3.0"
   },
   "scripts": {
-    "build": "npm run build --workspaces --if-present",
-    "check": "npm run check --workspaces --if-present",
+    "build": "npm run build:sayakm-me && npm run build:cmdrgarud-blog && npm run build:garudkarmadei-blog",
+    "check": "npm run check --workspace=@sayakm/blog-theme && npm run check --workspace=@sayakm/sayakm-me && npm run check --workspace=@sayakm/cmdrgarud-blog && npm run check --workspace=@sayakm/garudkarmadei-blog",
     "lint": "eslint . --cache",
     "lint:fix": "eslint . --cache --fix",
     "format": "prettier . --write",
@@ -21,14 +21,13 @@
     "esbuild": true
   },
   "devDependencies": {
-    "@eslint/js": "10.0.1",
-    "eslint": "10.9.1",
+    "eslint": "^9.39.4",
     "eslint-config-prettier": "10.1.8",
-    "eslint-plugin-astro": "3.2.1",
     "globals": "17.11.0",
     "prettier": "3.9.6",
-    "prettier-plugin-astro": "0.14.1",
-    "typescript-eslint": "8.68.0"
+    "eslint-config-next": "16.4.5",
+    "typescript": "6.0.3",
+    "serve": "^14.2.7"
   },
   "workspaces": [
     "apps/*",

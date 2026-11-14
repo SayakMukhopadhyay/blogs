@@ -7,17 +7,15 @@
 **/node_modules/
 **/next-env.d.ts
 
+apps/sample-blog/
+
 # Preserve canonical licence text verbatim
 LICENSE-*.md
 
 # Migrated prose is reviewed content, not source-code formatting input
-apps/*/src/content/blog/**/*.md
-apps/*/src/pages/**/*.md
+apps/*/content/blog/**/*.md
+apps/*/content/blog/**/*.mdx
+apps/*/content/pages/**/*.md
+apps/*/content/pages/**/*.mdx
 
-node_modules/
-.next/
-.source/
-out/
 tsconfig.tsbuildinfo
-
-next-env.d.ts
