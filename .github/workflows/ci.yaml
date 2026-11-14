@@ -31,6 +31,9 @@ jobs:
       - name: Lint source
         run: npm run lint
 
+      - name: Check TypeScript
+        run: npm run check
+
   build:
     name: Build ${{ matrix.app }}
     needs:
@@ -59,14 +62,14 @@ jobs:
       - name: Validate generated site
         uses: SayakMukhopadhyay/github-actions/validate-static-site@v1
         with:
-          path: apps/${{ matrix.app }}/dist
+          path: apps/${{ matrix.app }}/out
 
       - name: Upload generated site
         if: inputs.publish-artifacts
         uses: actions/upload-artifact@v7
         with:
           name: site-${{ matrix.app }}
-          path: apps/${{ matrix.app }}/dist
+          path: apps/${{ matrix.app }}/out
           if-no-files-found: error
           include-hidden-files: true
           retention-days: 7

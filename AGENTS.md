@@ -2,7 +2,9 @@
 
 This npm-workspaces monorepo is the only authoritative source for `sayakm.me`, `cmdrgarud.blog`, and `garudkarmadei.blog`. Preserve the full domain-derived application names; `me` and `blog` represent top-level domains and are not removable suffixes.
 
-Keep site-specific content, assets, and identity within the corresponding directory under `apps/`. Maintain the consolidated content licence, media-rights notice, and provenance inventory at the repository root. Put genuinely shared Astro implementation in `packages/blog-theme` and keep it server-rendered with no hydration directives or client scripts.
+Keep site-specific content, assets, and identity within the corresponding directory under `apps/`. The three production applications use root-level `app/`, `lib/`, `content/`, and `public/` directories. Store all site images under `public/images/`, grouped into `blog/`, `site/`, and `pages/`, and reference them with root-relative `/images/...` URLs. Keep downloadable documents in `public/files/`. Do not add an application `src/` directory. Put common layout, components, styling, schemas, and content/rendering helpers in `packages/blog-theme`. Keep each application independently deployable. Maintain the consolidated content licence, media-rights notice, and provenance inventory at the repository root.
+
+Keep application routes as thin framework entry points. Shared document setup, page composition, data lookup, and search/Markdown endpoint behavior belong in the theme package. Follow the unchanged sample's behavior, components, Inter typography, neutral styling, and system theme. Do not port Astro functionality, extend the sample's UI or rendering, or add optional enhancements unless explicitly requested.
 
 The sibling repositories `sayakm-me`, `cmdrgarud-blog`, and `garudkarmadei-blog` are GitHub Pages deployment endpoints. They do not store generated output. Change the source application here and let the source publishing workflow dispatch an immutable artifact to the matching destination workflow.
 
@@ -16,11 +18,15 @@ npm run check --workspace=@sayakm/sayakm-me
 npm run build --workspace=@sayakm/sayakm-me
 ```
 
-When starting a development server for automated work, use Astro's background mode through the selected workspace and stop it before handing work back.
+Run development servers through the selected workspace, using a distinct port when running several applications. Stop servers started for automated work before handing work back. Production output is in each application's `out/` directory.
+
+Root `check` and `build` commands cover the three production applications and the shared package as appropriate. `apps/sample-blog` is a reference workspace, outside those commands.
 
 ## Content authoring
 
-Follow `docs/authoring.md` for post filenames and routes, strict frontmatter, draft handling, asset placement, visible attribution, provenance inventory rows, local checks, and publication verification. Prefer Markdown; use MDX only for necessary build-time component composition, and preserve the zero-client-JavaScript contract.
+Follow `docs/authoring.md` for frontmatter, asset placement, provenance inventory rows, and local checks. Publish only from `content/blog/`. Keep unfinished posts in uncompiled `content/drafts/`; retained `content/pages/` files are also uncompiled. Use the sample's native Markdown/MDX support without compatibility renderers.
+
+Use sample-based blog and tag routes, static search, and generated LLM text. Define the blog collection once in `packages/blog-theme/lib/source.ts` with Fumadocs' config-file API. Each application's `source.config.ts` re-exports that collection; its `lib/source.ts` binds app-local generated documents through the shared source factory. Follow the sample's `lib/layout.shared.tsx` and `lib/shared.ts` responsibilities. Do not duplicate collection options across applications.
 
 ## Asset provenance
 
