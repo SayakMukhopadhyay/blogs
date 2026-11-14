@@ -226,3 +226,7 @@ dist
 ### Custom
 # Astro
 .astro/
+
+# Documentation application artifacts
+.source/
+next-env.d.ts

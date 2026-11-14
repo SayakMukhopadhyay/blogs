@@ -12,8 +12,16 @@ on:
       - package.json
       - package-lock.json
       - tsconfig.base.json
-      - apps/**
-      - packages/**
+      - apps/sayakm-me/**
+      - apps/cmdrgarud-blog/**
+      - apps/garudkarmadei-blog/**
+      - packages/blog-theme/**
+      - '!apps/*/README.md'
+      - '!apps/*/AGENTS.md'
+      - '!apps/*/docs/**'
+      - '!packages/*/README.md'
+      - '!packages/*/AGENTS.md'
+      - '!packages/*/docs/**'
   pull_request:
     branches:
       - main
