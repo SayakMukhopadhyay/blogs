@@ -33,7 +33,7 @@ export default function Page({ blogSource, blogAuthors, site, coverCredit }: Hom
       <section
         className={cn(
           contentWidth,
-          'relative mt-[calc(-590px*(91.5/83-1))] pt-7 [--page-width:1600px]',
+          'relative z-1 mt-[calc(-590px*(91.5/83-1))] pt-7 [--page-width:1600px]',
           'max-lg:mt-0 max-sm:pt-6.25',
         )}
         id="writing"
