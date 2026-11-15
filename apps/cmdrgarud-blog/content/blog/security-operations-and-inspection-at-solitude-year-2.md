@@ -8,6 +8,13 @@ tags:
 authors:
   - garud
 image: /images/blog/security-operations-and-inspection-at-solitude-year-2/hero.png
+imageCredit:
+  kind: screenshot
+  creator: CMDR Garud
+  creatorUrl: https://cmdrgarud.blog/
+  provider: Elite Dangerous
+  providerUrl: https://www.elitedangerous.com/
+  licenseUrl: https://creativecommons.org/licenses/by/4.0/
 imageAlt: ""
 ---
 
@@ -21,4 +28,4 @@ The war was brief. With CMDR Loopios7 by my side, we made short work of the enem
 
 ![Docked and ready for departure from Colonia aboard ISTS Interstellar](/images/blog/security-operations-and-inspection-at-solitude-year-2/359320_20201030182502_1.png)
 
-*Docked and ready for departure from Colonia aboard ISTS Interstellar*
+*Docked and ready for departure from Colonia aboard ISTS Interstellar · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*

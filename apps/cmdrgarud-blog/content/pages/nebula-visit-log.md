@@ -6,6 +6,8 @@ updated: 2024-02-17T10:52:42.000Z
 
 ![Nebula Visit Log](/images/pages/nebula-visit-log/hero.png)
 
+*Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
+
 
 | Nebula | Visited Date |
 | --- | --- |

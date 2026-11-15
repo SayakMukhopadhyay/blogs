@@ -8,6 +8,13 @@ tags:
 authors:
   - garud
 image: /images/blog/the-salvation-that-wasnt/hero.png
+imageCredit:
+  kind: screenshot
+  creator: CMDR Garud
+  creatorUrl: https://cmdrgarud.blog/
+  provider: Elite Dangerous
+  providerUrl: https://www.elitedangerous.com/
+  licenseUrl: https://creativecommons.org/licenses/by/4.0/
 imageAlt: ""
 ---
 
@@ -23,7 +30,7 @@ The Adamastor transmitted encrypted signals which led to the discovery of a sist
 
 ![The Scrivener clan's Dredger(near) and the Hesperus(far)](/images/blog/the-salvation-that-wasnt/359320_20210511225338_1.png)
 
-*The Scrivener clan's Dredger(near) and the Hesperus(far)*
+*The Scrivener clan's Dredger(near) and the Hesperus(far) · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 Then, Salvation called again. This time, he used the minor faction Taurus Mining Ventures as a mouthpiece to announce a reward to anyone submitting the logs collected from the Hesperus. He claimed to be a scientist and the saviour of humanity. Many believed him, including me. His words were sweet given the daily incursions of Thargoids in human space. But in hindsight, this was another red flag.
 
@@ -33,7 +40,7 @@ Aegis informed the media that they were presuming that the Alexandria was lost w
 
 ![The Hesperus](/images/blog/the-salvation-that-wasnt/359320_20210511225121_1.png)
 
-*The Hesperus*
+*The Hesperus · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 Tracking these signals led to the discovery of a Guardian vs Thargoid battlefield. Quickly, both the Aegis and the Taurus Mining Ventures moved in to claim the site. Remember how Salvation spoke through the Taurus Mining Ventures? Remember the red flag that we should have seen?
 
@@ -43,7 +50,7 @@ At this point, the timer of the mysterious "Hyford's Cache" expired releasing a 
 
 ![Hyford's crashed ship](/images/blog/the-salvation-that-wasnt/359320_20210822012725_1.png)
 
-*Hyford's crashed ship*
+*Hyford's crashed ship · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 Salvation was able to predict an attack on Cornsar and was able to make the Thargoids withdraw, claiming that he had a weapon capabale of being a better deterrant than what Aegis ever could be.
 
@@ -53,7 +60,7 @@ The super powers started to accept that Salvation was better than what any of th
 
 ![Fort Asch in HIP 22460 7 C](/images/blog/the-salvation-that-wasnt/359320_20210909024755_1.png)
 
-*Fort Asch in HIP 22460 7 C*
+*Fort Asch in HIP 22460 7 C · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 This information caused some within the powers to appeal for the Aegis to be reinstated but it was already too late. The Thargoids started attacking multiple systems en-masse. Surprisingly, they withdrew every time a claimed weapon by Salvation was fired. But Salvation's anonymity and true intentions were not hidden for long. INRA outposts in the system DG Canum Venaticorum were found thanks to an untraceable tip. And the information contained in their suggested that Salvation was none other than Dr Caleb Wycherley, former vice-president of research at Azimuth Biochemicals and his team was responsible for the development of the controversial mycoid bioweapon deployed by INRA during the First Thargoid War. And as should be obvious now, Dr Caleb Wycherley was nicknamed "The Witch"! It is presumed that the details of this information might have come from the escaped test subject "D-2". Salvation, once realising that his secret is out, quickly proceeded to rebranding Taurus Mining Ventures to Azimuth Biotech. Yes, that Taurus Mining Ventures that independent CMDRs from all over the bubble has been supporting since the first day. Remember the red flags we all missed?
 
@@ -61,7 +68,7 @@ This information enraged a lot of CMDRs including me. I felt cheated and dragged
 
 ![Leaving a settlement after a hard fought victory against Azimuth Biotech](/images/blog/the-salvation-that-wasnt/359320_20210925215857_1.png)
 
-*Leaving a settlement after a hard fought victory against Azimuth Biotech*
+*Leaving a settlement after a hard fought victory against Azimuth Biotech · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 But nothing like that happened and Salvation soon announced his ultimate weapon against the Thargoids. A weapon to relieve us from the Thargoid problem once and for all. He called it the "Proteus Wave". A fitting name for a man who calls himself "Salvation" and is nicknamed "The Witch". Despite all our efforts to delay the inevitable, Salvation fired the weapon on the 9th of August 3308.
 
@@ -73,13 +80,13 @@ I reached the system HIP 22460, where the weapon would be fired from a day early
 
 ![One last look from HIP 22460 13 E before the Proteus Wave fired](/images/blog/the-salvation-that-wasnt/359320_20220808184836_1.png)
 
-*One last look from HIP 22460 13 E before the Proteus Wave fired*
+*One last look from HIP 22460 13 E before the Proteus Wave fired · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 At 0800 hrs, the Proteus Wave fired. There was a moment when I felt like, "Did he actually succeed?". I was hearing about Thargoid ships stopping dead in their tracks through the comms, as if someone pulled their plugs. Their was a moment of joy even though I was fighting Salvation the past 2 months. Then, things went south. The Proteus Wave started generating anomalous signals and huge energy bursts. My HUD was glitched and I could hardly access my panels. My COVAS sounded like they had a sore throat. The comms were now filled with CMDRs reporting the the stopped Thargoids had come back to life and were more aggressive than ever. Dread started to fill me and I knew our worst fears were coming true. I proceeded to jump to supercruise when two interceptors jumped in and tried to disable my ship. Thankfully, I was carrying a Shutdown Field Neutraliser. They proceeded to shoot me. No scanning, nothing! I wasn't carrying anything that would generally make them mad. Straight up aggression. I continued to attempt to supercruise but they were inhibiting my ability to supercruise due to their high Mass Lock Factor. I was torn between switching to High Waking or keep boosting while watching my shields vanishing and my hull thinning. Fortunately, I was able to boost enough to get out of their Lock Factor influence and jumped to supercruise.
 
 ![The site of the Proteus Wave. Came back with a better ship for one last look](/images/blog/the-salvation-that-wasnt/359320_20220809191517_1.png)
 
-*The site of the Proteus Wave. Came back with a better ship for one last look*
+*The site of the Proteus Wave. Came back with a better ship for one last look · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 Once in supercruise, I calmed my nerves. I knew what I was into. I noticed that my ship electronics were still glitching and my Guardian modules were rendered useless. The first thing I remembered was to check the status of Bright Sentinel. Salvation or not, they were still humans. I jumped into Bright Sentinel and I was met with a sight of absolute destruction. It was completely destroyed and even if there were any survivors, the Thargoids were methodically, checking them out. I knew my Asp Explorer, "Antrix" was useless. I didn't want to add another number to the tally of casualties and immediately jumped out before the Thargoids could get a hint of my presence.
 

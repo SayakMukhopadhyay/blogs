@@ -8,6 +8,13 @@ tags:
 authors:
   - garud
 image: /images/blog/times-of-solitude/hero.png
+imageCredit:
+  kind: screenshot
+  creator: CMDR Garud
+  creatorUrl: https://cmdrgarud.blog/
+  provider: Elite Dangerous
+  providerUrl: https://www.elitedangerous.com/
+  licenseUrl: https://creativecommons.org/licenses/by/4.0/
 imageAlt: ""
 ---
 
@@ -23,6 +30,6 @@ With the system back in hand, I am planning to spend some days idling around. I 
 
 ![Preparing to offload mined ores](/images/blog/times-of-solitude/359320_20180118220312_1.png)
 
-*Preparing to offload mined ores*
+*Preparing to offload mined ores · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 Let's see what the future presents. Until then, fly safe o7.
