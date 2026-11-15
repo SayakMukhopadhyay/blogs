@@ -1,0 +1,12 @@
+.license-mark {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35em;
+}
+
+.license-symbols {
+  font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', Symbola, sans-serif;
+  font-size: 1.15em;
+  white-space: nowrap;
+}

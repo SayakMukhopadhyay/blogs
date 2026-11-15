@@ -1,6 +1,6 @@
 import { BlogLayout } from '@sayakm/blog-theme/layouts/blog';
-import { appName } from '@/lib/shared';
+import { blogSite } from '@/lib/shared';
 
 export default function Layout(props: LayoutProps<'/'>) {
-  return <BlogLayout {...props} appName={appName} />;
+  return <BlogLayout {...props} site={blogSite} />;
 }

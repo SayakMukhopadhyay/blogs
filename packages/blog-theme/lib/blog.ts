@@ -2,6 +2,19 @@ import { createGetUrl } from 'fumadocs-core/source';
 import { pageSchema } from 'fumadocs-core/source/schema';
 import { z } from 'zod';
 
+export const imageCreditSchema = z.object({
+  kind: z.string().optional(),
+  creator: z.string(),
+  creatorUrl: z.string().optional(),
+  provider: z.string().optional(),
+  providerUrl: z.string().optional(),
+  sourcePageUrl: z.string().optional(),
+  originalAssetUrl: z.string().optional(),
+  licenseUrl: z.string().optional(),
+});
+
+export type BlogImageCredit = z.output<typeof imageCreditSchema>;
+
 export const blogPageSchema = pageSchema.extend({
   /** publish date, posts are sorted by it */
   date: z.iso.date().or(z.date()).optional(),
@@ -10,6 +23,9 @@ export const blogPageSchema = pageSchema.extend({
   authors: z.array(z.string()).optional(),
   /** cover image URL */
   image: z.string().optional(),
+  imageAlt: z.string().optional(),
+  imageCaption: z.string().optional(),
+  imageCredit: imageCreditSchema.optional(),
 });
 
 export interface BlogAuthor {
@@ -20,6 +36,9 @@ export interface BlogAuthor {
   url?: string;
   /** avatar URL */
   image?: string;
+  imageCredit?: BlogImageCredit;
+  bio?: string;
+  location?: string;
 }
 
 export interface BlogTag {
@@ -38,6 +57,9 @@ export interface BlogPost {
   date?: Date;
   /** cover image URL */
   image?: string;
+  imageAlt?: string;
+  imageCaption?: string;
+  imageCredit?: BlogImageCredit;
   tags: BlogTag[];
   authors: BlogAuthor[];
 }
@@ -75,6 +97,9 @@ export function getPosts(pages: BlogPage[], authors: Record<string, BlogAuthor> 
       description: data.description,
       date: data.date === undefined ? undefined : new Date(data.date),
       image: data.image,
+      imageAlt: data.imageAlt,
+      imageCaption: data.imageCaption,
+      imageCredit: data.imageCredit,
       tags: [],
       authors: [],
     };
