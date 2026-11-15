@@ -19,6 +19,8 @@ export type BlogImageCredit = z.output<typeof imageCreditSchema>;
 export const blogPageSchema = pageSchema.extend({
   /** publish date, posts are sorted by it */
   date: z.iso.date().or(z.date()).optional(),
+  /** manually selected homepage feature; at most one per blog */
+  featured: z.boolean().optional(),
   tags: z.array(z.string()).optional(),
   /** keys of the authors passed to `getPosts()` */
   authors: z.array(z.string()).optional(),
@@ -58,6 +60,7 @@ export interface BlogPost {
   title: string;
   description?: string;
   date?: Date;
+  featured: boolean;
   /** cover image URL */
   image?: string;
   imageAlt?: string;
@@ -99,6 +102,7 @@ export function getPosts(pages: BlogPage[], authors: Record<string, BlogAuthor> 
       title: data.title,
       description: data.description,
       date: data.date === undefined ? undefined : new Date(data.date),
+      featured: data.featured ?? false,
       image: data.image,
       imageAlt: data.imageAlt,
       imageCaption: data.imageCaption,
@@ -117,6 +121,17 @@ export function getPosts(pages: BlogPage[], authors: Record<string, BlogAuthor> 
 
   const now = Date.now();
   return posts.sort((a, b) => (b.date?.getTime() ?? now) - (a.date?.getTime() ?? now));
+}
+
+/** The manually selected homepage post, with one selection allowed per blog. */
+export function getFeaturedPost(posts: BlogPost[]): BlogPost | undefined {
+  const featured = posts.filter((post) => post.featured);
+  if (featured.length > 1) {
+    throw new Error(
+      `More than one featured post: ${featured.map((post) => post.url).join(', ')}. Only one post per blog may use featured: true.`,
+    );
+  }
+  return featured[0];
 }
 
 /** the post of `url`, and the posts published right after (`newer`) and before (`older`) it */

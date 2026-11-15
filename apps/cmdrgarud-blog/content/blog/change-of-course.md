@@ -3,6 +3,7 @@ title: Change of course
 description: Its been a little over 5 years since I got my pilot's license. What a ride it has been and I have thoroughly enjoyed every moment of it. But, as mentioned…
 date: 2021-08-09
 draft: false
+featured: true
 tags:
   - Knights of Karma
 authors:

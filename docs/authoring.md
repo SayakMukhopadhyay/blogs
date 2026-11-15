@@ -27,6 +27,14 @@ image: /images/blog/my-new-post/cover.jpg
 
 Author keys come from `blogAuthors` in the application's `lib/source.ts`. Tag labels are displayed as written. Keep unfinished posts in `content/drafts/`, outside the compiled collection. A frontmatter flag does not prevent a file in `content/blog/` from being published.
 
+## Featured post
+
+Add `featured: true` to one published post's frontmatter to select it for the homepage's separate **Featured** block. The block uses that post's title, description, tags, date, authors, image and image credit, with equal text/image columns on larger screens and the image above the text on phones.
+
+Each blog may have zero or one featured post. Omitting the field, or setting `featured: false`, leaves a post in the regular homepage feed. More than one `featured: true` in a blog fails its production build with the conflicting post URLs. To change the selection, remove the flag from the previous post before adding it to another.
+
+The selected post is excluded only from the regular homepage feed, so it appears once there. Its article, tags, search entry, Markdown/LLM exports and chronological article navigation remain available.
+
 ## Standalone pages
 
 Standalone documents in each application's `content/pages/` directory compile through a separate shared Fumadocs collection. They use `title` and optional `description`, `updated`, and image-specific `imageCredits` frontmatter. Their body is rendered with the same native Markdown/MDX components as posts, without article dates, authors, feed entries, tags, or newer/older navigation.

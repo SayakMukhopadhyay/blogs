@@ -3,6 +3,7 @@ title: A better way to use Dots
 description: How I use my Dot as a personal assistant to coordinate Codex threads and keep everyday work moving.
 date: 2026-11-10
 draft: false
+featured: true
 tags:
   - AI
   - Codex
