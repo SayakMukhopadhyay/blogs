@@ -12,6 +12,7 @@
   "exports": {
     "./shared": "./lib/shared.ts",
     "./blog": "./lib/blog.ts",
+    "./page": "./lib/page.ts",
     "./site": "./lib/site.ts",
     "./layouts/home": "./layouts/home.tsx",
     "./layouts/blog": "./layouts/blog.tsx",
@@ -27,6 +28,8 @@
     "./layout": "./layouts/layout.tsx",
     "./pages/home": "./pages/home.tsx",
     "./pages/article": "./pages/article.tsx",
+    "./pages/standalone": "./pages/standalone.tsx",
+    "./pages/entry": "./pages/entry.tsx",
     "./pages/licensing": "./pages/licensing.tsx",
     "./pages/tags": "./pages/tags.tsx",
     "./pages/tag": "./pages/tag.tsx",

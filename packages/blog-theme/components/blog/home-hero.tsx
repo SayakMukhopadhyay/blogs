@@ -20,8 +20,8 @@ export function HomeHero({
   return (
     <section
       className={cn(
-        'relative flex min-h-[calc(590px+var(--cover-overlap))] items-center overflow-hidden pb-(--cover-overlap)',
-        'max-lg:min-h-135 max-sm:min-h-155',
+        'relative -mt-(--site-header-height) flex min-h-[calc(590px+var(--cover-overlap)+var(--site-header-height))] items-center overflow-hidden pt-(--site-header-height) pb-(--cover-overlap)',
+        'max-lg:min-h-[calc(540px+var(--site-header-height))] max-sm:min-h-[calc(620px+var(--site-header-height))]',
         'home-hero',
       )}
     >

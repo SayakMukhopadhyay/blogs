@@ -1,4 +1,4 @@
-# Authoring posts
+# Authoring posts and pages
 
 The three production blogs use the Fumadocs sample's content schema and default Markdown/MDX compiler.
 
@@ -27,7 +27,25 @@ image: /images/blog/my-new-post/cover.jpg
 
 Author keys come from `blogAuthors` in the application's `lib/source.ts`. Tag labels are displayed as written. Keep unfinished posts in `content/drafts/`, outside the compiled collection. A frontmatter flag does not prevent a file in `content/blog/` from being published.
 
-The retained `content/pages/` files are not currently routed or compiled.
+## Standalone pages
+
+Standalone documents in each application's `content/pages/` directory compile through a separate shared Fumadocs collection. They use `title` and optional `description`, `updated`, and image-specific `imageCredits` frontmatter. Their body is rendered with the same native Markdown/MDX components as posts, without article dates, authors, feed entries, tags, or newer/older navigation.
+
+The existing page bindings are:
+
+| Site             | Source                              | Route               |
+| ---------------- | ----------------------------------- | ------------------- |
+| `sayakm.me`      | `content/pages/about-me.md`         | `/about-me`         |
+| `sayakm.me`      | `content/pages/uses.md`             | `/uses`             |
+| `cmdrgarud.blog` | `content/pages/nebula-visit-log.md` | `/nebula-visit-log` |
+
+Garud Karmadei currently has no standalone page documents. The existing `app/(blogs)/[slug]/page.tsx` entry point handles both collections through the shared dispatcher: standalone documents use the custom-page renderer, while posts retain the article renderer. A new document in `content/pages/` automatically receives its filename-derived root route and joins that application's `blogSite.pages` navigation, which derives from `pageSource`. No per-document TSX file or route registry is needed.
+
+Static generation checks only the route shape: each document must produce exactly one nonempty slug segment, without dot/separator/query/fragment forms. Naming collisions are the author's responsibility. The route helper does not detect duplicate content slugs or maintain a reserved-name registry. These are build-time content checks, not filesystem access controls.
+
+Keep document URLs distinct from other content and explicit application routes. If a standalone page and blog post share a slug, the shared entry renderer selects the standalone page first. Next.js 16.4.5 does not provide a general collision diagnostic here: with the current route grouping, an explicit page can silently take precedence over a generated content page, while a collision with a text endpoint can fail the build. Check the exported result when adding routes. See `umbra-theme.md` for the isolated collision verification.
+
+Standalone pages remain separate from the existing blog search and LLM endpoints. Keep unfinished page material outside the compiled `content/pages/` directory: adding a file there makes it routable on the next build.
 
 ## Images and provenance
 
@@ -58,7 +76,7 @@ Use root-relative Markdown references for body images:
 ![Meaningful description](/images/blog/my-new-post/example.png)
 ```
 
-Store author images, branding and icons in `public/images/site/`, and retained standalone-page images in `public/images/pages/`. Use `/images/...` URL strings in author data and metadata. Maintain site-image provenance in the root `ASSET-CREDITS.md`; do not use site covers as attribution defaults for post images. Downloadable documents belong in `public/files/`.
+Store author images, branding and icons in `public/images/site/`, and standalone-page images in `public/images/pages/`. Use `/images/...` URL strings in author data and metadata. Maintain site-image provenance in the root `ASSET-CREDITS.md`; do not use site covers as attribution defaults for post images. Downloadable documents belong in `public/files/`.
 
 Place a visible image-specific attribution directly beneath each body image, or append it to an existing descriptive caption. For an original capture, include the creator link and Unicode licence mark:
 

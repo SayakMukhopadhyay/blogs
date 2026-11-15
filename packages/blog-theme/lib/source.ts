@@ -1,8 +1,8 @@
 import { llms, loader } from 'fumadocs-core/source';
 import { defineCollections } from 'fumadocs-mdx/config';
-import { toFumadocsSource, type DocCollectionEntry } from 'fumadocs-mdx/runtime/server';
-import type { z } from 'zod';
-import { blogPageSchema } from '@sayakm/blog-theme/blog';
+import { toFumadocsSource } from 'fumadocs-mdx/runtime/server';
+import { blogPageSchema, type BlogPageData } from '@sayakm/blog-theme/blog';
+import { customPageSchema, type CustomPageData } from '@sayakm/blog-theme/page';
 import { getBlogMarkdownUrl } from '@sayakm/blog-theme/shared';
 
 export const blog = defineCollections({
@@ -14,10 +14,18 @@ export const blog = defineCollections({
   },
 });
 
-type PageData = DocCollectionEntry<string, z.output<typeof blogPageSchema>>;
+export const pages = defineCollections({
+  type: 'doc',
+  dir: 'content/pages',
+  schema: customPageSchema,
+  postprocess: {
+    includeProcessedMarkdown: true,
+  },
+});
 
-export function createContentSources(posts: PageData[]) {
+export function createContentSources(posts: BlogPageData[], customPages: CustomPageData[] = []) {
   const blogSource = loader({ baseUrl: '/', source: toFumadocsSource(posts, []) });
+  const pageSource = loader({ baseUrl: '/', source: toFumadocsSource(customPages, []) });
   const blogLlms = llms(blogSource, {
     renderUrl: (node, { lang }) => {
       const page = blogSource.getNodePage(node, lang);
@@ -27,8 +35,9 @@ export function createContentSources(posts: PageData[]) {
 
     ${await page.data.getText('processed')}`,
   });
-  return { blogSource, blogLlms };
+  return { blogSource, blogLlms, pageSource };
 }
 
 export type BlogSource = ReturnType<typeof createContentSources>['blogSource'];
 export type BlogLlms = ReturnType<typeof createContentSources>['blogLlms'];
+export type CustomPageSource = ReturnType<typeof createContentSources>['pageSource'];
