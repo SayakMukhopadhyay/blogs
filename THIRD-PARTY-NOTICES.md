@@ -1,18 +1,22 @@
 # Third-party notices and media rights
 
-The software and written-content licenses in this repository do not relicense third-party material or media.
+The software, written-content, and original-media licenses in this repository do not relicense third-party material.
 
 ## Asset records
 
-The maintained inventory of community-provided media, screenshots, photographs, original artwork, branding, and separately licensed media is in [ASSET-CREDITS.md](ASSET-CREDITS.md). It records provenance and attribution; it does not grant additional rights to an asset. Article captions, site configuration, or Markdown frontmatter preserve visible creator credits where applicable.
+The maintained inventory of community-provided media, screenshots, photographs, original artwork, branding, and separately licensed media is in [ASSET-CREDITS.md](ASSET-CREDITS.md). It records provenance, attribution, and each asset's stated license. Article captions and image-specific metadata preserve visible creator credits where applicable. Original photographs and screenshots explicitly marked 🅭 🅯 CC BY 4.0 use the [original-media license](LICENSE-MEDIA.md).
 
 Unsplash photographs remain subject to the [Unsplash License](https://unsplash.com/license).
 
 ## Media ownership
 
-Logos, branding, profile images, personal photographs, original artwork, résumé PDFs, and other media are not covered by the MIT or Creative Commons licenses. Where Sayak Mukhopadhyay owns the applicable rights, all rights are reserved.
+Original photographs and screenshots marked 🅭 🅯 CC BY 4.0 are licensed as described in [LICENSE-MEDIA.md](LICENSE-MEDIA.md). Elite Dangerous captures are attributed to [CMDR Garud](https://cmdrgarud.blog/), Pax Dei captures to [Garud Karmadei](https://garudkarmadei.blog/), and other original photographs and software/development screenshots to [Sayak Mukhopadhyay](https://sayakm.me/).
+
+Logos, branding, icons, original artwork, résumé PDFs, and other downloadable documents are excluded from that grant unless individually marked otherwise. Where Sayak Mukhopadhyay owns their applicable rights, all rights are reserved.
 
 Community-provided media remains subject to the rights and permissions of its respective creators and is not relicensed by this repository.
+
+Creators whose source or profile URLs were not supplied are credited by name without an invented link. The two Marie Kondo meme images are cropped from the [Kapwing template](https://www.kapwing.com/explore/marie-kondo-sparks-joy-meme-template) and carry source captions beneath each image. They are excluded from this site's Creative Commons licenses; no permission to relicense the underlying images has been established.
 
 ## Third-party material and trademarks
 
