@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { type ReactNode, useSyncExternalStore } from 'react';
 import { subscribeFeed } from '../../lib/feed-state';
+import { backLink } from '../../lib/styles';
 
 function hasHomePosition() {
   try {
@@ -22,7 +23,7 @@ export function BackToWriting({
 }) {
   const restore = useSyncExternalStore(subscribeFeed, hasHomePosition, () => false);
   return (
-    <Link href={restore ? '/' : '/#writing'} scroll={!restore} className={className ?? 'back-link'}>
+    <Link href={restore ? '/' : '/#writing'} scroll={!restore} className={className ?? backLink}>
       <span aria-hidden="true">← </span>
       {children}
     </Link>

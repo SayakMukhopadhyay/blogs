@@ -61,7 +61,7 @@ export function BlogFeed({ posts }: { posts: BlogPost[] }) {
       <div
         ref={feedRef}
         id="feed"
-        className="post-feed"
+        className="flex flex-col gap-0"
         data-shown={count}
         data-total={posts.length}
         onClickCapture={(event) => {
@@ -77,16 +77,33 @@ export function BlogFeed({ posts }: { posts: BlogPost[] }) {
           <PostRow key={post.url} post={post} index={index} hidden={index >= count} />
         ))}
       </div>
-      <div className="feed-controls">
-        <p role="status" aria-live="polite" aria-atomic="true">
+      <div className="relative flex items-center justify-between gap-5 border-t border-fd-border pt-7.5 pb-5 max-sm:flex-col max-sm:items-start max-sm:pt-6.25">
+        <p
+          className="text-[12px] leading-[1.8] text-fd-muted-foreground"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        >
           {remaining
             ? `Showing ${count} of ${posts.length} entries.`
             : `You’ve reached the end · ${posts.length} ${posts.length === 1 ? 'entry' : 'entries'}.`}
         </p>
-        <button ref={moreRef} type="button" onClick={reveal} aria-controls="feed" hidden={!remaining}>
+        <button
+          ref={moreRef}
+          type="button"
+          onClick={reveal}
+          aria-controls="feed"
+          hidden={!remaining}
+          className="min-h-11 cursor-pointer rounded-[25px] border border-[#6f6d69] px-5 py-2.5 text-[12px] hover:bg-[#e0dcd3] hover:text-[#171719] [[hidden]]:hidden"
+        >
           Show {Math.min(3, remaining)} more {Math.min(3, remaining) === 1 ? 'entry' : 'entries'}
         </button>
-        <span ref={sentinelRef} className="feed-sentinel" aria-hidden="true" hidden={!remaining} />
+        <span
+          ref={sentinelRef}
+          className="pointer-events-none absolute bottom-0 left-0 size-px"
+          aria-hidden="true"
+          hidden={!remaining}
+        />
       </div>
     </>
   );

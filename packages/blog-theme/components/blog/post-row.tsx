@@ -1,38 +1,66 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { BlogPost } from '../../lib/blog';
+import { cn } from '../../lib/cn';
+import { eyebrow, postMeta, readLink } from '../../lib/styles';
 import { BlogDate } from './index';
 
 export function PostRow({ post, index, hidden }: { post: BlogPost; index: number; hidden?: boolean }) {
   return (
-    <article className="post-row" hidden={hidden} id={`entry-${post.url.replaceAll('/', '')}`}>
+    <article
+      className="group/post grid min-h-90 grid-cols-2 items-stretch [[hidden]]:hidden max-sm:flex max-sm:min-h-0 max-sm:flex-col"
+      hidden={hidden}
+      id={`entry-${post.url.replaceAll('/', '')}`}
+    >
       {post.image && (
-        <Link href={post.url} className="post-image" aria-label={`Read ${post.title}`} tabIndex={-1}>
+        <Link
+          href={post.url}
+          className={cn(
+            'group/image relative col-start-1 row-start-1 block min-w-0 overflow-hidden bg-[#242427] [--fade-direction:90deg]',
+            "after:pointer-events-none after:absolute after:inset-0 after:bg-[linear-gradient(var(--fade-direction),var(--color-fd-background),transparent_25%)] after:content-['']",
+            'group-even/post:col-start-2 group-even/post:[--fade-direction:270deg] max-sm:aspect-8/5',
+          )}
+          aria-label={`Read ${post.title}`}
+          tabIndex={-1}
+        >
           <Image
             src={post.image}
             alt={post.imageAlt ?? ''}
             fill
-            sizes="(max-width: 600px) 100vw, (min-width: 1712px) 800px, 50vw"
+            sizes="(width < 40rem) 100vw, min(800px, 50vw)"
             loading={index === 0 ? 'eager' : 'lazy'}
+            className="object-cover transition-transform duration-250 ease-[ease] group-hover/image:scale-102"
           />
         </Link>
       )}
-      <div className="post-copy">
-        <div className="post-kicker">
-          <p className="eyebrow">{index === 0 ? 'Latest entry' : (post.tags[0]?.name ?? 'From the notebook')}</p>
-          <span>{String(index + 1).padStart(2, '0')}</span>
+      <div
+        className={cn(
+          'row-start-1 flex min-w-0 flex-col items-start justify-center px-[clamp(28px,3vw,52px)] py-9',
+          'max-lg:p-7 max-sm:px-5 max-sm:pt-6 max-sm:pb-7.5',
+          post.image ? 'col-start-2 group-even/post:col-start-1' : 'col-span-full',
+        )}
+      >
+        <div className="flex w-full items-center justify-between gap-5 text-[#c7c2b8]">
+          <p className={eyebrow}>{index === 0 ? 'Latest entry' : (post.tags[0]?.name ?? 'From the notebook')}</p>
+          <span className="text-[10px] text-[#9e9b97]">{String(index + 1).padStart(2, '0')}</span>
         </div>
-        <h3>
-          <Link href={post.url}>{post.title}</Link>
+        <h3 className="mt-4.25 text-[clamp(29px,2.7vw,40px)] leading-[1.12] font-[450] tracking-[-0.045em] wrap-anywhere max-lg:text-[29px] max-sm:mt-3.25 max-sm:text-[31px]">
+          <Link href={post.url} className="hover:underline">
+            {post.title}
+          </Link>
         </h3>
-        {post.description && <p>{post.description}</p>}
-        <div className="post-meta">
+        {post.description && (
+          <p className="my-5 max-w-140 text-[13px] leading-[1.85] text-fd-muted-foreground max-lg:text-[12px] max-lg:my-3.75 max-sm:text-[13px]">
+            {post.description}
+          </p>
+        )}
+        <div className={postMeta}>
           {post.date && <BlogDate date={post.date} />}
           {post.authors.map((author) => (
             <span key={author.name}>{author.name}</span>
           ))}
         </div>
-        <Link href={post.url} className="read-link">
+        <Link href={post.url} className={readLink}>
           Read the entry <span aria-hidden="true">↗</span>
         </Link>
       </div>

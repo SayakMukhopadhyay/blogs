@@ -5,9 +5,14 @@ export function LicenseMark({ href, className }: { href: string; className?: str
   const license = getLicenseLabel(href);
 
   return (
-    <a href={href} rel="license" className={cn('license-mark', className)} aria-label={license.name}>
+    <a
+      href={href}
+      rel="license"
+      className={cn('inline-flex flex-wrap items-baseline gap-[0.35em]', className)}
+      aria-label={license.name}
+    >
       {license.symbols && (
-        <span className="license-symbols" aria-hidden="true">
+        <span className="font-license text-[1.15em] whitespace-nowrap" aria-hidden="true">
           {license.symbols}
         </span>
       )}

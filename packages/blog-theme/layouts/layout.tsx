@@ -8,9 +8,17 @@ const inter = Inter({
 
 export default function Layout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" className={`${inter.className} dark`} data-scroll-behavior="smooth" suppressHydrationWarning>
-      <body className="flex flex-col min-h-screen">
-        <a className="skip-link" href="#main">
+    <html
+      lang="en"
+      className={`${inter.className} dark scroll-smooth scroll-pt-[calc(var(--site-header-height)+24px)] scrollbar-gutter-stable`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <body className="flex min-h-screen flex-col bg-fd-background text-fd-foreground">
+        <a
+          className="fixed top-2 left-2 z-100 -translate-y-8/5 bg-[#f0efeb] px-5 py-3.5 text-[#121214] focus:translate-y-0 print:hidden"
+          href="#main"
+        >
           Skip to content
         </a>
         <Provider>{children}</Provider>

@@ -1,19 +1,14 @@
 @import 'tailwindcss';
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
-@import './navigation.css';
 @import './home.css';
-@import './article.css';
-@import './licensing.css';
 @source '../components';
 @source '../layouts';
 @source '../lib';
 @source '../pages';
 
-html {
-  scrollbar-gutter: stable;
-  scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--site-header-height) + 24px);
+@theme {
+  --font-license: 'Segoe UI Symbol', 'Noto Sans Symbols 2', Symbola, sans-serif;
 }
 
 :root,
@@ -35,11 +30,14 @@ html {
   --color-fd-border: #39393d;
   --site-header-height: 76px;
   color-scheme: dark;
-}
 
-body {
-  background: var(--color-fd-background);
-  color: var(--color-fd-foreground);
+  @variant max-lg {
+    --site-header-height: 68px;
+  }
+
+  @variant max-sm {
+    --site-header-height: 64px;
+  }
 }
 
 :focus-visible {
@@ -52,93 +50,8 @@ body {
   color: #121214;
 }
 
-.content-width {
-  width: min(var(--page-width, 1220px), calc(100% - 112px));
-  margin-inline: auto;
-}
-
-.eyebrow {
-  font-size: 9px;
-  font-weight: 650;
-  line-height: 1.6;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.full-stop {
-  color: #d6cbb8;
-}
-
-.read-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 30px;
-  min-height: 44px;
-  padding-block: 12px 8px;
-  margin-top: 14px;
-  border-bottom: 1px solid #8c8981;
-  font-size: 12px;
-  line-height: 1.7;
-  font-weight: 550;
-}
-
-.read-link > span:last-child {
-  font-size: 19px;
-}
-
-.back-link {
-  color: var(--color-fd-muted-foreground);
-  font-size: 12px;
-  line-height: 2;
-}
-
 a:hover {
   text-underline-offset: 0.24em;
-}
-
-.image-credit {
-  color: #d0ceca;
-  font-size: 10px;
-  line-height: 1.8;
-}
-
-.image-credit a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.post-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 9px;
-  color: var(--color-fd-muted-foreground);
-  font-size: 11px;
-  line-height: 1.7;
-}
-
-.post-meta > span::before {
-  content: '·';
-  margin-right: 9px;
-}
-
-@media (max-width: 900px) {
-  :root {
-    --site-header-height: 68px;
-  }
-  .content-width {
-    width: calc(100% - 64px);
-  }
-}
-
-@media (max-width: 600px) {
-  :root {
-    --site-header-height: 64px;
-  }
-  .content-width {
-    width: calc(100% - 40px);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
