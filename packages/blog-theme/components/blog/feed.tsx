@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
 import type { BlogPost } from '../../lib/blog';
-import { readFeedCount, subscribeFeed, writeFeedCount } from '../../lib/feed-state';
+import { readFeedCount, saveFeedPosition, subscribeFeed, writeFeedCount } from '../../lib/feed-state';
 import { PostRow } from './post-row';
 
 export function BlogFeed({ posts }: { posts: BlogPost[] }) {
@@ -64,11 +64,7 @@ export function BlogFeed({ posts }: { posts: BlogPost[] }) {
         data-total={posts.length}
         onClickCapture={(event) => {
           if (!(event.target instanceof Element) || !event.target.closest('a')) return;
-          try {
-            sessionStorage.setItem(`${key}:position`, String(window.scrollY));
-          } catch {
-            /* Optional restoration. */
-          }
+          saveFeedPosition(key);
         }}
       >
         {posts.map((post, index) => (

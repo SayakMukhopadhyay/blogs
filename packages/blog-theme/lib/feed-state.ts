@@ -1,6 +1,14 @@
 const counts = new Map<string, number>();
 export const feedChange = 'umbra-feed-change';
 
+export function saveFeedPosition(key: string) {
+  try {
+    sessionStorage.setItem(`${key}:position`, String(window.scrollY));
+  } catch {
+    /* Optional restoration. */
+  }
+}
+
 export function readFeedCount(key: string, total: number) {
   let stored = counts.get(key);
   if (stored === undefined) {
