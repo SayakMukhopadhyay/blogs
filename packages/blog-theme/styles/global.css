@@ -28,16 +28,8 @@
   --color-fd-accent: #29292d;
   --color-fd-accent-foreground: #f0efeb;
   --color-fd-border: #39393d;
-  --site-header-height: 76px;
+  --site-header-height: --spacing(14);
   color-scheme: dark;
-
-  @variant max-lg {
-    --site-header-height: 68px;
-  }
-
-  @variant max-sm {
-    --site-header-height: 64px;
-  }
 }
 
 :focus-visible {
