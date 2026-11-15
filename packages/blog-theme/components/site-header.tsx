@@ -18,30 +18,23 @@ export function SiteHeader({ className, ...props }: ComponentProps<'header'>) {
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
   const brandRef = useRef<HTMLAnchorElement>(null);
-  const controlsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const header = headerRef.current;
     const brand = brandRef.current;
-    const controls = controlsRef.current;
-    if (!header || !brand || !controls) return;
+    if (!header || !brand) return;
     const hero = document.getElementById('hero-brand');
     let frame = 0;
 
     function refresh() {
       frame = 0;
-      if (!header || !brand || !controls) return;
+      if (!header || !brand) return;
       const homeTop = pathname === '/' && window.scrollY <= 0;
-      // Restore the controls before transferring focus into the compact logo.
-      if (!homeTop) {
-        controls.inert = false;
-        controls.removeAttribute('aria-hidden');
-        header.dataset.homeTop = 'false';
-      }
+      header.dataset.homeTop = String(homeTop);
 
       const cutoff = header.getBoundingClientRect().bottom;
       const bounds = hero?.getBoundingClientRect();
-      const visible = !bounds || bounds.bottom <= cutoff || bounds.top >= window.innerHeight;
+      const visible = !homeTop && (!bounds || bounds.bottom <= cutoff || bounds.top >= window.innerHeight);
       brand.dataset.visible = String(visible);
       const destination = visible ? brand : hero;
       if (destination) {
@@ -54,15 +47,6 @@ export function SiteHeader({ className, ...props }: ComponentProps<'header'>) {
       if (hero) {
         hero.inert = visible;
         hero.setAttribute('aria-hidden', String(visible));
-      }
-
-      if (homeTop) {
-        if (controls.contains(document.activeElement)) {
-          header.querySelector<HTMLButtonElement>('button[data-search]')?.focus({ preventScroll: true });
-        }
-        controls.inert = true;
-        controls.setAttribute('aria-hidden', 'true');
-        header.dataset.homeTop = 'true';
       }
     }
 
@@ -90,51 +74,46 @@ export function SiteHeader({ className, ...props }: ComponentProps<'header'>) {
       data-site-header=""
       data-home-top={pathname === '/'}
       className={cn(
-        'group/header sticky top-0 z-40 flex min-h-(--site-header-height) shrink-0 items-center gap-6.25 border-b border-fd-border bg-[#121214f5] px-[max(56px,calc((100%-1600px)/2))] backdrop-blur-md max-lg:gap-5 max-lg:px-8 max-sm:px-5 max-sm:gap-2.5 print:hidden',
-        'data-[home-top=true]:border-transparent data-[home-top=true]:bg-transparent data-[home-top=true]:backdrop-blur-none',
+        'sticky top-0 z-40 flex min-h-(--site-header-height) shrink-0 items-center gap-6.25 border-b border-white/10 bg-[#121214f5] px-[max(56px,calc((100%-1600px)/2))] backdrop-blur-xl backdrop-saturate-150 supports-backdrop-filter:bg-[#121214b8] max-lg:gap-5 max-lg:px-8 max-sm:gap-2.5 max-sm:px-5 print:hidden',
+        'transition-[background-color,border-color,backdrop-filter] duration-250 ease-in-out motion-reduce:transition-none',
+        'data-[home-top=true]:border-transparent data-[home-top=true]:bg-transparent data-[home-top=true]:backdrop-filter-none',
         className,
       )}
     >
-      <div
-        ref={controlsRef}
-        data-header-controls=""
+      <Link
+        ref={brandRef}
+        href="/"
+        className="mr-auto inline-flex shrink-0 transition-opacity duration-250 ease-in-out data-[visible=false]:pointer-events-none data-[visible=false]:opacity-0 focus-visible:opacity-100 focus-visible:transition-none motion-reduce:transition-none"
+        data-visible={pathname !== '/'}
         inert={pathname === '/'}
         aria-hidden={pathname === '/' || undefined}
-        className="contents group-data-[home-top=true]/header:hidden"
+        aria-label={typeof nav?.title === 'string' ? `${nav.title} home` : 'Blog home'}
       >
-        <Link
-          ref={brandRef}
-          href="/"
-          className="mr-auto inline-flex shrink-0 data-[visible=false]:invisible data-[visible=false]:pointer-events-none"
-          data-visible={pathname !== '/'}
-          aria-label={typeof nav?.title === 'string' ? `${nav.title} home` : 'Blog home'}
-        >
-          <Image
-            src="/images/site/logo.png"
-            alt=""
-            width={40}
-            height={40}
-            className="size-8.5 object-contain max-sm:size-6.75"
-          />
-        </Link>
-        {pageLinks.length > 0 && (
-          <nav
-            aria-label="Pages"
-            className="flex items-center gap-6 max-lg:gap-4.5 max-sm:gap-3.5 [&_a]:py-3.5 [&_a]:text-[12px] [&_a:hover]:underline max-sm:[&_a]:text-[11px]"
-          >
-            {pageLinks.map((item, index) => (
-              <LinkItem key={index} item={item}>
-                {item.text}
-              </LinkItem>
-            ))}
-          </nav>
-        )}
-      </div>
-      {slots.searchTrigger && (
-        <slots.searchTrigger.sm
-          hideIfDisabled
-          className="min-h-11 min-w-9 shrink-0 group-data-[home-top=true]/header:ml-auto"
+        <Image
+          src="/images/site/logo.png"
+          alt=""
+          width={40}
+          height={40}
+          className="size-8.5 object-contain max-sm:size-6.75"
         />
+      </Link>
+      {pageLinks.length > 0 && (
+        <nav
+          aria-label="Pages"
+          className="flex items-center gap-6 max-lg:gap-4.5 max-sm:gap-3.5 [&_a]:py-3.5 [&_a]:text-[12px] [&_a]:outline-offset-2 [&_a:hover]:underline max-sm:[&_a]:text-[11px]"
+        >
+          {pageLinks.map((item, index) => (
+            <LinkItem key={index} item={item}>
+              {item.text}
+            </LinkItem>
+          ))}
+        </nav>
+      )}
+      {slots.searchTrigger && (
+        <>
+          <slots.searchTrigger.full hideIfDisabled className="w-60 shrink-0 rounded-full ps-2.5 max-lg:hidden" />
+          <slots.searchTrigger.sm hideIfDisabled className="shrink-0 p-2 lg:hidden" />
+        </>
       )}
     </header>
   );
