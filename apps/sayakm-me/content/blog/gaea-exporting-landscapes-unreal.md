@@ -53,7 +53,7 @@ Before you start working on a new Gaea project, set up the "Terrain Definition" 
 
 ![Terrain Definition setup](/images/blog/gaea-exporting-landscapes-unreal/image.png)
 
-*Terrain Definition setup*
+*Terrain Definition setup · Screenshot by [Sayak Mukhopadhyay](https://sayakm.me/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 <a id="build-configuration-in-gaea"></a>
 
@@ -67,13 +67,13 @@ Now, once we have built our terrain, it's time to build and export the heightmap
 
 ![Build settings](/images/blog/gaea-exporting-landscapes-unreal/image-1.png)
 
-*Build settings*
+*Build settings · Screenshot by [Sayak Mukhopadhyay](https://sayakm.me/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 And we will start building our heightmap. The built heightmap will be in our file system. We will import the `.png` file in Unreal Engine 5.
 
 ![File system containing the heightmap](/images/blog/gaea-exporting-landscapes-unreal/image-2.png)
 
-*File system containing the heightmap*
+*File system containing the heightmap · Screenshot by [Sayak Mukhopadhyay](https://sayakm.me/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 <a id="landscape-import-configuration-in-unreal-engine-5"></a>
 
@@ -93,7 +93,7 @@ We will use the following options in the fields:
 
 ![Import options in Unreal Engine 5](/images/blog/gaea-exporting-landscapes-unreal/image-4.png)
 
-*Import options in Unreal Engine 5*
+*Import options in Unreal Engine 5 · Screenshot by [Sayak Mukhopadhyay](https://sayakm.me/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 > 💡
 > 
@@ -111,7 +111,7 @@ So, in the above steps, I have mentioned keeping the "Height" in Gaea's "Terrain
 
 ![Height in Gaea to Scale in Unreal Engine](/images/blog/gaea-exporting-landscapes-unreal/image-6.png)
 
-*Height in Gaea to Scale in Unreal Engine*
+*Height in Gaea to Scale in Unreal Engine · Screenshot by [Sayak Mukhopadhyay](https://sayakm.me/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 <a id="using-a-sea-level"></a>
 
@@ -121,6 +121,6 @@ If the landscape in Gaea uses the Sea node to simulate a sea level, then one can
 
 ![How a sea node's value relates to Unreal Engine's location co-ordinates](/images/blog/gaea-exporting-landscapes-unreal/image-7.png)
 
-*How a sea node's value relates to Unreal Engine's location co-ordinates*
+*How a sea node's value relates to Unreal Engine's location co-ordinates · Screenshot by [Sayak Mukhopadhyay](https://sayakm.me/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 That should be all. I hope it helps someone looking for a way to get the 2 working nicely. Let me know if something can be improved.

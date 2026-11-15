@@ -8,6 +8,13 @@ tags:
 authors:
   - sayak
 image: /images/blog/elite-dangerous-will-not-be-a-dead-game-by-2024/hero.png
+imageCredit:
+  kind: screenshot
+  creator: CMDR Garud
+  creatorUrl: https://cmdrgarud.blog/
+  provider: Elite Dangerous
+  providerUrl: https://www.elitedangerous.com/
+  licenseUrl: https://creativecommons.org/licenses/by/4.0/
 imageAlt: CMDR Garud leaving a combat zone.
 imageCaption: CMDR Garud leaving a combat zone
 ---
@@ -34,7 +41,7 @@ And although Elite Dangerous falls in the same genre as No Man's Sky and Star Ci
 
 ![A destroyed megaship looms solemnly](/images/blog/elite-dangerous-will-not-be-a-dead-game-by-2024/359320_20210909014012_1.png)
 
-*A destroyed megaship looms solemnly*
+*A destroyed megaship looms solemnly · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 <a id="wheres-the-flaw"></a>
 
@@ -48,7 +55,7 @@ Honestly, if someone says that a game was repetitive after playing it for over 1
 
 ![A world to come](/images/blog/elite-dangerous-will-not-be-a-dead-game-by-2024/359320_20210829192034_1.png)
 
-*A world to come*
+*A world to come · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 <a id="nothing-except-self-motivation"></a>
 
@@ -78,7 +85,7 @@ Moreover ship interiors were never cancelled. They weren't promised in the first
 
 ![This is not the wreckage you are looking for](/images/blog/elite-dangerous-will-not-be-a-dead-game-by-2024/359320_20210822012725_1.png)
 
-*This is not the wreckage you are looking for*
+*This is not the wreckage you are looking for · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 <a id="half-baked-deliveries-everywhere"></a>
 
@@ -124,7 +131,7 @@ Also, a note to the author. Elite Dangerous is not your game. In this "purely ca
 
 ![I don't look this depressed in real life I swear](/images/blog/elite-dangerous-will-not-be-a-dead-game-by-2024/359320_20210520162949_1.png)
 
-*I don't look this depressed in real life I swear*
+*I don't look this depressed in real life I swear · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 <a id="my-personal-thoughts-on-elite-dangerous"></a>
 
@@ -140,4 +147,4 @@ Fly safe. o7
 
 ![o7](/images/blog/elite-dangerous-will-not-be-a-dead-game-by-2024/359320_20210809232217_1.png)
 
-*o7*
+*o7 · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*

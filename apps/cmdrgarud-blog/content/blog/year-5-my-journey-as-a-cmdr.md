@@ -15,6 +15,13 @@ tags:
 authors:
   - garud
 image: /images/blog/year-5-my-journey-as-a-cmdr/hero.png
+imageCredit:
+  kind: screenshot
+  creator: CMDR Garud
+  creatorUrl: https://cmdrgarud.blog/
+  provider: Elite Dangerous
+  providerUrl: https://www.elitedangerous.com/
+  licenseUrl: https://creativecommons.org/licenses/by/4.0/
 imageAlt: ""
 ---
 
@@ -31,6 +38,6 @@ Right now, I am in a comfortable position. With 2 Elite ranks, posessing an Anac
 
 ![A recent shot](/images/blog/year-5-my-journey-as-a-cmdr/359320_20210514232634_1.png)
 
-*A recent shot*
+*A recent shot · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 I hope that the next 5 years would be as great as the past 5. I wonder how things will look then. But they would certainly look differerent, because change is part of the journey.

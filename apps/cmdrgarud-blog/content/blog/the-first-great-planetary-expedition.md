@@ -9,6 +9,13 @@ tags:
 authors:
   - garud
 image: /images/blog/the-first-great-planetary-expedition/hero.png
+imageCredit:
+  kind: screenshot
+  creator: CMDR Garud
+  creatorUrl: https://cmdrgarud.blog/
+  provider: Elite Dangerous
+  providerUrl: https://www.elitedangerous.com/
+  licenseUrl: https://creativecommons.org/licenses/by/4.0/
 imageAlt: ""
 ---
 
@@ -24,6 +31,6 @@ I have now become invigorated with purpose now. I have to bring activity back to
 
 ![Reached the end](/images/blog/the-first-great-planetary-expedition/359320_20190515131750_1.png)
 
-*Reached the end*
+*Reached the end · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 A journey has ended and another is about to start.

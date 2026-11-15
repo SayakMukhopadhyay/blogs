@@ -9,6 +9,13 @@ tags:
 authors:
   - garud
 image: /images/blog/nebulae-run/hero.png
+imageCredit:
+  kind: screenshot
+  creator: CMDR Garud
+  creatorUrl: https://cmdrgarud.blog/
+  provider: Elite Dangerous
+  providerUrl: https://www.elitedangerous.com/
+  licenseUrl: https://creativecommons.org/licenses/by/4.0/
 imageAlt: ""
 ---
 
@@ -18,7 +25,7 @@ When I started out from Qa'wakana, I decided to take another scenic route, the p
 
 ![TRAIKAAE AA-A H2 Nebula](/images/blog/nebulae-run/359320_20190713112028_1.png)
 
-*TRAIKAAE AA-A H2 Nebula*
+*TRAIKAAE AA-A H2 Nebula · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 I made this journey of a little more than 4800 LY in 15 days. Nothing to brag about, I know, but I took my time going from system to system. It was a relaxing experience to jump from to a system and look around, scan a few stuff, land at a geological site before moving to the next system instead of buckyballing all the way. At this rate, I _might_ reach my destination in a couple of months or so.
 

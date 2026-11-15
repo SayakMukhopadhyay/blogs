@@ -10,12 +10,15 @@ const authors = {
     title: 'Author',
     url: 'https://sayakm.me',
     image: '/images/site/author.png',
+    bio: 'Architect, builder and occasional trader. Loves to build walls and towers.',
     location: 'Nones, Innis Galia, Danu',
     imageCredit: {
       kind: 'screenshot',
-      creator: 'Sayak Mukhopadhyay',
+      creator: 'Garud Karmadei',
+      creatorUrl: 'https://garudkarmadei.blog/',
       provider: 'Pax Dei',
       providerUrl: 'https://playpaxdei.com/',
+      licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
     },
   },
 };

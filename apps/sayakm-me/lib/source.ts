@@ -15,6 +15,8 @@ const authors = {
     imageCredit: {
       kind: 'photo',
       creator: 'Sayak Mukhopadhyay',
+      creatorUrl: 'https://sayakm.me/',
+      licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
     },
   },
 };

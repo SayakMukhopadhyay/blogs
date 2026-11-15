@@ -39,7 +39,7 @@ Somewhere in between, the conversation went off to something completely unrelate
 
 ![I will spend quite some time connected to it](/images/blog/a-better-way-to-use-dots/image-1.png)
 
-*I will spend quite some time connected to it*
+*I will spend quite some time connected to it · Screenshot by [Sayak Mukhopadhyay](https://sayakm.me/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 Checking on an edit, correcting a misunderstanding and moving on to the next problem are all fairly ordinary parts of working on code. But if I have to visit every thread and do each of those myself, I still have quite a bit to keep in my head. Being able to ask my Dot where we got to is useful.
 
