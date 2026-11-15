@@ -2,6 +2,35 @@
   --cover-start: 8.5%;
   --cover-overlap: calc(590px * (91.5 / 83 - 1));
 
+  &[data-hero-motion='true'] {
+    & .home-backdrop {
+      position: fixed;
+      inset: auto;
+      top: var(--hero-top);
+      left: var(--hero-left);
+      width: var(--hero-width);
+      height: var(--hero-height);
+      opacity: var(--hero-cover-opacity, 1);
+      pointer-events: none;
+    }
+
+    & .home-hero-copy-space {
+      height: var(--hero-copy-height);
+    }
+
+    & .home-hero-copy {
+      position: fixed;
+      top: var(--hero-copy-top);
+      left: var(--hero-copy-left);
+      width: var(--hero-copy-width);
+      opacity: var(--hero-copy-opacity, 1);
+
+      &:focus-within {
+        opacity: 1;
+      }
+    }
+  }
+
   & .home-shade {
     background:
       linear-gradient(
@@ -22,5 +51,29 @@
   @variant max-lg {
     --cover-start: 17%;
     --cover-overlap: 0px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .home-hero[data-hero-motion='true'] {
+    & .home-backdrop {
+      position: absolute;
+      inset: 0;
+      width: auto;
+      height: auto;
+      opacity: 1;
+    }
+
+    & .home-hero-copy-space {
+      height: auto;
+    }
+
+    & .home-hero-copy {
+      position: relative;
+      top: auto;
+      left: auto;
+      width: 100%;
+      opacity: 1;
+    }
   }
 }

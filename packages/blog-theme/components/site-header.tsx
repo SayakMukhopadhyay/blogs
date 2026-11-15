@@ -24,6 +24,7 @@ export function SiteHeader({ className, ...props }: ComponentProps<'header'>) {
     const brand = brandRef.current;
     if (!header || !brand) return;
     const hero = document.getElementById('hero-brand');
+    const heroRoot = hero?.closest<HTMLElement>('[data-home-hero]');
     let frame = 0;
 
     function refresh() {
@@ -34,7 +35,12 @@ export function SiteHeader({ className, ...props }: ComponentProps<'header'>) {
 
       const cutoff = header.getBoundingClientRect().bottom;
       const bounds = hero?.getBoundingClientRect();
-      const visible = !homeTop && (!bounds || bounds.bottom <= cutoff || bounds.top >= window.innerHeight);
+      const visible =
+        !homeTop &&
+        (heroRoot?.dataset.heroCopyHidden === 'true' ||
+          !bounds ||
+          bounds.bottom <= cutoff ||
+          bounds.top >= window.innerHeight);
       brand.dataset.visible = String(visible);
       const destination = visible ? brand : hero;
       if (destination) {
@@ -56,11 +62,14 @@ export function SiteHeader({ className, ...props }: ComponentProps<'header'>) {
     const observer = new ResizeObserver(schedule);
     observer.observe(header);
     if (hero) observer.observe(hero);
+    const heroVisibility = new MutationObserver(schedule);
+    if (heroRoot) heroVisibility.observe(heroRoot, { attributes: true, attributeFilter: ['data-hero-copy-hidden'] });
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
     refresh();
     return () => {
       observer.disconnect();
+      heroVisibility.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
