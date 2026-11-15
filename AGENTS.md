@@ -24,9 +24,9 @@ Root `check` and `build` commands cover the three production applications and th
 
 ## Content authoring
 
-Follow `docs/authoring.md` for frontmatter, asset placement, provenance inventory rows, and local checks. Publish only from `content/blog/`. Keep unfinished posts in uncompiled `content/drafts/`; retained `content/pages/` files are also uncompiled. Use the sample's native Markdown/MDX support without compatibility renderers.
+Follow `docs/authoring.md` for frontmatter, asset placement, provenance inventory rows, and local checks. Publish posts only from `content/blog/`. Keep unfinished posts in uncompiled `content/drafts/`. Standalone documents compile separately from `content/pages/` and receive root routes through each application's shared `[slug]` entry point. App-local `blogSite.pages` navigation derives from that application's `pageSource`. Do not create one application route file per document. Use the sample's native Markdown/MDX support without compatibility renderers.
 
-Use sample-based blog and tag routes, static search, and generated LLM text. Define the blog collection once in `packages/blog-theme/lib/source.ts` with Fumadocs' config-file API. Each application's `source.config.ts` re-exports that collection; its `lib/source.ts` binds app-local generated documents through the shared source factory. Follow the sample's `lib/layout.shared.tsx` and `lib/shared.ts` responsibilities. Do not duplicate collection options across applications.
+Use sample-based blog and tag routes, static search, and generated LLM text. Define the separate blog and standalone-page collections once in `packages/blog-theme/lib/source.ts` with Fumadocs' config-file API. Each application's `source.config.ts` re-exports those collections; its `lib/source.ts` binds app-local generated documents through the shared source factory. Standalone pages remain outside blog feeds, tags, article navigation, and the existing blog search/LLM endpoints. Follow the sample's `lib/layout.shared.tsx` and `lib/shared.ts` responsibilities. Do not duplicate collection options across applications.
 
 ## Asset provenance
 

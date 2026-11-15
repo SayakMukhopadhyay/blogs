@@ -1,5 +1,6 @@
 import { createGetUrl } from 'fumadocs-core/source';
 import { pageSchema } from 'fumadocs-core/source/schema';
+import type { DocCollectionEntry } from 'fumadocs-mdx/runtime/server';
 import { z } from 'zod';
 
 export const imageCreditSchema = z.object({
@@ -27,6 +28,8 @@ export const blogPageSchema = pageSchema.extend({
   imageCaption: z.string().optional(),
   imageCredit: imageCreditSchema.optional(),
 });
+
+export type BlogPageData = DocCollectionEntry<string, z.output<typeof blogPageSchema>>;
 
 export interface BlogAuthor {
   name: string;
