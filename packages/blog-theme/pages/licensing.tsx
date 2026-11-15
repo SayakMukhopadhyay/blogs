@@ -6,6 +6,8 @@ import type { BlogImageCredit } from '../lib/blog';
 import { mediaLicenseUrl, writingLicenseUrl } from '../lib/licenses';
 import { gitConfig } from '../lib/shared';
 import type { BlogSite } from '../lib/site';
+import { cn } from '../lib/cn';
+import { contentWidth } from '../lib/styles';
 
 export const metadata: Metadata = {
   title: 'Licensing and credits',
@@ -16,11 +18,15 @@ export default function LicensingPage({ site, coverCredit }: { site: BlogSite; c
   const repository = `https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}`;
 
   return (
-    <article className="licensing-page content-width">
+    <article className={cn(contentWidth, '[--page-width:900px] py-12')}>
       <BlogBackLink href="/" />
-      <h1>Licensing and credits</h1>
-      <p className="licensing-intro">How the writing and images on {site.name} may be shared and reused.</p>
-      <div className="prose">
+      <h1 className="mt-6 mb-4 text-[clamp(32px,5vw,50px)] font-[450] leading-[1.1] tracking-[-0.045em]">
+        Licensing and credits
+      </h1>
+      <p className="mb-9 leading-[1.8] text-fd-muted-foreground">
+        How the writing and images on {site.name} may be shared and reused.
+      </p>
+      <div className="prose max-w-none">
         <p>
           CMDR Garud and Garud Karmadei are publishing pseudonyms of Sayak Mukhopadhyay. Please attribute images using
           the name and website specified beside each image.

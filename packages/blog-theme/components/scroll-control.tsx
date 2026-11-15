@@ -12,7 +12,7 @@ export function ScrollControl({ target, label }: { target: string; label: string
     function refresh() {
       frame = 0;
       const maximum = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      const cutoff = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0;
+      const cutoff = document.querySelector('[data-site-header]')?.getBoundingClientRect().bottom ?? 0;
       const destination = Math.min(
         maximum,
         (document.getElementById(target)?.getBoundingClientRect().top ?? 0) + window.scrollY - cutoff - 24,
@@ -49,13 +49,13 @@ export function ScrollControl({ target, label }: { target: string; label: string
 
   return (
     <button
-      className="scroll-control"
+      className="fixed right-6.25 bottom-6.25 z-35 grid size-12.25 cursor-pointer place-items-center rounded-full border border-[#c4c0b6] bg-[#222224ed] p-0 text-[#f3f0e7] shadow-[0_4px_20px_#0004] hover:bg-[#e1ddd4] hover:text-[#171719] [[hidden]]:hidden max-sm:right-4.25 max-sm:bottom-4.25 max-sm:size-11.5 print:hidden"
       type="button"
       hidden={mode === 'hidden'}
       aria-label={mode === 'up' ? 'Back to top' : label}
       aria-controls={mode === 'up' ? 'main' : target}
       onClick={() => {
-        const cutoff = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0;
+        const cutoff = document.querySelector('[data-site-header]')?.getBoundingClientRect().bottom ?? 0;
         const top =
           mode === 'up'
             ? 0

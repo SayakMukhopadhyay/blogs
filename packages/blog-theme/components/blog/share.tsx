@@ -21,8 +21,12 @@ export function SharePost() {
   }
 
   return (
-    <button type="button" className="share-post" onClick={onShare}>
-      <ShareIcon aria-hidden="true" />
+    <button
+      type="button"
+      className="mt-3 flex min-h-11 cursor-pointer items-center gap-2 text-[12px] text-fd-muted-foreground"
+      onClick={onShare}
+    >
+      <ShareIcon className="size-3.5" aria-hidden="true" />
       <span role="status">{status || 'Share this entry'}</span>
     </button>
   );

@@ -12,7 +12,7 @@ The production theme follows the selected fourth design in the ignored `design-l
 - Article composition remains in `pages/article.tsx`, with separate cover, contents, return, date, and share components. The post's own cover stays fixed while the opaque reading surface moves over it. Phone and reduced-motion styles use a normal-flow cover. The left rail uses the existing Fumadocs `TOCProvider` and core `TOCItem`, with one active section. Pane scrolling stays local and instant. Native MDX components and relative-link resolution are unchanged. The ending remains plain, followed by existing newer/older navigation.
 - Image metadata survives the shared schema and post lookup. An article's credit comes only from its own `imageCredit` frontmatter. There are no site-wide credit defaults, per-post configuration maps, or inferred credits. Missing credits leave the article credit block absent. Each homepage cover's own credit is defined in its app's `lib/media.ts` and passed explicitly to that cover and licensing page. No media was added, replaced, or removed. See `docs/authoring.md` for the credit locations.
 - Image attributions link the creator only when a creator URL was supplied; provider, original-source, and licence links remain separate. Plain-name community credits remain valid. Original photos and screenshots carry Unicode 🅭 🅯 CC BY 4.0 marks under the designated identity. Unsplash and other third-party rights remain separate. Each footer links to `/licensing`, which explains the writing's existing CC BY-NC-ND 4.0 licence, the marked original-media licence, exclusions, and the current homepage cover's credit.
-- Base tokens, navigation, homepage/feed, and article styles live in separate shared stylesheets. Feed rows and articles use the shared date renderer in `components/blog/index.tsx`.
+- Element styling uses Tailwind utilities in the shared components and pages. Reused utility compositions live in `lib/styles.ts`. All custom CSS stays under `styles/`: `global.css` holds theme tokens, Tailwind configuration, and global accessibility/browser rules; `home.css` uses native nesting for the coupled hero crop variables and layered gradients. Feed rows and articles use the shared date renderer in `components/blog/index.tsx`.
 
 ## Local preview
 
@@ -59,9 +59,80 @@ The final static preview exposed a framework issue in the installed Next 16.4.5 
 
 All preview servers started for these checks were stopped. The temporary responsive viewport override was reset. No packages were installed and the dependency lockfile is unchanged.
 
+## Tailwind styling refactor — 15 November 2026
+
+The styling refactor replaces element-specific CSS for the header/footer, homepage/feed, articles/contents, image credits, licensing page, and scroll controls with Tailwind utilities. Component boundaries, content, and `BlogDate` in `components/blog/index.tsx` are preserved. The scroll control locates the header through `data-site-header` rather than a styling class.
+
+The remaining hero CSS uses native nesting inside `styles/home.css`; there are no CSS Modules or component-local stylesheets. Keeping the shared crop calculations and layered gradients together makes their relationship readable. Global exceptions cover the charcoal theme, responsive header-height variable, focus/selection/link defaults, reduced-motion rules, and the search dialog's body-scroll compensation. The initial conversion preserved the original inclusive 1100, 900, 700, 600, and 460px boundaries; the standard-breakpoint follow-up below supersedes those custom variants. The symbol font is a Tailwind theme token.
+
+| Check                          | Result          | Evidence or limit                                                                                                                                                                                                                                                                                                                 |
+| ------------------------------ | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lint, formatting, and types    | Passed          | Root `npm run lint`, `npm run format:check`, and `npm run check`.                                                                                                                                                                                                                                                                 |
+| Production builds              | Passed          | Root `npm run build` exported all three production sites.                                                                                                                                                                                                                                                                         |
+| Before/after layout comparison | Passed          | 44 viewport/page cases: home, article, licensing, and tags for all three identities at 1440px and 390px, plus Sayak home/article at each breakpoint and one pixel above it. Sampled visible-element geometry and computed styles matched; no horizontal overflow was measured. This is not a pixel-by-pixel screenshot assertion. |
+| Interactions and keyboard      | Passed          | Automatic/manual feed reveal, the 20-entry and single-entry endings, restored feed positions via return links and browser Back, hero/header brand handoff, skip-link focus, mobile scroll controls, contents disclosure/tracking and pane scrolling, search results/dismissal, and tags navigation.                               |
+| Reduced motion and print       | Source-verified | Tailwind variants and remaining motion rules were inspected. Live media emulation was unavailable in the browser API.                                                                                                                                                                                                             |
+| Automated tests                | Not run         | No existing test suite was present; no tests were added for this styling refactor.                                                                                                                                                                                                                                                |
+| Deployment/hosted verification | Not run         | Local previews only.                                                                                                                                                                                                                                                                                                              |
+
+No packages were installed. The dependency lockfile is unchanged. Refactor changes are left uncommitted for review; no commit, amendment, history rewrite, push, or publication was performed during this refactor. Local preview servers and the isolated comparison export were cleaned up after verification.
+
+## Standard responsive breakpoints — 15 November 2026
+
+The follow-up replaces every custom viewport cutoff in the shared theme with Tailwind's default responsive variants. The layout stages remain distinct:
+
+| Previous cutoff | Standard replacement           | Layout stage                                                     |
+| --------------- | ------------------------------ | ---------------------------------------------------------------- |
+| 1100px          | `max-xl`, below 80rem / 1280px | Intermediate hero size and article rail.                         |
+| 900px           | `max-lg`, below 64rem / 1024px | Compact header, gutters, hero/feed styling, and article columns. |
+| 700px           | `max-md`, below 48rem / 768px  | Normal-flow article cover and stacked contents/body.             |
+| 600px and 460px | `max-sm`, below 40rem / 640px  | Phone layout and compact header.                                 |
+
+Pixel equivalents assume the default 16px font size. Standard `max-*` variants exclude their boundary; the corresponding minimum-width variant begins at it. The header name remains `hidden sm:block`, so it is shown from 640px. The merged phone header has one 10px outer-gap rule. Helper constants in `lib/styles.ts` remain in place with updated variant references, and `BlogDate` remains in `components/blog/index.tsx`.
+
+Nested `@variant max-lg` and `@variant max-sm` rules in `styles/global.css` and `styles/home.css` use the same Tailwind definitions as the utilities. No custom viewport breakpoint exceptions remain. Reduced-motion and print conditions remain media-feature states; fixed content caps, fluid typography, observer margins, and measured scroll thresholds are not viewport breakpoints.
+
+The feed image's `sizes` hint uses the standard small-screen condition and `min(800px, 50vw)`, replacing its separate 1712px viewport cutoff with a capped size expression. Existing standard 768px/1280px hints in the generic blog cards are retained. The separately approved article-surface substitution changes `pt-[32px]` to `pt-8` (2rem, normally 32px), following the spacing/root-font scale. Other spacing values are preserved.
+
+The follow-up passed root lint, formatting, type checks, and all three production builds, plus an independent source review. Browser verification compared 96 before and 96 after cases: all three identities' home/article views at 390, 639, 640, 767, 768, 1023, 1024, 1279, 1280, and 1440px; licensing/tags views at 390, 639, 640, 1023, 1024, and 1440px. No horizontal overflow, clipped headings, or header collisions were measured. All 18 home/article endpoint cases at 390, 1280, and 1440px retained their sampled geometry and computed styling. Intermediate widths intentionally enter the compact or stacked stages at the new standard boundaries. Selected before/after screenshots cover each identity.
+
+Keyboard search/navigation and bidirectional hero/header focus transfer passed across the new header boundaries. The long article's contents disclosure and heading jump passed at 767px; at 768px the sticky pane tracked one active section, kept it visible while scrolling, and retained the fixed cover. Manual and automatic feed reveal passed at 639px; returning from an article restored six entries to the same 2329px position. The floating control respected the new header offset and returned to the top. The article surface computed to 32px padding at `md` and above, while the existing 25px narrow-layout override remained effective.
+
+This was local Chromium verification at the default font settings. Reduced-motion and print rules were source-reviewed; live media emulation was unavailable. No automated test suite was present and no tests were added. No packages, commits, pushes, deployments, or changes to existing user development servers were made. Task-owned static previews were stopped after verification; the source changes remain uncommitted for review.
+
+## Canonical Tailwind utilities — 15 November 2026
+
+The canonical-class follow-up audits all shared-theme source against the installed Tailwind 4.3.5 compiler and the actual imported theme. The compiler's rem-aware canonicalizer supplied 202 individual replacements across 20 source files, with additional equivalent fraction/typography forms checked separately. Helper constants, component boundaries, behavior, and standard breakpoints are preserved.
+
+| Existing spelling        | Canonical spelling   |
+| ------------------------ | -------------------- |
+| `pb-[35px]`              | `pb-8.75`            |
+| `max-md:pt-[25px]`       | `max-md:pt-6.25`     |
+| `z-[1]`                  | `z-1`                |
+| `size-[49px]`            | `size-12.25`         |
+| `max-w-[950px]`          | `max-w-237.5`        |
+| `duration-[250ms]`       | `duration-250`       |
+| `backdrop-blur-[12px]`   | `backdrop-blur-md`   |
+| `underline-offset-[3px]` | `underline-offset-3` |
+| `aspect-[1.6]`           | `aspect-8/5`         |
+| `-translate-y-[160%]`    | `-translate-y-8/5`   |
+| `scale-[1.02]`           | `scale-102`          |
+
+No values are rounded. Numeric spacing and size utilities use the existing `--spacing: 0.25rem` token: for example, `pb-8.75` is 2.1875rem, exactly 35px at the current 16px root. These utilities follow the spacing/root-font scale rather than remaining fixed CSS pixels when that scale changes. The explicitly paired article-navigation typography becomes `text-lg/normal`, preserving 18px text and unitless 1.5 leading at the current root size. Class ordering across reusable helpers and `cn` arguments is retained.
+
+Necessary arbitrary values remain. Standalone `text-[12px]` does not become `text-xs`, because that token also supplies a line-height. Exact weights such as `font-[450]`, `font-[550]`, and `font-[650]`, unitless leading such as `leading-[1.7]`, custom tracking, the 25px corner radius, and the literal `ease` timing function have no matching standard token in this theme. Fluid `clamp()`/`calc()` expressions, mixed grid tracks, custom properties, image crop positions, selectors, transition-property lists, charcoal colors, gradients, and shadows retain their required arbitrary values. Canonical shorthand is used where equivalent, including CSS-variable shorthands and scrollbar utilities. Residual CSS remains under `styles/`.
+
+Root lint, formatting, shared/application type checks, and all three production builds passed. The final compiler audit found no further canonical suggestions for arbitrary utilities with the 16px rem setting and confirmed the separately selected fraction/typography forms compile. Independent source review found no correctness issues. Comparing all 49 shared-theme source files against the pre-cleanup snapshot confirmed exactly 20 changed files; the date renderer, six reusable helper constants, and both residual stylesheets were preserved.
+
+Browser comparison covered 85 before/after pairs: home and representative articles for all three identities at 390, 639, 640, 767, 768, 1023, 1024, 1279, 1280, and 1440px; licensing and tags at 390, 640, 1024, and 1440px; and the Sayak article ending at 768px. Sampled visible-element geometry and 64 computed properties matched at the default 16px root and 0.25rem spacing token. Hidden-row display, document height, and horizontal overflow also matched. Article-ending links retained 18px text and 27px line-height. Three paired screenshots were visually reviewed; these checks do not assert pixel-identical screenshots.
+
+Focused interaction checks passed: the Garud article's phone skip link focused the main content; desktop image hover retained 1.02 scale, 250ms duration, and `ease`; hovered credit links retained the important 3px underline offset. At 639px, keyboard navigation reached search in the expected order, the `dots` query returned its article, and Escape restored focus to the search trigger. Keyboard manual reveal changed three visible feed entries to six, kept the remaining four hidden, and focused the first newly revealed title. The temporary viewport override was reset.
+
+Verification was local Chromium at the default font settings. Spacing/root-font scaling is the deliberate difference described above. Reduced-motion and print rules were source-reviewed, without live media emulation. No automated tests were added or run. No packages, commits, history rewrites, pushes, or deployments were made for this cleanup. Task-owned previews were stopped; this task did not stop user development servers. Source changes remain uncommitted for review.
+
 ## Original theme files
 
-Paths are relative to this repository. This list records the original theme implementation. The attribution follow-up also adds app-local cover metadata and licensing routes, shared licensing components/styles, and the media-license document, and updates image metadata/captions and the provenance records. Staging and commits remain under the owner's control.
+Paths are relative to this repository. This historical list records the original theme implementation before the Tailwind refactor removed `styles/article.css`, `styles/navigation.css`, and `styles/licensing.css`. The attribution follow-up also adds app-local cover metadata and licensing routes, shared licensing components/styles, and the media-license document, and updates image metadata/captions and the provenance records. Staging and commits remain under the owner's control.
 
 ```text
 AGENTS.md

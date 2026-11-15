@@ -6,7 +6,11 @@ export function baseOptions(site: BlogSite): BaseLayoutProps {
   return {
     nav: {
       title: site.name,
-      children: <span className="site-domain">{new URL(site.url).hostname}</span>,
+      children: (
+        <span className="border-l border-fd-border pl-6.25 text-[10px] text-fd-muted-foreground max-lg:hidden">
+          {new URL(site.url).hostname}
+        </span>
+      ),
     },
     links: [
       { text: 'Writing', url: '/#writing', active: 'none' },
