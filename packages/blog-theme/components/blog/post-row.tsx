@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { BlogPost } from '../../lib/blog';
 import { cn } from '../../lib/cn';
-import { eyebrow, postMeta, readLink } from '../../lib/styles';
+import { eyebrow, postMeta } from '../../lib/styles';
 import { BlogDate } from './index';
 
 export function PostRow({ post, index, hidden }: { post: BlogPost; index: number; hidden?: boolean }) {
@@ -21,7 +21,6 @@ export function PostRow({ post, index, hidden }: { post: BlogPost; index: number
             'group-even/post:col-start-2 group-even/post:[--fade-direction:270deg] max-sm:aspect-8/5',
           )}
           aria-label={`Read ${post.title}`}
-          tabIndex={-1}
         >
           <Image
             src={post.image}
@@ -40,10 +39,9 @@ export function PostRow({ post, index, hidden }: { post: BlogPost; index: number
           post.image ? 'col-start-2 group-even/post:col-start-1' : 'col-span-full',
         )}
       >
-        <div className="flex w-full items-center justify-between gap-5 text-[#c7c2b8]">
-          <p className={eyebrow}>{index === 0 ? 'Latest entry' : (post.tags[0]?.name ?? 'From the notebook')}</p>
-          <span className="text-[10px] text-[#9e9b97]">{String(index + 1).padStart(2, '0')}</span>
-        </div>
+        <p className={cn(eyebrow, 'text-[#c7c2b8]')}>
+          {index === 0 ? 'Latest entry' : (post.tags[0]?.name ?? 'From the notebook')}
+        </p>
         <h2 className="mt-4.25 text-[clamp(29px,2.7vw,40px)] leading-[1.12] font-[450] tracking-[-0.045em] wrap-anywhere max-lg:text-[29px] max-sm:mt-3.25 max-sm:text-[31px]">
           <Link href={post.url} className="hover:underline">
             {post.title}
@@ -60,9 +58,6 @@ export function PostRow({ post, index, hidden }: { post: BlogPost; index: number
             <span key={author.name}>{author.name}</span>
           ))}
         </div>
-        <Link href={post.url} className={readLink}>
-          Read the entry <span aria-hidden="true">↗</span>
-        </Link>
       </div>
     </article>
   );

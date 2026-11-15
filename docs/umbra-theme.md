@@ -194,6 +194,16 @@ The homepage eyebrow, writing heading/count, duplicated author section, feed sta
 
 Focused lint/formatting and shared/all-application type checks passed. Sayak and Garud Karmadei production builds passed, covering the multi-entry and single-entry cases. Chromium checks at 1440px and 390px verified headings, manual reveal through the final entry, focus on newly revealed titles, exhausted controls, and footer wrapping without horizontal overflow. An automatic-reveal check at 1280px confirmed that an obsolete author hash no longer suspends loading. Independent source review found no remaining issues. The toolbar, scroll-control component, and global stylesheet were preserved byte-for-byte. Temporary browser overrides were reset, task tabs were closed, and both task-owned previews were stopped. No persistent tests or dependencies were added.
 
+## Footer alignment — 15 November 2026
+
+The shared footer uses the homepage's 1600px width cap and existing responsive content margins. The licence/credits group is centered, including text that wraps on narrow screens; wording and links are unchanged. Focused lint/formatting, the shared type check, and the Sayak production build passed. Local Chromium measurements at 1920px, 1440px, 768px, 390px, and 320px confirmed matching footer/feed border edges, a centered group, and no horizontal overflow. All three sites use this shared footer; the other two applications were not rebuilt or reviewed in the browser for this adjustment. The temporary viewport override was reset, the task tab was closed, and the task-owned preview was stopped.
+
+## Homepage post-row cleanup — 15 November 2026
+
+Post rows no longer display decorative sequence numbers or a separate “Read the entry” link. Their image and title remain article links, and image links now participate in the normal Tab order with the existing visible focus outline. The obsolete number-layout wrapper and unused local `readLink` import were removed; article return links and the shared helper retain their existing behavior. The footer alignment change is preserved.
+
+Focused lint/formatting, the shared type check, and the Sayak production build passed. Local Chromium checks at 1440px, 390px, and 320px found no post numbers, redundant reading links, mismatched image/title destinations, or horizontal overflow. Desktop Tab/Enter activated both link types with visible focus. Native pointer activation of both phone links opened the expected article and restored the same feed position and six revealed entries on return. All three blogs use this shared post-row component; the other two applications and physical touch devices were not separately tested for this adjustment. The temporary viewport override was reset, the task tab was closed, and the task-owned preview was stopped. No persistent tests or dependencies were added.
+
 ## Original theme files
 
 Paths are relative to this repository. This historical list records the original theme implementation before the Tailwind refactor removed `styles/article.css`, `styles/navigation.css`, and `styles/licensing.css`. The attribution follow-up also adds app-local cover metadata and licensing routes, shared licensing components/styles, and the media-license document, and updates image metadata/captions and the provenance records. Staging and commits remain under the owner's control.
