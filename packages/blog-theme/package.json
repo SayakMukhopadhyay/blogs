@@ -27,6 +27,7 @@
     "./layout": "./layouts/layout.tsx",
     "./pages/home": "./pages/home.tsx",
     "./pages/article": "./pages/article.tsx",
+    "./pages/licensing": "./pages/licensing.tsx",
     "./pages/tags": "./pages/tags.tsx",
     "./pages/tag": "./pages/tag.tsx",
     "./routes/search": "./routes/search.ts",
