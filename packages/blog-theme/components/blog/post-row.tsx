@@ -40,7 +40,7 @@ export function PostRow({ post, index, hidden }: { post: BlogPost; index: number
         )}
       >
         <p className={cn(eyebrow, 'text-[#c7c2b8]')}>
-          {index === 0 ? 'Latest entry' : (post.tags[0]?.name ?? 'From the notebook')}
+          {post.tags.length ? post.tags.map((tag) => tag.name).join(' · ') : 'From the notebook'}
         </p>
         <h2 className="mt-4.25 text-[clamp(29px,2.7vw,40px)] leading-[1.12] font-[450] tracking-[-0.045em] wrap-anywhere max-lg:text-[29px] max-sm:mt-3.25 max-sm:text-[31px]">
           <Link href={post.url} className="hover:underline">
