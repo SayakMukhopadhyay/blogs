@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowDown, ArrowUp } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 export function ScrollControl({ target, label }: { target: string; label: string }) {
@@ -49,7 +49,7 @@ export function ScrollControl({ target, label }: { target: string; label: string
 
   return (
     <button
-      className="fixed right-6.25 bottom-6.25 z-35 grid size-12.25 cursor-pointer place-items-center rounded-full border border-[#c4c0b6] bg-[#222224ed] p-0 text-[#f3f0e7] shadow-[0_4px_20px_#0004] hover:bg-[#e1ddd4] hover:text-[#171719] [[hidden]]:hidden max-sm:right-4.25 max-sm:bottom-4.25 max-sm:size-11.5 print:hidden"
+      className="fixed right-6.25 bottom-6.25 z-35 grid size-12.25 cursor-pointer place-items-center rounded-full border border-[#c4c0b6] bg-[#222224ed] p-0 text-[#f3f0e7] shadow-[0_4px_20px_#0004] transition-colors duration-250 ease-in-out hover:bg-[#e1ddd4] hover:text-[#171719] motion-reduce:transition-none [[hidden]]:hidden max-sm:right-4.25 max-sm:bottom-4.25 max-sm:size-11.5 print:hidden"
       type="button"
       hidden={mode === 'hidden'}
       aria-label={mode === 'up' ? 'Back to top' : label}
@@ -66,7 +66,11 @@ export function ScrollControl({ target, label }: { target: string; label: string
         });
       }}
     >
-      {mode === 'up' ? <ArrowUp aria-hidden="true" /> : <ArrowDown aria-hidden="true" />}
+      <ArrowDown
+        aria-hidden="true"
+        data-mode={mode}
+        className="transition-transform duration-250 ease-in-out data-[mode=up]:rotate-180 motion-reduce:transition-none"
+      />
     </button>
   );
 }

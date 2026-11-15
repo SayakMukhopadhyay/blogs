@@ -182,6 +182,12 @@ Final verification passed root lint/formatting, shared/application type checks, 
 
 Sampled frames confirmed intermediate surface/filter and logo-opacity values in both directions, while links/search remained fully opaque and header/search geometry stayed fixed. Exported HTML retains the initial hidden-logo inert/ARIA state. Compiled CSS confirms the backdrop-support fallback, complete top-state filter reset, and reduced-motion transition suppression. Verification used Chromium/default fonts; unsupported-backdrop and reduced-motion branches were source-reviewed without live emulation. Independent source review found no remaining correctness issues. The viewport override was reset and task-owned previews were stopped. Only the shared header, its height token in the existing global stylesheet, and this record changed for the toolbar follow-up. No persistent tests or packages were added.
 
+## Scroll-control transitions — 15 November 2026
+
+The floating scroll control now transitions its background and foreground colors over 250ms with ease-in-out timing. A single persistent down-arrow SVG rotates 180 degrees for the back-to-top state and returns to zero for the down state, using the same timing. Reduced-motion disables both added transitions. Scroll thresholds, hysteresis, hidden-state behavior, destinations, accessible labels, and button dimensions are unchanged.
+
+Focused lint/formatting, the shared type check, and the Sayak production build passed. Chromium checks at 1440px and 390px measured intermediate hover-in/hover-out colors and arrow angles in both directions, verified homepage/article jumps and return-to-top clicks, and confirmed keyboard activation retains focus. Desktop and phone button sizes remain 49px and 46px. The reduced-motion CSS branch was source-reviewed without live emulation. The viewport override was reset and the task-owned preview stopped. Existing toolbar work was preserved. No persistent tests or dependencies were added.
+
 ## Original theme files
 
 Paths are relative to this repository. This historical list records the original theme implementation before the Tailwind refactor removed `styles/article.css`, `styles/navigation.css`, and `styles/licensing.css`. The attribution follow-up also adds app-local cover metadata and licensing routes, shared licensing components/styles, and the media-license document, and updates image metadata/captions and the provenance records. Staging and commits remain under the owner's control.
