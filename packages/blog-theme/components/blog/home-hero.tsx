@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { BlogAuthor, BlogImageCredit } from '../../lib/blog';
 import type { BlogSite } from '../../lib/site';
 import { cn } from '../../lib/cn';
-import { contentWidth, eyebrow, fullStop } from '../../lib/styles';
+import { contentWidth, fullStop } from '../../lib/styles';
 import { ImageCredit } from '../image-credit';
 
 const heroBrandSize = 'block size-46.25 max-xl:size-38.75 max-lg:size-32.5 max-sm:size-33';
@@ -56,9 +56,6 @@ export function HomeHero({
           />
         </Link>
         <div className="max-sm:mt-7.25">
-          <p className={cn(eyebrow, 'tracking-[0.16em] text-[#d7d5cf] max-sm:text-[8px] max-sm:leading-[1.8]')}>
-            The personal blog of {author?.name ?? site.name}
-          </p>
           <h1
             className={cn(
               'mt-5.25 mb-6 max-w-212.5 text-[clamp(50px,5.4vw,79px)] leading-[1.04] font-[450] tracking-[-0.06em] text-balance',

@@ -44,11 +44,11 @@ export function PostRow({ post, index, hidden }: { post: BlogPost; index: number
           <p className={eyebrow}>{index === 0 ? 'Latest entry' : (post.tags[0]?.name ?? 'From the notebook')}</p>
           <span className="text-[10px] text-[#9e9b97]">{String(index + 1).padStart(2, '0')}</span>
         </div>
-        <h3 className="mt-4.25 text-[clamp(29px,2.7vw,40px)] leading-[1.12] font-[450] tracking-[-0.045em] wrap-anywhere max-lg:text-[29px] max-sm:mt-3.25 max-sm:text-[31px]">
+        <h2 className="mt-4.25 text-[clamp(29px,2.7vw,40px)] leading-[1.12] font-[450] tracking-[-0.045em] wrap-anywhere max-lg:text-[29px] max-sm:mt-3.25 max-sm:text-[31px]">
           <Link href={post.url} className="hover:underline">
             {post.title}
           </Link>
-        </h3>
+        </h2>
         {post.description && (
           <p className="my-5 max-w-140 text-[13px] leading-[1.85] text-fd-muted-foreground max-lg:text-[12px] max-lg:my-3.75 max-sm:text-[13px]">
             {post.description}

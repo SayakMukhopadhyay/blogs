@@ -9,7 +9,7 @@ export function HomeLayout({ site, children }: LayoutProps<'/'> & { site: BlogSi
     <FumadocsHomeLayout {...baseOptions(site)} slots={{ header: SiteHeader }}>
       <div id="main" tabIndex={-1} className="min-w-0 flex-1">
         {children}
-        <SiteFooter site={site} />
+        <SiteFooter />
       </div>
     </FumadocsHomeLayout>
   );
