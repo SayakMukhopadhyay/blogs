@@ -4,6 +4,7 @@ import ArticlePage, {
   generateStaticParams as getStaticParams,
 } from '@sayakm/blog-theme/pages/article';
 import { blogAuthors, blogSource } from '@/lib/source';
+import { blogSite } from '@/lib/shared';
 
 export function generateStaticParams() {
   return getStaticParams(blogSource);
@@ -14,5 +15,5 @@ export function generateMetadata(props: PageProps<'/[slug]'>): Promise<Metadata>
 }
 
 export default function Page(props: PageProps<'/[slug]'>) {
-  return <ArticlePage {...props} blogSource={blogSource} blogAuthors={blogAuthors} />;
+  return <ArticlePage site={blogSite} {...props} blogSource={blogSource} blogAuthors={blogAuthors} />;
 }

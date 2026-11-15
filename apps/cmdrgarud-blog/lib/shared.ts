@@ -1,3 +1,16 @@
+import type { BlogSite } from '@sayakm/blog-theme/site';
+
 export const appName = 'CMDR Garud';
 export const appDescription = 'Into the Black';
 export const appUrl = 'https://cmdrgarud.blog';
+
+export const blogSite: BlogSite = {
+  name: appName,
+  description: appDescription,
+  url: appUrl,
+  logo: '/images/site/logo.png',
+  cover: {
+    src: '/images/site/cover.png',
+    alt: 'A ringed planet against the darkness of space in Elite Dangerous.',
+  },
+};
