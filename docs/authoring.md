@@ -31,7 +31,26 @@ The retained `content/pages/` files are not currently routed or compiled.
 
 ## Images and provenance
 
-Put listing-card and body images in `public/images/blog/<post-id>/` and use root-relative `/images/blog/...` URLs. The sample displays frontmatter images in listing cards; it has no article-cover or frontmatter-caption renderer.
+Put listing-card and body images in `public/images/blog/<post-id>/` and use root-relative `/images/blog/...` URLs. The shared theme uses the frontmatter `image` for feed images and the article cover. Add that image's credit to the same post's YAML frontmatter:
+
+```yaml
+image: /images/blog/my-new-post/cover.jpg
+imageAlt: Describe the image.
+imageCredit:
+  creator: Sayak Mukhopadhyay
+  creatorUrl: https://sayakm.me/
+  licenseUrl: https://creativecommons.org/licenses/by/4.0/
+```
+
+`creator` is required when a credit is present. Include verified `kind`, `creatorUrl`, `provider`, `providerUrl`, `sourcePageUrl`, `originalAssetUrl`, and `licenseUrl` fields when applicable. The article displays its own `imageCredit`; it does not inherit attribution from a site-wide default or URL map. Until a credit is supplied, the credit block is omitted. A caption or alt text does not replace an attribution. The layout links the creator only through `creatorUrl`; provider, source, and licence links are separate. A creator without a supplied URL remains plain text.
+
+Original photos and screenshots captured by Sayak use 🅭 🅯 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with these per-image credits:
+
+- Elite Dangerous captures: `CMDR Garud`, linked to `https://cmdrgarud.blog/`, including captures used on sayakm.me.
+- Pax Dei captures: `Garud Karmadei`, linked to `https://garudkarmadei.blog/`.
+- Other original photos and software/development screenshots: `Sayak Mukhopadhyay`, linked to `https://sayakm.me/`.
+
+This applies to the creator's rights in the photo/capture, not rights in third-party material depicted. Keep Unsplash and community images under their supplied terms. Do not assign a licence, creator URL, or source URL that was not supplied or verified. Original writing retains the separate CC BY-NC-ND 4.0 licence. See `LICENSE-MEDIA.md` and `THIRD-PARTY-NOTICES.md`.
 
 Use root-relative Markdown references for body images:
 
@@ -39,9 +58,17 @@ Use root-relative Markdown references for body images:
 ![Meaningful description](/images/blog/my-new-post/example.png)
 ```
 
-Store author images, branding and icons in `public/images/site/`, and retained standalone-page images in `public/images/pages/`. Use `/images/...` URL strings in author data and metadata. Downloadable documents belong in `public/files/`.
+Store author images, branding and icons in `public/images/site/`, and retained standalone-page images in `public/images/pages/`. Use `/images/...` URL strings in author data and metadata. Maintain site-image provenance in the root `ASSET-CREDITS.md`; do not use site covers as attribution defaults for post images. Downloadable documents belong in `public/files/`.
 
-Give third-party body images a visible linked credit in the prose. Every image must also appear exactly once in the root `ASSET-CREDITS.md`, under the appropriate asset-type section. Use the site domain in the first column and an application-relative asset path. Preserve known creator, source, permission and licence details; do not invent missing provenance. See `THIRD-PARTY-NOTICES.md` for the media policy.
+Place a visible image-specific attribution directly beneath each body image, or append it to an existing descriptive caption. For an original capture, include the creator link and Unicode licence mark:
+
+```markdown
+_Screenshot by [Sayak Mukhopadhyay](https://sayakm.me/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)._
+```
+
+For third-party body images, use the supplied creator name and link only a provided/verified creator or source URL. When no URL is supplied, a plain creator name is valid; do not invent a destination. Every image must also appear exactly once in the root `ASSET-CREDITS.md`, under the appropriate asset-type section. Use the site domain in the first column and an application-relative asset path. Preserve known creator, source, permission and licence details; do not invent missing provenance. See `THIRD-PARTY-NOTICES.md` for the media policy.
+
+Each app's `lib/media.ts` records only that homepage cover's specific credit. It is passed explicitly to the homepage and licensing page, and is never a fallback for post images. Author portraits keep their own credit in `lib/source.ts`. Site-wide licence notices live in the shared footer and `/licensing` page.
 
 ## Check locally
 
