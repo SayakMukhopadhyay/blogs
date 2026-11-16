@@ -25,11 +25,7 @@ I have been working on Kubernetes at work for a little less than a year but my j
 
 Why bare metal, you say? Well, using VMs to set up a cluster didn't seem right as a lot of the networking would still be managed. I wanted to get my hands dirty with the difficult bits. This is where the Raspberry Pis come in. I had been eyeing to buy some pis to do a project for sometime but never got around it and this seemed like the perfect opportunity.
 
-<a id="getting-started"></a>
-
 ## Getting Started
-
-<a id="hardware-needed"></a>
 
 ### Hardware needed
 
@@ -45,15 +41,11 @@ Why bare metal, you say? Well, using VMs to set up a cluster didn't seem right a
 10.  HDMI to micro HDMI cable - [note 7](#nr7)
 11.  PC with microSD slot or microSD adapter
 
-<a id="software-needed"></a>
-
 ### Software needed
 
 1.  Raspberry Pi Imager - [https://www.raspberrypi.com/software/](https://www.raspberrypi.com/software/)
 2.  Windows Susbsystem for Linux (WSL2) - [note 8](#nr8)
 3.  Ubuntu 20.04.3-raspberry pi distribution - [note 9](#nr9)
-
-<a id="notes-regarding-the-above-requirements"></a>
 
 ### Notes regarding the above requirements
 
@@ -67,13 +59,9 @@ Why bare metal, you say? Well, using VMs to set up a cluster didn't seem right a
 8. <span id="nr8"></span>Not really needed if your primary system is not Windows, or if you are comfortable using ssh in Windows or want to use a better terminal.  
 9. <span id="nr9"></span>Not needed to be downloaded manually.
 
-<a id="setup"></a>
-
 ## Setup
 
 The 6 Raspberry Pis will be used for creating 3 control plane nodes and 3 worker nodes. All of them will be running [Ubuntu 20.04.3](https://releases.ubuntu.com/20.04/) and will be using [containerd](https://containerd.io/) as the container runtime. We will be using [Kubeadm](https://kubernetes.io/docs/reference/setup-tools/kubeadm/) to install Kubernetes in a [Highly Available, stacked etcd topology](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/ha-topology/#stacked-etcd-topology).
-
-<a id="initialise-microsd-cards"></a>
 
 ### Initialise microSD cards
 
@@ -126,8 +114,6 @@ usercfg.txt
 The values for `hdmi_group` and `hdmi_mode` might differ based on your needs. If you are connecting a monitor, use `hdmi_group=2`. If you are connecting a TV instead, use `hdmi_group=1`. To find out the `hdmi_mode` for yourself, check [https://www.raspberrypi.com/documentation/computers/config\_txt.html#hdmi\_mode](https://www.raspberrypi.com/documentation/computers/config_txt.html#hdmi_mode)
 
 When you have written all the cards you can pop them in into each of your Pis. Don't power on the Pis as of yet. Connect the Pis to the switch using the ethernet cables and ensure that the switch is connected to the router. Then, turn on each Pi and proceed with the Network setup.
-
-<a id="network-setup"></a>
 
 ### Network Setup
 
@@ -605,8 +591,6 @@ Once the Pis are turned on, connect the monitor and keyboard to each Pi in turn 
      ```
      
 
-<a id="accessing-the-cluster"></a>
-
 ## Accessing the Cluster
 
 Now that the cluster is all set up, we can start connecting to it from outside the cluster. We do this by copying the config file from any one of the nodes. Run the following in Powershell.
@@ -634,8 +618,6 @@ clstr-01-nd-01   Ready    <none>                 224d   v1.22.2
 clstr-01-nd-02   Ready    <none>                 224d   v1.22.2
 clstr-01-nd-03   Ready    <none>                 224d   v1.22.2
 ```
-
-<a id="thats-all-folks"></a>
 
 ### That's all folks!
 

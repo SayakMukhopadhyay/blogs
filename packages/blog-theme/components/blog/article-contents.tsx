@@ -1,52 +1,55 @@
 'use client';
 
-import { TOCItem, useActiveAnchor } from 'fumadocs-core/toc';
-import { useEffect, useRef } from 'react';
-import { useTOCItems } from '../toc';
-import { cn } from '../../lib/cn';
-import { articleRailPane } from '../../lib/styles';
+import { TOCScrollArea, useActiveAnchor, useTOCItems } from 'fumadocs-ui/components/toc';
+import { TOCItem, TOCItems } from 'fumadocs-ui/components/toc/default';
+import { TOCPopover } from 'fumadocs-ui/layouts/spacious/page/slots/toc';
+import { TextIcon } from 'lucide-react';
 
 export function ArticleContents() {
   const items = useTOCItems();
   const active = useActiveAnchor();
-  const paneRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const pane = paneRef.current;
-    const current = pane?.querySelector<HTMLElement>('[data-active="true"]');
-    if (!pane || !current || pane.scrollHeight <= pane.clientHeight) return;
-    const bounds = pane.getBoundingClientRect();
-    const entry = current.getBoundingClientRect();
-    if (entry.top < bounds.top + 16) pane.scrollTop -= bounds.top + 16 - entry.top;
-    else if (entry.bottom > bounds.bottom - 16) pane.scrollTop += entry.bottom - bounds.bottom + 16;
-  }, [active]);
 
   return (
-    <aside className="col-start-3 row-start-1 min-w-0 print:hidden" aria-label="Entry contents">
-      <div ref={paneRef} className={cn(articleRailPane, 'pr-3.75 max-lg:pr-2 max-md:pr-0')}>
-        <details className="contents text-[12px]" open>
-          <summary className="flex cursor-pointer list-none justify-between gap-5 pt-3.75 pb-2.5 text-[11px] text-[#d3cfc5] max-md:py-3.5 [&::-webkit-details-marker]:hidden">
-            In this entry <span aria-hidden="true">↘</span>
-          </summary>
-          <nav aria-label="On this page">
-            <ol className="mt-1.25 mb-5 list-none p-0">
+    <aside className="col-start-3 row-start-1 min-w-0 max-md:hidden print:hidden" aria-label="Entry contents">
+      <div className="sticky top-[calc(var(--site-header-height)+24px)] flex max-h-[calc(100svh-var(--site-header-height)-44px)] min-h-0 flex-col pt-1.75 pr-3.75 pb-4.5 max-lg:pr-2">
+        <p className="flex shrink-0 items-center gap-1.5 py-3.5 text-start text-sm text-fd-muted-foreground">
+          <TextIcon className="size-4" aria-hidden="true" />
+          On this page
+        </p>
+        <div className="flex min-h-0 flex-col">
+          <TOCScrollArea role="navigation" aria-label="On this page">
+            <TOCItems>
               {items.map((item) => (
-                <li key={item.url} className="my-1">
-                  <TOCItem
-                    href={item.url}
-                    autoScroll={false}
-                    aria-current={active === item.url.slice(1) ? 'location' : undefined}
-                    className="block border-l-2 border-transparent py-1.75 pr-2 pl-2.75 leading-[1.7] wrap-anywhere text-[#a9a7a2] data-[active=true]:border-l-[#d5cbbb] data-[active=true]:bg-[#242426] data-[active=true]:font-semibold data-[active=true]:text-[#f5f1e8]"
-                    style={{ paddingInlineStart: 11 + Math.max(0, item.depth - 2) * 12 }}
-                  >
-                    {item.title}
-                  </TOCItem>
-                </li>
+                <TOCItem
+                  key={item.url}
+                  item={item}
+                  aria-current={active === item.url.slice(1) ? 'location' : undefined}
+                />
               ))}
-            </ol>
-          </nav>
-        </details>
+            </TOCItems>
+          </TOCScrollArea>
+        </div>
       </div>
     </aside>
+  );
+}
+
+export function ArticleContentsPopover() {
+  return (
+    <TOCPopover
+      style="normal"
+      container={{
+        id: 'article-toc-popover',
+        role: 'navigation',
+        'aria-label': 'On this page',
+        className:
+          'sticky top-(--site-header-height) z-30 h-10 md:hidden print:hidden [&>header]:absolute [&>header]:inset-x-0 [&>header]:top-0 [&>header]:border-b [&>header]:border-white/10 [&>header]:bg-[#121214f5] [&>header]:backdrop-blur-xl [&>header]:backdrop-saturate-150 supports-backdrop-filter:[&>header]:bg-[#121214b8]',
+      }}
+      trigger={{
+        'aria-label': 'On this page',
+        className:
+          'px-5 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-[-4px] focus-visible:outline-fd-primary',
+      }}
+    />
   );
 }
