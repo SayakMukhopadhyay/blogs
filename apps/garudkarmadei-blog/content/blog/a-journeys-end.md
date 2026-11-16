@@ -5,7 +5,7 @@ date: 2026-01-13
 updated: 2026-01-13T18:06:28.000Z
 draft: false
 tags:
-  - diary
+  - Diary
 authors:
   - garud
 image: /images/blog/a-journeys-end/hero.png
