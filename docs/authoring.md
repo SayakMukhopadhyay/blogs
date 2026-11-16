@@ -37,7 +37,9 @@ The selected post is excluded only from the regular homepage feed, so it appears
 
 ## Standalone pages
 
-Standalone documents in each application's `content/pages/` directory compile through a separate shared Fumadocs collection. They use `title` and optional `description`, `updated`, and image-specific `imageCredits` frontmatter. Their body is rendered with the same native Markdown/MDX components as posts, without article dates, authors, feed entries, tags, or newer/older navigation.
+Standalone documents in each application's `content/pages/` directory compile through a separate shared Fumadocs collection. They use `title` and optional `description`, `updated`, `image`, `imageAlt`, `imageCredit`, and image-specific `imageCredits` frontmatter. Their body is rendered with the same native Markdown/MDX components as posts, without article dates, authors, feed entries, tags, or newer/older navigation.
+
+Set `image`, `imageAlt`, and `imageCredit` to give a standalone page the shared Umbra image hero and its visible attribution. The hero shows the page title; `description` remains metadata. Keep the primary image and its credit in frontmatter rather than repeating them in the body. Other body images retain their individual captions and optional `imageCredits` records. Pages without a primary image receive a text heading. About me uses the existing profile banner, Uses uses its workstation photograph, and Nebula Visit Log uses its nebula screenshot.
 
 The existing page bindings are:
 
