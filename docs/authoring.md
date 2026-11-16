@@ -68,7 +68,7 @@ imageCredit:
   licenseUrl: https://creativecommons.org/licenses/by/4.0/
 ```
 
-`creator` is required when a credit is present. Include verified `kind`, `creatorUrl`, `provider`, `providerUrl`, `sourcePageUrl`, `originalAssetUrl`, and `licenseUrl` fields when applicable. The article displays its own `imageCredit`; it does not inherit attribution from a site-wide default or URL map. Until a credit is supplied, the credit block is omitted. A caption or alt text does not replace an attribution. The layout links the creator only through `creatorUrl`; provider, source, and licence links are separate. A creator without a supplied URL remains plain text.
+`creator` is required when a credit is present. Include verified `kind`, `creatorUrl`, `provider`, `providerUrl`, `sourcePageUrl`, `originalAssetUrl`, and `licenseUrl` fields when applicable. Homepage post images, including the featured post, and the article display their own `imageCredit`; they do not inherit attribution from a site-wide default or URL map. Until a credit is supplied, the credit block is omitted. A caption or alt text does not replace an attribution. The layout links the creator only through `creatorUrl`; provider, source, and licence links are separate. A creator without a supplied URL remains plain text.
 
 Original photos and screenshots captured by Sayak use 🅭 🅯 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with these per-image credits:
 

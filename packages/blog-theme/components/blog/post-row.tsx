@@ -2,7 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { BlogPost } from '../../lib/blog';
 import { cn } from '../../lib/cn';
-import { eyebrow, postMeta } from '../../lib/styles';
+import { eyebrow, postImageCredit, postMeta } from '../../lib/styles';
+import { ImageCredit } from '../image-credit';
 import { BlogDate } from './index';
 
 export function PostRow({ post, index, hidden }: { post: BlogPost; index: number; hidden?: boolean }) {
@@ -13,24 +14,32 @@ export function PostRow({ post, index, hidden }: { post: BlogPost; index: number
       id={`entry-${post.url.replaceAll('/', '')}`}
     >
       {post.image && (
-        <Link
-          href={post.url}
+        <div
           className={cn(
-            'group/image relative col-start-1 row-start-1 block min-w-0 overflow-hidden bg-[#242427] [--fade-direction:90deg]',
-            "after:pointer-events-none after:absolute after:inset-0 after:bg-[linear-gradient(var(--fade-direction),var(--color-fd-background),transparent_25%)] after:content-['']",
-            'group-even/post:col-start-2 group-even/post:[--fade-direction:270deg] max-sm:aspect-8/5',
+            'relative col-start-1 row-start-1 min-w-0 overflow-hidden bg-[#242427]',
+            'group-even/post:col-start-2 max-sm:aspect-8/5',
           )}
-          aria-label={`Read ${post.title}`}
         >
-          <Image
-            src={post.image}
-            alt={post.imageAlt ?? ''}
-            fill
-            sizes="(width < 40rem) 100vw, min(800px, 50vw)"
-            loading={index === 0 ? 'eager' : 'lazy'}
-            className="object-cover transition-transform duration-250 ease-[ease] group-hover/image:scale-102"
-          />
-        </Link>
+          <Link
+            href={post.url}
+            aria-label={`Read ${post.title}`}
+            className={cn(
+              'group/image absolute inset-0 block [--fade-direction:90deg] focus-visible:outline-offset-[-4px]',
+              "after:pointer-events-none after:absolute after:inset-0 after:bg-[linear-gradient(var(--fade-direction),var(--color-fd-background),transparent_25%)] after:content-['']",
+              'group-even/post:[--fade-direction:270deg]',
+            )}
+          >
+            <Image
+              src={post.image}
+              alt={post.imageAlt ?? ''}
+              fill
+              sizes="(width < 40rem) 100vw, min(800px, 50vw)"
+              loading={index === 0 ? 'eager' : 'lazy'}
+              className="object-cover transition-transform duration-250 ease-[ease] group-hover/image:scale-102"
+            />
+          </Link>
+          <ImageCredit credit={post.imageCredit} className={postImageCredit} />
+        </div>
       )}
       <div
         className={cn(

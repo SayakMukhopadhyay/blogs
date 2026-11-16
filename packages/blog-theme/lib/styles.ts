@@ -4,6 +4,9 @@ export const contentWidth =
 
 export const eyebrow = 'text-[9px] font-[650] leading-[1.6] tracking-[0.14em] uppercase';
 
+export const postImageCredit =
+  'absolute right-3.5 bottom-3 z-2 max-w-[calc(100%-28px)] bg-[#121214d9] px-1.75 py-1 text-[9px] leading-[1.7] wrap-anywhere max-sm:right-2 max-sm:bottom-2 max-sm:max-w-[calc(100%-16px)] max-sm:px-1.25 max-sm:py-0.75';
+
 export const fullStop = 'text-[#d6cbb8]';
 
 export const readLink =
