@@ -20,8 +20,6 @@ imageAlt: ""
 
 This has been one hell of a week. Or should I say that this week has been hell. I am not sure how to feel about the things that have gone through these past few days. Everything that could go wrong, went wrong. My worst fears had come true.
 
-<a id="the-past"></a>
-
 ## The Past
 
 I was unsure how to begin but I decided on starting from the point I encountered the events as that's likely to reflect the reality of the reader. It all began with the arrival of a derelict megaship in the Chukchan system. Derelict and abandoned megaships were unheard off and the arrival of Adamastor, as this megaship was called, created a lot of noise in the bubble. On proper inspection, it was discovered that it was travelling at sublight speeds for two centuries! The disappearance of the crew was a mystery but few realised at that time, how dark the reason would turn out be.
@@ -71,8 +69,6 @@ This information enraged a lot of CMDRs including me. I felt cheated and dragged
 *Leaving a settlement after a hard fought victory against Azimuth Biotech · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 But nothing like that happened and Salvation soon announced his ultimate weapon against the Thargoids. A weapon to relieve us from the Thargoid problem once and for all. He called it the "Proteus Wave". A fitting name for a man who calls himself "Salvation" and is nicknamed "The Witch". Despite all our efforts to delay the inevitable, Salvation fired the weapon on the 9th of August 3308.
-
-<a id="the-present"></a>
 
 ## The Present
 

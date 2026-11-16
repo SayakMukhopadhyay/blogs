@@ -54,8 +54,6 @@ For consistency, I will use the term "source blog" to mean the blog that content
 
 :::
 
-<a id="backup-source-blogs"></a>
-
 ## Backup Source Blogs
 
 Perform the following steps in the source droplet.
@@ -94,8 +92,6 @@ Perform the following steps in the source droplet.
 Do note that snapshots have their costs.
 
 :::
-
-<a id="change-the-url-of-the-source-blogs"></a>
 
 ## Change the URL of the source blogs
 
@@ -165,8 +161,6 @@ However, it is helpful to have access to the source blogs even after the destina
     ✔ Restarting Ghost
     ```
     
-
-<a id="setup-the-destination-blog"></a>
 
 ## Setup the destination blog
 
@@ -515,8 +509,6 @@ Finally, we can get around to installing Ghost.
 
 And with that, the destination Ghost blog is up and running. Now to follow the above steps for each blog you need to migrate!
 
-<a id="importing-from-backup"></a>
-
 ## Importing from backup
 
 Now wait! We have the destination blog running but we are yet to transfer the data. That's a simpler part and is already documented by the folks at Ghost but for the sake of completeness, I will reiterate them.
@@ -567,8 +559,6 @@ Now wait! We have the destination blog running but we are yet to transfer the da
     ```
     
 9.  Open the Ghost web admin portal and one should see all their content and settings.
-
-<a id="updating-profile-images"></a>
 
 ## Updating profile images
 
@@ -627,8 +617,6 @@ Once we have them, we can go ahead with updating the database.
     
 
 And with that, we are finally done! Your blog should be ready to use with everything as it was before, with a few caveats and oddities.
-
-<a id="caveats-and-oddities"></a>
 
 ## Caveats and oddities
 
