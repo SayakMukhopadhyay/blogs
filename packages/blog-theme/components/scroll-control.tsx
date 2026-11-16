@@ -3,6 +3,13 @@
 import { ArrowDown } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
+function getStickyHeaderBottom() {
+  return Math.max(
+    document.querySelector('[data-site-header]')?.getBoundingClientRect().bottom ?? 0,
+    document.getElementById('article-toc-popover')?.getBoundingClientRect().bottom ?? 0,
+  );
+}
+
 export function ScrollControl({ target, label }: { target: string; label: string }) {
   const [mode, setMode] = useState<'down' | 'up' | 'hidden'>('down');
   const modeRef = useRef(mode);
@@ -12,7 +19,7 @@ export function ScrollControl({ target, label }: { target: string; label: string
     function refresh() {
       frame = 0;
       const maximum = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      const cutoff = document.querySelector('[data-site-header]')?.getBoundingClientRect().bottom ?? 0;
+      const cutoff = getStickyHeaderBottom();
       const destination = Math.min(
         maximum,
         (document.getElementById(target)?.getBoundingClientRect().top ?? 0) + window.scrollY - cutoff - 24,
@@ -55,7 +62,7 @@ export function ScrollControl({ target, label }: { target: string; label: string
       aria-label={mode === 'up' ? 'Back to top' : label}
       aria-controls={mode === 'up' ? 'main' : target}
       onClick={() => {
-        const cutoff = document.querySelector('[data-site-header]')?.getBoundingClientRect().bottom ?? 0;
+        const cutoff = getStickyHeaderBottom();
         const top =
           mode === 'up'
             ? 0

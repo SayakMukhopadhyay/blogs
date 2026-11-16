@@ -7,11 +7,11 @@ import { getMDXComponents } from '../components/mdx';
 import { type BlogAuthor, findPost, getPosts } from '../lib/blog';
 import type { BlogSource } from '../lib/source';
 import { ArticleHero } from '../components/blog/article-hero';
-import { ArticleContents } from '../components/blog/article-contents';
+import { ArticleContents, ArticleContentsPopover } from '../components/blog/article-contents';
 import { ContentShell } from '../components/blog/content-shell';
 import { SharePost } from '../components/blog/share';
 import { ScrollControl } from '../components/scroll-control';
-import { TOCProvider } from '../components/toc';
+import { TOCProvider } from 'fumadocs-ui/components/toc';
 import { cn } from '../lib/cn';
 import { articleRailPane, eyebrow, fullStop } from '../lib/styles';
 
@@ -39,9 +39,9 @@ export default async function Page({
         { title: page.data.toc.length ? 'Introduction' : 'The entry', url: '#article-text', depth: 2 },
         ...page.data.toc,
       ]}
-      single
     >
       <article className="relative isolate">
+        <ArticleContentsPopover />
         <ArticleHero key={post.url} image={post.image} imageAlt={post.imageAlt} imageCredit={post.imageCredit}>
           <BlogTags
             tags={post.tags}

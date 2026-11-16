@@ -10,7 +10,7 @@ export default function Layout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="en"
-      className={`${inter.className} dark scroll-smooth scroll-pt-[calc(var(--site-header-height)+24px)] has-[[data-site-header]:focus-within]:scroll-pt-0 scrollbar-gutter-stable`}
+      className={`${inter.className} dark scroll-smooth scroll-pt-[calc(var(--site-header-height)+24px)] max-md:has-[[id=article-toc-popover]]:scroll-pt-[calc(var(--site-header-height)+--spacing(10)+24px)] has-[[data-site-header]:focus-within]:scroll-pt-0 scrollbar-gutter-stable`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
