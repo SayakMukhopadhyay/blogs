@@ -7,6 +7,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(appUrl),
   title: appName,
   description: appDescription,
+  alternates: {
+    types: {
+      'application/rss+xml': [{ title: appName, url: '/rss.xml' }],
+    },
+  },
   icons: {
     icon: '/images/site/favicon.png',
     apple: '/images/site/apple-touch-icon.png',

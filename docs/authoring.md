@@ -35,6 +35,14 @@ Each blog may have zero or one featured post. Omitting the field, or setting `fe
 
 The selected post is excluded only from the regular homepage feed, so it appears once there. Its article, tags, search entry, Markdown/LLM exports and chronological article navigation remain available.
 
+## RSS feeds
+
+Each site publishes an RSS 2.0 feed at `/rss.xml`, following the [official Fumadocs RSS guide](https://www.fumadocs.dev/docs/guides/rss). The feed is generated during the normal static build and includes all posts from `content/blog/`, newest first, with titles, descriptions, publication dates, author names, tags, and absolute article links. Featured posts remain included; standalone pages and drafts stay outside RSS.
+
+Set `date` in every published post's frontmatter to keep its feed publication date stable. Undated posts use the feed generation time as a fallback. Feeds contain summaries and link to the full articles.
+
+Readers can subscribe through the shared footer's **RSS** link, and every page advertises the feed through alternate-link metadata. Adding or updating a published post updates the feed on the next build and deployment; no separate publishing command is needed.
+
 ## Standalone pages
 
 Standalone documents in each application's `content/pages/` directory compile through a separate shared Fumadocs collection. They use `title` and optional `description`, `updated`, `image`, `imageAlt`, `imageCredit`, and image-specific `imageCredits` frontmatter. Their body is rendered with the same native Markdown/MDX components as posts, without article dates, authors, feed entries, tags, or newer/older navigation.
