@@ -3,7 +3,14 @@
 import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
 import type { BlogPost } from '../../lib/blog';
-import { readFeedCount, saveFeedPosition, subscribeFeed, writeFeedCount } from '../../lib/feed-state';
+import {
+  cancelFeedRestore,
+  readFeedCount,
+  restoreFeedPosition,
+  saveFeedPosition,
+  subscribeFeed,
+  writeFeedCount,
+} from '../../lib/feed-state';
 import { PostRow } from './post-row';
 
 export function BlogFeed({ posts }: { posts: BlogPost[] }) {
@@ -20,17 +27,11 @@ export function BlogFeed({ posts }: { posts: BlogPost[] }) {
   const remaining = posts.length - count;
 
   useEffect(() => {
-    let frame = 0;
-    try {
-      const value = sessionStorage.getItem(`${key}:position`);
-      if (value && !window.location.hash) {
-        const position = Number(value);
-        if (Number.isFinite(position) && position >= 0)
-          frame = requestAnimationFrame(() => window.scrollTo({ top: position, behavior: 'instant' }));
-      }
-    } catch {
-      /* Returning to the feed also works with native history restoration. */
+    if (window.location.hash) {
+      cancelFeedRestore(key);
+      return;
     }
+    const frame = requestAnimationFrame(() => restoreFeedPosition(key));
     return () => cancelAnimationFrame(frame);
   }, [key]);
 
