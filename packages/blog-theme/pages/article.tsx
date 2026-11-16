@@ -5,13 +5,13 @@ import { BlogBody, BlogDate, BlogDescription, BlogPostNav, BlogTags, BlogTitle }
 import { getMDXComponents } from '../components/mdx';
 import { type BlogAuthor, findPost, getPosts } from '../lib/blog';
 import type { BlogSource } from '../lib/source';
-import type { BlogSite } from '../lib/site';
 import { ArticleHero } from '../components/blog/article-hero';
 import { ArticleContents } from '../components/blog/article-contents';
+import { ContentShell } from '../components/blog/content-shell';
 import { ScrollControl } from '../components/scroll-control';
 import { TOCProvider } from '../components/toc';
 import { cn } from '../lib/cn';
-import { contentWidth, fullStop } from '../lib/styles';
+import { fullStop } from '../lib/styles';
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -21,8 +21,7 @@ export default async function Page({
   params,
   blogSource,
   blogAuthors,
-  site,
-}: Props & { blogSource: BlogSource; blogAuthors: Record<string, BlogAuthor>; site: BlogSite }) {
+}: Props & { blogSource: BlogSource; blogAuthors: Record<string, BlogAuthor> }) {
   const { slug } = await params;
   const page = blogSource.getPage([slug]);
   const found = page && findPost(getPosts(blogSource.getPages(), blogAuthors), page.url);
@@ -64,17 +63,16 @@ export default async function Page({
             {post.date && <BlogDate date={post.date} className="text-[11px] text-fd-muted-foreground" />}
           </div>
         </ArticleHero>
-        <div
+        <ContentShell
+          as="div"
+          surface="opaque"
+          overlap={Boolean(post.image)}
           data-article-surface=""
-          className={cn(
-            'relative z-1 bg-fd-background pt-8 pb-8.75 max-md:pt-6.25',
-            post.image ? 'mt-[calc(-590px*(91.5/83-1))] max-lg:mt-0 print:mt-0!' : 'mt-0',
-          )}
+          className={cn('pt-8 max-md:pt-6.25 print:mt-0!', newer || older ? 'pb-0' : 'pb-4')}
         >
           <div
             className={cn(
-              contentWidth,
-              'grid grid-cols-[190px_minmax(0,1fr)] gap-15 [--page-width:1600px]',
+              'grid grid-cols-[190px_minmax(0,1fr)] gap-15',
               'max-xl:grid-cols-[170px_minmax(0,1fr)] max-xl:gap-8.75 max-lg:grid-cols-[150px_minmax(0,1fr)] max-lg:gap-6.25 max-md:flex max-md:flex-col max-md:gap-0 print:block!',
             )}
           >
@@ -84,24 +82,18 @@ export default async function Page({
                 <span id="article-text" className="block h-px" aria-hidden="true" />
                 <MDX components={getMDXComponents({ a: createRelativeLink(blogSource, page) })} />
               </BlogBody>
-              <div className="mt-11.25 border-t border-fd-border pt-6.25 max-sm:mt-8.75 max-sm:pt-5.75">
-                <p className="text-[12px] text-fd-muted-foreground">
-                  Words by {post.authors.map((author) => author.name).join(', ') || site.name}.
-                </p>
-              </div>
             </div>
           </div>
           <BlogPostNav
             newer={newer}
             older={older}
             className={cn(
-              contentWidth,
-              'mt-13.75 border-t border-fd-border pt-8.75 [--page-width:1600px] max-sm:mt-10 max-sm:pt-7 print:hidden',
+              'mt-8 border-t border-fd-border pt-8 max-sm:mt-6 print:hidden',
               '[&>a]:rounded-none [&>a]:border-0 [&>a]:bg-transparent [&>a]:text-lg/normal [&>a]:shadow-none [&>a:hover]:bg-[#242426]',
             )}
             aria-label="More writing"
           />
-        </div>
+        </ContentShell>
       </article>
       <ScrollControl target="article-text" label="Scroll to article" />
     </TOCProvider>
