@@ -38,17 +38,21 @@ Destination system:
 2.  Ghost CLI 1.25.3 and Ghost 5.79.3
 3.  Themed with Casper 5.7.0
 
-> ❔
-> 
-> I have noticed that I could not start a Ghost instance with 1GB RAM. My experience tells me that I should be able to run 2 blogs with 1GB RAM but I think that initialisation is a resource intensive process and needs a burst of memory. So, I created a droplet of 1GB RAM and scaled it to 2GB without scaling storage, so that once I completed the migration, I can scale it back down to 1GB.
+:::note[Notice]
+
+I have noticed that I could not start a Ghost instance with 1GB RAM. My experience tells me that I should be able to run 2 blogs with 1GB RAM but I think that initialisation is a resource intensive process and needs a burst of memory. So, I created a droplet of 1GB RAM and scaled it to 2GB without scaling storage, so that once I completed the migration, I can scale it back down to 1GB.
+
+:::
 
 I expected things to be an easy affair but soon I was proved wrong when I realised that the Digital Ocean marketplace image itself doesn't support multi instance Ghost installations.
 
 After spending over 24 hours researching and bringing up and destroying droplets over and over again to get the results I wanted, I finally found out the perfect steps to create a multi instance setup when starting from a marketplace image and how to migrate an existing setup to the new one. Hopefully, this will save some time for someone.
 
-> ❗
-> 
-> For consistency, I will use the term "source blog" to mean the blog that contents are getting migrated from and "destination blog" to mean the blog that contents are getting migrated to.
+:::note[Notice]
+
+For consistency, I will use the term "source blog" to mean the blog that contents are getting migrated from and "destination blog" to mean the blog that contents are getting migrated to.
+
+:::
 
 <a id="backup-source-blogs"></a>
 
@@ -85,9 +89,11 @@ Perform the following steps in the source droplet.
 6.  Take a snapshot of the droplet from Digital Ocean. Taking a snapshot means that in case something horrible happens, we can create a fresh droplet from the snapshot.
 7.  Turn on the droplet from the Digital Ocean control panel once the snapshot is done.
 
-> ❗
-> 
-> Do note that snapshots have their costs.
+:::warning[Warning]
+
+Do note that snapshots have their costs.
+
+:::
 
 <a id="change-the-url-of-the-source-blogs"></a>
 

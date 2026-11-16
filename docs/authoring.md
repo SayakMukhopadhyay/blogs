@@ -27,6 +27,32 @@ image: /images/blog/my-new-post/cover.jpg
 
 Author keys come from `blogAuthors` in the application's `lib/source.ts`. Tag labels are displayed as written. Keep unfinished posts in `content/drafts/`, outside the compiled collection. A frontmatter flag does not prevent a file in `content/blog/` from being published.
 
+## Callouts
+
+Articles and standalone pages support native Fumadocs callouts in both `.md` and `.mdx`. Use a notice for context, a warning for something the reader needs to take care with, and danger for a destructive step or risk of data loss:
+
+```markdown
+:::note[Notice]
+
+This guide uses the versions listed below.
+
+:::
+
+:::warning[Warning]
+
+Replace the example hostnames with your own.
+
+:::
+
+:::danger[Danger]
+
+Back up your existing configuration before overwriting it.
+
+:::
+```
+
+The bracketed text is the visible title. Callout bodies support ordinary Markdown, including links, lists and code blocks. Use `:::tip[Tip]` for a suggestion. Ordinary `>` blockquotes remain quotations.
+
 ## Featured post
 
 Add `featured: true` to one published post's frontmatter to select it for the homepage's separate **Featured** block. The block uses that post's title, description, tags, date, authors, image and image credit, with equal text/image columns on larger screens and the image above the text on phones.
