@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
-import { BlogBody, BlogTitle, BlogTitleText } from '../components/blog';
+import { TOCProvider } from 'fumadocs-ui/components/toc';
+import { BlogTitle, BlogTitleText } from '../components/blog';
+import { ArticleContents, ArticleContentsPopover } from '../components/blog/article-contents';
 import { ContentShell } from '../components/blog/content-shell';
 import { Hero } from '../components/blog/hero';
+import { ReadingLayout } from '../components/blog/reading-layout';
 import { getMDXComponents } from '../components/mdx';
 import { ScrollControl } from '../components/scroll-control';
 import { cn } from '../lib/cn';
@@ -21,8 +24,14 @@ export default function StandalonePage({ pageSource, slug }: { pageSource: Custo
   );
 
   return (
-    <>
+    <TOCProvider
+      toc={[
+        { title: page.data.toc.length ? 'Introduction' : 'The page', url: '#page-text', depth: 2 },
+        ...page.data.toc,
+      ]}
+    >
       <article className="relative isolate">
+        <ArticleContentsPopover />
         {page.data.image ? (
           <Hero
             key={page.url}
@@ -47,14 +56,14 @@ export default function StandalonePage({ pageSource, slug }: { pageSource: Custo
           data-page-surface=""
           className="pt-8 pb-12 max-md:pt-6.25 print:mt-0!"
         >
-          <BlogBody className="mx-auto max-w-225 text-[16px] leading-[1.9] text-[#d0ceca] prose-p:text-justify prose-li:text-justify prose-headings:text-start [&_.not-prose]:text-start [&_img]:h-auto [&_img]:max-w-full [&_img]:object-contain [&_pre]:max-w-full [&_pre]:overflow-x-auto [&_pre]:text-start [&_:where(p,li,a)]:wrap-anywhere">
+          <ReadingLayout rightSidebar={<ArticleContents />}>
             <span id="page-text" className="block h-px" aria-hidden="true" />
             <MDX components={getMDXComponents({ a: createRelativeLink(pageSource, page) })} />
-          </BlogBody>
+          </ReadingLayout>
         </ContentShell>
       </article>
       <ScrollControl target="page-text" label="Scroll to page content" />
-    </>
+    </TOCProvider>
   );
 }
 
