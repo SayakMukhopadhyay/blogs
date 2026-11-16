@@ -95,9 +95,11 @@ We will use the following options in the fields:
 
 *Import options in Unreal Engine 5 · Screenshot by [Sayak Mukhopadhyay](https://sayakm.me/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
-> 💡
-> 
-> Alternatively, one can also use `2x2 Sections` in the "Sections Per Component" options while making the "Number of Components" as `8, 8` to keep the "Overall Resolution" at `1009, 1009`. This can reduce the number of "Total Components" and depends on the use case.
+:::tip[Tip]
+
+Alternatively, one can also use `2x2 Sections` in the "Sections Per Component" options while making the "Number of Components" as `8, 8` to keep the "Overall Resolution" at `1009, 1009`. This can reduce the number of "Total Components" and depends on the use case.
+
+:::
 
 Click on "Import" to start the import. We should see the terrain imported with the correct scale and the bottom-most point of the terrain right on the XY plane.
 

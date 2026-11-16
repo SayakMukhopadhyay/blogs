@@ -17,9 +17,11 @@ imageCredit:
 imageAlt: Six Raspberry Pi boards mounted in a cluster rack.
 ---
 
-> ❓
-> 
-> Before I even begin, please note that things change fast in the Kubernetes space and unless you are using the exact same versions as mentioned in this post, this post might not be suitable for you.
+:::note[Notice]
+
+Before I even begin, please note that things change fast in the Kubernetes space and unless you are using the exact same versions as mentioned in this post, this post might not be suitable for you.
+
+:::
 
 I have been working on Kubernetes at work for a little less than a year but my job mostly involved setting up a managed cluster by a cloud provider and deploying applications and tools on said clusters. I hadn't had the opportunity to set up a cluster by myself. But, I always wanted to setup a bare metal cluster one day.
 
@@ -95,9 +97,11 @@ Then select `Ubuntu Server 20.04.3 LTS (RPI 3/4/400)`. Ensure that you are selec
 
 Then click on `CHOOSE SD CARD`. A window should popup listing in the removable drives inserted. Carefully choose the drive which maps to your microSD card. Then click on `WRITE`. Once the writing is completed, you can eject the microSD card and proceed with writing the next card.
 
-> ❗
-> 
-> If you want to hot plug a monitor to your Pis, you will need to update some configuration on the microSD card. With the microSD card still connected to the PC, go to the drive (`F:` in my case) and edit the file `usercfg.txt` (so, in my case that would be `F:\usercfg.txt`). This file can also be changed from the OS itself. It's located at `/boot/firmware/usercfg.txt`. Ensure that it's as follow:
+:::note[Notice]
+
+If you want to hot plug a monitor to your Pis, you will need to update some configuration on the microSD card. With the microSD card still connected to the PC, go to the drive (`F:` in my case) and edit the file `usercfg.txt` (so, in my case that would be `F:\usercfg.txt`). This file can also be changed from the OS itself. It's located at `/boot/firmware/usercfg.txt`. Ensure that it's as follow:
+
+:::
 
 ```text
 # Place "config.txt" changes (dtparam, dtoverlay, disable_overscan, etc.) in
@@ -119,9 +123,11 @@ When you have written all the cards you can pop them in into each of your Pis. D
 
 Once the Pis are turned on, connect the monitor and keyboard to each Pi in turn and proceed as follows:
 
-> ❗
-> 
-> Change the hostnames to what you prefer. Don't copy the ones in here as they won't work.
+:::warning[Warning]
+
+Change the hostnames to what you prefer. Don't copy the ones in here as they won't work.
+
+:::
 
 1.  Change the hostname by `sudo hostnamectl set-hostname clstr-01-cp-01`. This will change the file `/etc/hostname` to add the hostname to it.  
     The `hostname` file only keeps track of the system hostname and should not be a FQDN.
@@ -595,9 +601,11 @@ Once the Pis are turned on, connect the monitor and keyboard to each Pi in turn 
 
 Now that the cluster is all set up, we can start connecting to it from outside the cluster. We do this by copying the config file from any one of the nodes. Run the following in Powershell.
 
-> ❗
-> 
-> Only running the `scp` command will result in any existing `config` file to be overwritten, so ensure you backup that file with the `Copy-Item` cmdlet as shown below.
+:::danger[Danger]
+
+Only running the `scp` command will result in any existing `config` file to be overwritten, so ensure you backup that file with the `Copy-Item` cmdlet as shown below.
+
+:::
 
 ```powershell
 # Backup any existing config file since the scp will overwrite such file. This will fail if no config file is present
