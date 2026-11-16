@@ -59,11 +59,22 @@ export function FeaturedPost({ post, className }: { post: BlogPost; className?: 
           </p>
         )}
         {(post.date || post.authors.length > 0) && (
-          <div className={cn(postMeta, 'mt-5 [&>span:first-child]:before:content-none max-sm:mt-4 max-sm:text-[10px]')}>
-            {post.date && <BlogDate date={post.date} />}
+          <div className={cn(postMeta, 'mt-5 max-sm:mt-4 max-sm:text-[10px]')}>
             {post.authors.map((author) => (
-              <span key={author.name}>{author.name}</span>
+              <span key={author.name} className="inline-flex max-w-full items-center gap-2.25">
+                {author.image && (
+                  <Image
+                    src={author.image}
+                    alt=""
+                    width={24}
+                    height={24}
+                    className="size-6 shrink-0 rounded-full object-cover"
+                  />
+                )}
+                <span className="min-w-0 wrap-anywhere">{author.name}</span>
+              </span>
             ))}
+            {post.date && <BlogDate date={post.date} />}
           </div>
         )}
       </div>

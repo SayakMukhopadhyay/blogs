@@ -301,6 +301,14 @@ Article paragraphs and list items are justified through the native typography va
 
 Focused lint/format checks, shared/all-application type checks and all three production builds passed; independent source review found no substantive issues. Twelve browser comparisons covered three identities at 1920px, 1280px, 768px and 390px. Body widths were 1100px, 653px, 339px and 335px, with equal left/right margins of 402.5px, 306px, 207px and 20px respectively. Hero widths were preserved, navigation retained 32px above and below its click-target group, and no page had horizontal overflow. The long Kubernetes article's 40 code blocks retained preformatted whitespace and start alignment at all four sizes. Keyboard scrolling moved overflowing code by 40px on desktop and phone without moving the page horizontally. Sticky contents, active hash links and the mobile contents panel's collapse/reopen behavior were also checked.
 
+## Homepage author avatars — 16 November 2026
+
+Featured and regular homepage entries now show each author's existing image as a 24px circular avatar beside their name. Authors appear before the date, with separators between metadata groups and natural wrapping on narrow screens. Missing images retain the author's name without a placeholder; multiple authors retain their individual names and optional images. Avatars are decorative because the adjacent text already names the author.
+
+Focused ESLint/Prettier, shared/all-application type checks and all three production builds passed. Eight temporary render checks covered both components with an avatar, a missing avatar, multiple authors without a date, and a date without authors. Independent source review found no substantive issues. Fifteen browser checks covered all three identities at 1920px, 1280px, 768px, 390px and 320px: avatars loaded at 24px, author groups stayed within the metadata container, authors preceded the date, separators appeared correctly, and no horizontal overflow occurred. The browser viewport override was reset and the task tab closed. No author data, media, dependencies or persistent tests were added.
+
+The preceding article-layout work was committed separately as `d78b522`.
+
 ## Original theme files
 
 Paths are relative to this repository. This historical list records the original theme implementation before the Tailwind refactor removed `styles/article.css`, `styles/navigation.css`, and `styles/licensing.css`. The attribution follow-up also adds app-local cover metadata and licensing routes, shared licensing components/styles, and the media-license document, and updates image metadata/captions and the provenance records. Staging and commits remain under the owner's control.

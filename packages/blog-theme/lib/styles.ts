@@ -22,4 +22,4 @@ export const postImageCredit =
 export const fullStop = 'text-[#d6cbb8]';
 
 export const postMeta =
-  "flex flex-wrap items-center gap-2.25 text-[11px] leading-[1.7] text-fd-muted-foreground [&>span]:before:mr-2.25 [&>span]:before:content-['·']";
+  "flex flex-wrap items-center gap-2.25 text-[11px] leading-[1.7] text-fd-muted-foreground [&>*+*]:before:content-['·'] [&>time]:before:mr-2.25";
