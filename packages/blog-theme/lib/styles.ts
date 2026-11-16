@@ -2,8 +2,14 @@
 export const contentWidth =
   'mx-auto w-[min(var(--page-width,1220px),calc(100%-112px))] max-lg:w-[calc(100%-64px)] max-sm:w-[calc(100%-40px)]';
 
+export const wideContentWidth = `${contentWidth} [--page-width:1600px]`;
+
+export const heroCopyColumn = 'w-1/2 max-sm:w-full';
+
+export const heroContentOverlap = 'mt-[calc(-590px*(91.5/83-1))] max-lg:mt-0';
+
 export const heroFrame =
-  'relative z-0 -mt-(--site-header-height) flex min-h-[calc(590px+var(--cover-overlap)+var(--site-header-height))] items-center overflow-hidden pt-(--site-header-height) pb-(--cover-overlap) max-lg:min-h-[calc(540px+var(--site-header-height))] max-sm:min-h-[calc(620px+var(--site-header-height))]';
+  'relative z-0 -mt-(--site-header-height) flex min-h-[calc(590px+var(--cover-overlap)+var(--site-header-height))] items-center overflow-hidden pt-(--site-header-height) pb-(--cover-overlap) max-lg:min-h-[calc(540px+var(--site-header-height))] max-sm:min-h-[calc(620px+var(--site-header-height))] print:mt-0!';
 
 export const heroImageCredit =
   'absolute right-9.5 bottom-[calc(20px+var(--cover-overlap))] z-2 max-w-[calc(100%-76px)] bg-[#121214e6] px-2.5 py-1.5 text-[11px] leading-[1.7] wrap-anywhere max-sm:right-5 max-sm:bottom-3.25 max-sm:max-w-[calc(100%-40px)] max-sm:text-[10px]';

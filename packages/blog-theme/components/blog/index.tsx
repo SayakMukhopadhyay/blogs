@@ -222,7 +222,7 @@ function PostLink({ post, className, children }: { post: BlogPost; className?: s
     <Link
       href={post.url}
       className={cn(
-        'flex flex-col gap-1 rounded-xl border bg-fd-card p-4 text-fd-card-foreground transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground',
+        'flex flex-col gap-1 rounded-xl border bg-fd-card px-4 py-3 text-fd-card-foreground transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground',
         className,
       )}
     >
