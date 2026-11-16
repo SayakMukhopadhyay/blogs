@@ -19,6 +19,7 @@ export function SiteFooter() {
         Original photos and screenshots, where marked: <LicenseMark href={mediaLicenseUrl} />
       </span>
       <Link href="/licensing">Licensing and credits</Link>
+      <a href="/rss.xml">RSS</a>
     </footer>
   );
 }

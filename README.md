@@ -12,6 +12,8 @@ The shared Umbra theme provides image-led homepages, progressively revealed writ
 
 GitHub Actions validates and builds the applications and dispatches their immutable artifacts to the corresponding Pages destination repositories. See [GitHub Pages deployment](docs/deployment.md) for the workflow and [Authoring posts](docs/authoring.md) for content and provenance guidance.
 
+Each site also generates an RSS feed at `/rss.xml`, linked from its footer and page metadata. See [RSS feeds](docs/rss.md) for the feed contents and implementation.
+
 ## Local development
 
 From the repository root:
