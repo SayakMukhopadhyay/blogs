@@ -17,6 +17,7 @@
     "./layouts/home": "./layouts/home.tsx",
     "./layouts/blog": "./layouts/blog.tsx",
     "./source": "./lib/source.ts",
+    "./rehype-image-captions": "./lib/rehype-image-captions.ts",
     "./styles": {
       "types": "./styles.d.ts",
       "default": "./styles/global.css"

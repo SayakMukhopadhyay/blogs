@@ -1,9 +1,14 @@
 import { llms, loader } from 'fumadocs-core/source';
-import { defineCollections } from 'fumadocs-mdx/config';
+import { defineCollections, defineConfig } from 'fumadocs-mdx/config';
 import { toFumadocsSource } from 'fumadocs-mdx/runtime/server';
 import { blogPageSchema, type BlogPageData } from '@sayakm/blog-theme/blog';
 import { customPageSchema, type CustomPageData } from '@sayakm/blog-theme/page';
 import { getBlogMarkdownUrl } from '@sayakm/blog-theme/shared';
+import { rehypeImageCaptions } from '@sayakm/blog-theme/rehype-image-captions';
+
+export default defineConfig({
+  mdxOptions: { rehypePlugins: [rehypeImageCaptions] },
+});
 
 export const blog = defineCollections({
   type: 'doc',

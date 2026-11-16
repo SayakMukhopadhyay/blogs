@@ -90,7 +90,7 @@ Original photos and screenshots captured by Sayak use 🅭 🅯 [CC BY 4.0](http
 
 This applies to the creator's rights in the photo/capture, not rights in third-party material depicted. Keep Unsplash and community images under their supplied terms. Do not assign a licence, creator URL, or source URL that was not supplied or verified. Original writing retains the separate CC BY-NC-ND 4.0 licence. See `LICENSE-MEDIA.md` and `THIRD-PARTY-NOTICES.md`.
 
-Use root-relative Markdown references for body images:
+Use root-relative references for body images. Ordinary Markdown images use the shared zoomable renderer:
 
 ```markdown
 ![Meaningful description](/images/blog/my-new-post/example.png)
@@ -98,11 +98,15 @@ Use root-relative Markdown references for body images:
 
 Store author images, branding and icons in `public/images/site/`, and standalone-page images in `public/images/pages/`. Use `/images/...` URL strings in author data and metadata. Maintain site-image provenance in the root `ASSET-CREDITS.md`; do not use site covers as attribution defaults for post images. Downloadable documents belong in `public/files/`.
 
-Place a visible image-specific attribution directly beneath each body image, or append it to an existing descriptive caption. For an original capture, include the creator link and Unicode licence mark:
+Place a visible image-specific attribution directly beneath each body image, or append it to an existing descriptive caption. Keep the image on its own line and put the caption in an emphasized paragraph immediately after it:
 
 ```markdown
+![Meaningful description](/images/blog/my-new-post/example.png)
+
 _Screenshot by [Sayak Mukhopadhyay](https://sayakm.me/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)._
 ```
+
+The shared rendering pipeline associates this existing Markdown caption with its image. It appears once beneath the image in a semantic figure and is also supplied to the native Fumadocs lightbox, preserving links and emphasis in both places. This works in `.md` and `.mdx` without component imports or per-document changes. The shared reading layout supplies the lightbox for articles and standalone pages; images can be opened with the pointer or keyboard, and the viewer can browse the images in that document. When there is no associated caption paragraph, an optional Markdown image title supplies a plain-text lightbox caption.
 
 For third-party body images, use the supplied creator name and link only a provided/verified creator or source URL. When no URL is supplied, a plain creator name is valid; do not invent a destination. Every image must also appear exactly once in the root `ASSET-CREDITS.md`, under the appropriate asset-type section. Use the site domain in the first column and an application-relative asset path. Preserve known creator, source, permission and licence details; do not invent missing provenance. See `THIRD-PARTY-NOTICES.md` for the media policy.
 
