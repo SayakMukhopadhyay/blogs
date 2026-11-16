@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import type { BlogPost } from '../../lib/blog';
 import { cn } from '../../lib/cn';
 import { saveFeedPosition } from '../../lib/feed-state';
-import { eyebrow, postMeta } from '../../lib/styles';
+import { eyebrow, postImageCredit, postMeta } from '../../lib/styles';
 import { ImageCredit } from '../image-credit';
 import { BlogDate } from './index';
 
@@ -42,10 +42,7 @@ export function FeaturedPost({ post, className }: { post: BlogPost; className?: 
               className="object-cover transition-transform duration-250 ease-[ease] group-hover/image:scale-102"
             />
           </Link>
-          <ImageCredit
-            credit={post.imageCredit}
-            className="absolute right-3.5 bottom-3 z-2 max-w-[calc(100%-28px)] bg-[#121214d9] px-1.75 py-1 text-[9px] leading-[1.7] max-sm:right-2 max-sm:bottom-2 max-sm:max-w-[calc(100%-16px)] max-sm:px-1.25 max-sm:py-0.75"
-          />
+          <ImageCredit credit={post.imageCredit} className={postImageCredit} />
         </div>
       )}
       <div className="col-start-1 row-start-1 flex min-w-0 flex-col items-start justify-center px-9.5 py-8.5 max-xl:p-8 max-lg:p-6.25 max-sm:px-5.75 max-sm:pt-6.75 max-sm:pb-7.5">
