@@ -1,5 +1,36 @@
 const counts = new Map<string, number>();
+const requestedPositions = new Map<string, number>();
 export const feedChange = 'umbra-feed-change';
+export const homeFeedKey = 'umbra:feed:/';
+
+export function readFeedPosition(key: string) {
+  try {
+    const value = sessionStorage.getItem(`${key}:position`);
+    if (value === null || value.trim() === '') return;
+    const position = Number(value);
+    if (Number.isFinite(position) && position >= 0) return position;
+  } catch {
+    /* Optional restoration. */
+  }
+}
+
+/** Called only for an explicit same-tab return to the feed. Reloads discard this request. */
+export function requestFeedRestore(key: string) {
+  const position = readFeedPosition(key);
+  if (position !== undefined) requestedPositions.set(key, position);
+}
+
+export function cancelFeedRestore(key: string) {
+  requestedPositions.delete(key);
+}
+
+/** Run inside the scheduled frame so cancelled/StrictMode effects do not consume the request. */
+export function restoreFeedPosition(key: string) {
+  const position = requestedPositions.get(key);
+  if (position === undefined) return;
+  window.scrollTo({ top: position, behavior: 'instant' });
+  requestedPositions.delete(key);
+}
 
 export function saveFeedPosition(key: string) {
   try {
