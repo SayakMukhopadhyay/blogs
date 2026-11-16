@@ -65,7 +65,11 @@ The selected post is excluded only from the regular homepage feed, so it appears
 
 Each site publishes an RSS 2.0 feed at `/rss.xml`, following the [official Fumadocs RSS guide](https://www.fumadocs.dev/docs/guides/rss). The feed is generated during the normal static build and includes all posts from `content/blog/`, newest first, with titles, descriptions, publication dates, author names, tags, and absolute article links. Featured posts remain included; standalone pages and drafts stay outside RSS.
 
-Set `date` in every published post's frontmatter to keep its feed publication date stable. Undated posts use the feed generation time as a fallback. Feeds contain summaries and link to the full articles.
+Set `date` in every published post's frontmatter to keep its feed publication date stable. Undated posts use the feed generation time as a fallback.
+
+Feeds retain each post's description as the summary and include its full article body as HTML in `content:encoded`, so services such as DEV.to can import the complete article. The HTML preserves headings, code blocks, callouts, images, captions, and credit links. Image and link URLs are absolute, resolved against the original article URL, including links to sections within that article.
+
+When importing into DEV.to, enable **Mark the RSS source as canonical URL by default** to identify the original blog article. Review the imported drafts before publishing; interactive website features such as image zoom are not part of the feed HTML. See [DEV's RSS import guide](https://dev.to/p/publishing_from_rss_guide).
 
 Readers can subscribe through the shared footer's **RSS** link, and every page advertises the feed through alternate-link metadata. Adding or updating a published post updates the feed on the next build and deployment; no separate publishing command is needed.
 
