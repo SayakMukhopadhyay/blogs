@@ -3,12 +3,10 @@
 import { TOCItem, useActiveAnchor } from 'fumadocs-core/toc';
 import { useEffect, useRef } from 'react';
 import { useTOCItems } from '../toc';
-import type { BlogAuthor } from '../../lib/blog';
 import { cn } from '../../lib/cn';
-import { eyebrow } from '../../lib/styles';
-import { SharePost } from './share';
+import { articleRailPane } from '../../lib/styles';
 
-export function ArticleContents({ author }: { author?: BlogAuthor }) {
+export function ArticleContents() {
   const items = useTOCItems();
   const active = useActiveAnchor();
   const paneRef = useRef<HTMLDivElement>(null);
@@ -24,15 +22,8 @@ export function ArticleContents({ author }: { author?: BlogAuthor }) {
   }, [active]);
 
   return (
-    <aside className="min-w-0 print:hidden" aria-label="Entry notes and contents">
-      <div
-        ref={paneRef}
-        className="sticky top-[calc(var(--site-header-height)+24px)] max-h-[calc(100svh-var(--site-header-height)-44px)] overflow-y-auto pt-1.75 pr-3.75 pb-4.5 [scrollbar-color:#74716b_transparent] scrollbar-thin scroll-py-3.5 max-lg:pr-2 max-md:static max-md:max-h-none max-md:overflow-visible max-md:p-0"
-      >
-        {author && <p className={cn(eyebrow, 'tracking-[0.07em] max-md:hidden')}>{author.name}</p>}
-        {author?.bio && (
-          <p className="mt-3 text-[12px] leading-[1.85] text-fd-muted-foreground max-md:hidden">{author.bio}</p>
-        )}
+    <aside className="col-start-3 row-start-1 min-w-0 print:hidden" aria-label="Entry contents">
+      <div ref={paneRef} className={cn(articleRailPane, 'pr-3.75 max-lg:pr-2 max-md:pr-0')}>
         <details className="contents text-[12px]" open>
           <summary className="flex cursor-pointer list-none justify-between gap-5 pt-3.75 pb-2.5 text-[11px] text-[#d3cfc5] max-md:py-3.5 [&::-webkit-details-marker]:hidden">
             In this entry <span aria-hidden="true">↘</span>
@@ -55,7 +46,6 @@ export function ArticleContents({ author }: { author?: BlogAuthor }) {
             </ol>
           </nav>
         </details>
-        <SharePost />
       </div>
     </aside>
   );
