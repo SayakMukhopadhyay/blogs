@@ -6,6 +6,7 @@ import { ChevronLeftIcon, ChevronRightIcon, CornerLeftUpIcon, TagIcon } from 'lu
 import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../../lib/cn';
 import type { BlogAuthor, BlogPost, BlogTag } from '../../lib/blog';
+import { fullStop } from '../../lib/styles';
 import { BlogPanel } from './panel';
 
 const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
@@ -118,6 +119,17 @@ export function BlogBackLink({ children = 'Back to Blog', ...props }: ComponentP
 
 export function BlogTitle(props: ComponentProps<'h1'>) {
   return <h1 {...props} className={cn('text-2xl font-semibold', props.className)} />;
+}
+
+export function BlogTitleText({ title }: { title: string }) {
+  const hasTerminalPunctuation = /[.!?…][\s"'’”)\]}»]*$/u.test(title.trim());
+
+  return (
+    <>
+      {title}
+      {!hasTerminalPunctuation && <span className={fullStop}>.</span>}
+    </>
+  );
 }
 
 export function BlogDescription(props: ComponentProps<'p'>) {

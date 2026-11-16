@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
-import { BlogBackLink, BlogHeader, BlogTagCards, BlogTitle } from '../components/blog';
+import { ContentShell } from '../components/blog/content-shell';
+import { TagDirectory, TagHeader } from '../components/blog/tags';
 import { getPosts, getTags } from '../lib/blog';
 import type { BlogSource } from '../lib/source';
+import { fullStop } from '../lib/styles';
 
 export const metadata: Metadata = {
   title: 'Blog tags',
@@ -9,15 +11,21 @@ export const metadata: Metadata = {
 };
 
 export default function Page({ blogSource }: { blogSource: BlogSource }) {
-  const tags = getTags(getPosts(blogSource.getPages()));
+  const posts = getPosts(blogSource.getPages());
+  const tags = getTags(posts).sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
 
   return (
-    <div className="mx-auto flex w-full max-w-(--fd-layout-width) flex-col gap-4 px-4 py-12">
-      <BlogHeader>
-        <BlogBackLink href="/" />
-        <BlogTitle>All Tags</BlogTitle>
-      </BlogHeader>
-      <BlogTagCards tags={tags} />
-    </div>
+    <ContentShell as="div" surface="opaque" className="pb-4">
+      <TagHeader
+        label="Browse by topic"
+        title={
+          <>
+            Tags<span className={fullStop}>.</span>
+          </>
+        }
+        description={`${tags.length} ${tags.length === 1 ? 'tag' : 'tags'} across ${posts.length} published ${posts.length === 1 ? 'article' : 'articles'}.`}
+      />
+      <TagDirectory tags={tags} />
+    </ContentShell>
   );
 }

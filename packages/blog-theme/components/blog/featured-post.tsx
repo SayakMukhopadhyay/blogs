@@ -2,9 +2,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { BlogPost } from '../../lib/blog';
 import { cn } from '../../lib/cn';
-import { eyebrow, postImageCredit, postMeta } from '../../lib/styles';
+import { postImageCredit, postMeta } from '../../lib/styles';
 import { ImageCredit } from '../image-credit';
-import { BlogDate } from './index';
+import { BlogDate, BlogTitleText } from './index';
+import { PostTags } from './tags';
 
 export function FeaturedPost({ post, className }: { post: BlogPost; className?: string }) {
   return (
@@ -40,17 +41,10 @@ export function FeaturedPost({ post, className }: { post: BlogPost; className?: 
           <span aria-hidden="true" className="h-px w-6 bg-[#a29b8c]" />
           Featured
         </p>
-        <p
-          className={cn(
-            eyebrow,
-            'mt-4 mb-3.75 text-[#c7c2b8] wrap-anywhere max-sm:mt-3.5 max-sm:mb-3.25 max-sm:text-[8px]',
-          )}
-        >
-          {post.tags.length ? post.tags.map((tag) => tag.name).join(' · ') : 'From the notebook'}
-        </p>
+        <PostTags tags={post.tags} className="mt-4 mb-3.75 max-sm:mt-3.5 max-sm:mb-3.25 max-sm:text-[8px]" />
         <h2 className="text-[44px] leading-[1.08] font-[450] tracking-[-0.048em] text-balance wrap-anywhere max-xl:text-[38px] max-lg:text-[32px] max-sm:leading-[1.12]">
           <Link href={post.url} className="hover:underline">
-            {post.title}
+            <BlogTitleText title={post.title} />
           </Link>
         </h2>
         {post.description && (

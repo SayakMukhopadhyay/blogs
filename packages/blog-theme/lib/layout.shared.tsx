@@ -7,7 +7,10 @@ export function baseOptions(site: BlogSite): BaseLayoutProps {
     nav: {
       title: site.name,
     },
-    links: site.pages.map((page) => ({ text: page.title, url: page.url, active: 'url' })),
+    links: [
+      { text: 'Tags', url: '/tags', active: 'nested-url' },
+      ...site.pages.map((page) => ({ text: page.title, url: page.url, active: 'url' as const })),
+    ],
     githubUrl: `https://github.com/${gitConfig.user}/${gitConfig.repo}`,
     themeSwitch: { enabled: false },
   };
