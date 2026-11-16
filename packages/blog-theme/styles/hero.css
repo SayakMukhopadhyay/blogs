@@ -1,0 +1,101 @@
+.hero-cover {
+  --cover-start: 8.5%;
+  --cover-overlap: calc(590px * (91.5 / 83 - 1));
+
+  &[data-hero-motion='true'] {
+    & .hero-copy-space {
+      height: var(--hero-copy-height);
+    }
+
+    & .hero-copy {
+      position: fixed;
+      top: var(--hero-copy-top);
+      left: var(--hero-copy-left);
+      width: var(--hero-copy-width);
+      opacity: var(--hero-copy-opacity, 1);
+
+      &:focus-within {
+        opacity: 1;
+      }
+    }
+
+    & .hero-backdrop {
+      position: fixed;
+      inset: auto;
+      top: var(--hero-top);
+      left: var(--hero-left);
+      width: var(--hero-width);
+      height: var(--hero-height);
+      opacity: var(--hero-cover-opacity, 1);
+      pointer-events: none;
+    }
+  }
+
+  &[data-hero-copy-hidden='true'] .hero-copy {
+    pointer-events: none;
+  }
+
+  & .hero-shade {
+    background:
+      linear-gradient(
+        90deg,
+        #121214 var(--cover-start),
+        #121214d9 calc(var(--cover-start) + 13.5%),
+        #12121486 52%,
+        #12121410 100%
+      ),
+      linear-gradient(0deg, #121214 0%, #12121470 20%, #12121400 75%);
+
+    @variant max-sm {
+      background:
+        linear-gradient(0deg, #121214 0%, #121214b8 46%, #12121421 100%), linear-gradient(90deg, #12121488, #1212140a);
+    }
+  }
+
+  @variant max-lg {
+    --cover-start: 17%;
+    --cover-overlap: 0px;
+  }
+}
+
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .hero-cover:not([data-hero-ready='true']) {
+    & .hero-backdrop,
+    & .hero-copy {
+      /* Reveal the static fallback after one second even if hydration fails. */
+      animation: hero-await-layout 1s step-end;
+    }
+  }
+}
+
+@keyframes hero-await-layout {
+  from,
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .hero-cover[data-hero-motion='true'] {
+    & .hero-copy-space {
+      height: auto;
+    }
+
+    & .hero-copy {
+      position: relative;
+      top: auto;
+      left: auto;
+      width: 100%;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    & .hero-backdrop {
+      position: absolute;
+      inset: 0;
+      width: auto;
+      height: auto;
+      opacity: 1;
+    }
+  }
+}
