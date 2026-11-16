@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { BlogBody, BlogDate, BlogDescription, BlogPostNav, BlogTags, BlogTitle } from '../components/blog';
@@ -8,10 +9,11 @@ import type { BlogSource } from '../lib/source';
 import { ArticleHero } from '../components/blog/article-hero';
 import { ArticleContents } from '../components/blog/article-contents';
 import { ContentShell } from '../components/blog/content-shell';
+import { SharePost } from '../components/blog/share';
 import { ScrollControl } from '../components/scroll-control';
 import { TOCProvider } from '../components/toc';
 import { cn } from '../lib/cn';
-import { fullStop } from '../lib/styles';
+import { articleRailPane, eyebrow, fullStop } from '../lib/styles';
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -28,6 +30,7 @@ export default async function Page({
   if (!page || !found) notFound();
 
   const { post, newer, older } = found;
+  const author = post.authors[0];
   const MDX = page.data.body;
 
   return (
@@ -60,7 +63,10 @@ export default async function Page({
                 {author.name}
               </strong>
             ))}
-            {post.date && <BlogDate date={post.date} className="text-[11px] text-fd-muted-foreground" />}
+            <div className="flex items-center gap-1">
+              {post.date && <BlogDate date={post.date} className="text-[11px] text-fd-muted-foreground" />}
+              <SharePost />
+            </div>
           </div>
         </ArticleHero>
         <ContentShell
@@ -76,8 +82,29 @@ export default async function Page({
               'max-xl:grid-cols-[170px_minmax(0,1fr)_170px] max-xl:gap-8.75 max-lg:grid-cols-[150px_minmax(0,1fr)_150px] max-lg:gap-6.25 max-md:flex max-md:flex-col max-md:gap-0 print:block!',
             )}
           >
-            <ArticleContents author={post.authors[0]} />
-            <div className="min-w-0 text-[#d0ceca]">
+            {author && (
+              <aside className="col-start-1 row-start-1 min-w-0 print:hidden" aria-label="Entry author">
+                <div className={articleRailPane}>
+                  {author.image && (
+                    <Image
+                      src={author.image}
+                      alt=""
+                      width={96}
+                      height={96}
+                      className="mx-auto mb-4 size-24 rounded-full object-cover"
+                    />
+                  )}
+                  <p className={cn(eyebrow, 'text-center tracking-[0.07em]')}>{author.name}</p>
+                  {author.bio && (
+                    <p className="mt-3 text-center text-[12px] leading-[1.85] text-fd-muted-foreground max-md:hidden">
+                      {author.bio}
+                    </p>
+                  )}
+                </div>
+              </aside>
+            )}
+            <ArticleContents />
+            <div className="col-start-2 row-start-1 min-w-0 text-[#d0ceca]">
               <BlogBody className="text-[16px] leading-[1.9] prose-p:text-justify prose-li:text-justify prose-headings:text-start [&_.not-prose]:text-start [&_img]:h-auto [&_img]:max-w-full [&_img]:object-contain [&_pre]:max-w-full [&_pre]:overflow-x-auto [&_pre]:text-start [&_:where(p,li,a)]:wrap-anywhere">
                 <span id="article-text" className="block h-px" aria-hidden="true" />
                 <MDX components={getMDXComponents({ a: createRelativeLink(blogSource, page) })} />

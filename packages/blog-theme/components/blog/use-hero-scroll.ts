@@ -31,13 +31,13 @@ export function useHeroScroll(
     let frame = 0;
     let needsMeasure = true;
     let boundaries: { cover: number; copy?: number } | undefined;
-    const links = Array.from(copy?.querySelectorAll('a[href]') ?? [], (link) => ({
-      element: link,
-      tabIndex: link.getAttribute('tabindex'),
+    const focusTargets = Array.from(copy?.querySelectorAll('a[href], button') ?? [], (element) => ({
+      element,
+      tabIndex: element.getAttribute('tabindex'),
     }));
 
-    function restoreLinks() {
-      for (const { element, tabIndex } of links) {
+    function restoreFocusTargets() {
+      for (const { element, tabIndex } of focusTargets) {
         if (tabIndex === null) element.removeAttribute('tabindex');
         else element.setAttribute('tabindex', tabIndex);
       }
@@ -46,7 +46,7 @@ export function useHeroScroll(
     function reset() {
       delete hero!.dataset.heroMotion;
       delete hero!.dataset.heroCopyHidden;
-      restoreLinks();
+      restoreFocusTargets();
       boundaries = undefined;
     }
 
@@ -121,8 +121,8 @@ export function useHeroScroll(
         if (hero!.dataset.heroCopyHidden !== copyHidden) {
           hero!.dataset.heroCopyHidden = copyHidden;
           if (copyOpacity === 0) {
-            for (const { element } of links) element.setAttribute('tabindex', '-1');
-          } else restoreLinks();
+            for (const { element } of focusTargets) element.setAttribute('tabindex', '-1');
+          } else restoreFocusTargets();
         }
       }
     }

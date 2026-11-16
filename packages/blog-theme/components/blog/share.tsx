@@ -21,13 +21,19 @@ export function SharePost() {
   }
 
   return (
-    <button
-      type="button"
-      className="mt-3 flex min-h-11 cursor-pointer items-center gap-2 text-[12px] text-fd-muted-foreground"
-      onClick={onShare}
-    >
-      <ShareIcon className="size-3.5" aria-hidden="true" />
-      <span role="status">{status || 'Share this entry'}</span>
-    </button>
+    <>
+      <button
+        type="button"
+        aria-label="Share this post"
+        title="Share this post"
+        className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center text-fd-muted-foreground print:hidden"
+        onClick={onShare}
+      >
+        <ShareIcon className="size-3.5" aria-hidden="true" />
+      </button>
+      <span className="sr-only" role="status">
+        {status}
+      </span>
+    </>
   );
 }

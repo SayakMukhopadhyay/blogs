@@ -21,5 +21,8 @@ export const postImageCredit =
 
 export const fullStop = 'text-[#d6cbb8]';
 
+export const articleRailPane =
+  'sticky top-[calc(var(--site-header-height)+24px)] max-h-[calc(100svh-var(--site-header-height)-44px)] overflow-y-auto pt-1.75 pb-4.5 [scrollbar-color:#74716b_transparent] scrollbar-thin scroll-py-3.5 max-md:static max-md:max-h-none max-md:overflow-visible max-md:p-0';
+
 export const postMeta =
   "flex flex-wrap items-center gap-2.25 text-[11px] leading-[1.7] text-fd-muted-foreground [&>*+*]:before:content-['·'] [&>time]:before:mr-2.25";
