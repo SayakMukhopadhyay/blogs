@@ -72,13 +72,13 @@ export default async function Page({
         >
           <div
             className={cn(
-              'grid grid-cols-[190px_minmax(0,1fr)] gap-15',
-              'max-xl:grid-cols-[170px_minmax(0,1fr)] max-xl:gap-8.75 max-lg:grid-cols-[150px_minmax(0,1fr)] max-lg:gap-6.25 max-md:flex max-md:flex-col max-md:gap-0 print:block!',
+              'grid grid-cols-[190px_minmax(0,1fr)_190px] gap-15',
+              'max-xl:grid-cols-[170px_minmax(0,1fr)_170px] max-xl:gap-8.75 max-lg:grid-cols-[150px_minmax(0,1fr)_150px] max-lg:gap-6.25 max-md:flex max-md:flex-col max-md:gap-0 print:block!',
             )}
           >
             <ArticleContents author={post.authors[0]} />
             <div className="min-w-0 text-[#d0ceca]">
-              <BlogBody className="text-[16px] leading-[1.9] [&_img]:h-auto [&_img]:max-w-full [&_img]:object-contain [&_pre]:max-w-full [&_pre]:overflow-x-auto [&_:where(p,li,a)]:wrap-anywhere">
+              <BlogBody className="text-[16px] leading-[1.9] prose-p:text-justify prose-li:text-justify prose-headings:text-start [&_.not-prose]:text-start [&_img]:h-auto [&_img]:max-w-full [&_img]:object-contain [&_pre]:max-w-full [&_pre]:overflow-x-auto [&_pre]:text-start [&_:where(p,li,a)]:wrap-anywhere">
                 <span id="article-text" className="block h-px" aria-hidden="true" />
                 <MDX components={getMDXComponents({ a: createRelativeLink(blogSource, page) })} />
               </BlogBody>

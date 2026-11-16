@@ -208,7 +208,7 @@ export function BlogPostNav({
         </PostLink>
       )}
       {older && (
-        <PostLink post={older} className="sm:col-start-2 sm:items-end">
+        <PostLink post={older} className="items-end text-end sm:col-start-2">
           Older post
           <ChevronRightIcon className="size-3.5 rtl:rotate-180" />
         </PostLink>
