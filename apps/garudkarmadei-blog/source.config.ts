@@ -1,1 +1,1 @@
-export { blog, pages } from '@sayakm/blog-theme/source';
+export { default, blog, pages } from '@sayakm/blog-theme/source';
