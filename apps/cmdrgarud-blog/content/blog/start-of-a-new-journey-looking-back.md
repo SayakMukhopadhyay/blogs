@@ -1,6 +1,6 @@
 ---
 title: Start of a new journey - Looking back
-description: There always comes a point in someone's life when you sit back and reflect at your past, your actions and weigh them against the consequences. It has been…
+description: How a broke explorer in a Sidewinder ended up with the Knights of Karma, and why I still wonder what would have happened if I had declined the invitation.
 date: 2017-11-14
 draft: false
 tags:

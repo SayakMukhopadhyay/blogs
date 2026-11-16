@@ -1,6 +1,6 @@
 ---
 title: Elite Dangerous Will NOT Be a Dead Game by 2024
-description: I recently saw a tweet about a dead horse getting beaten up one more time. Only just read this, and it's a couple of months old now, but it expresses the…
+description: I've spent five years finding my own reasons to play Elite Dangerous. Here's why the predictions of its demise don't match my experience.
 date: 2021-10-13
 draft: false
 tags:

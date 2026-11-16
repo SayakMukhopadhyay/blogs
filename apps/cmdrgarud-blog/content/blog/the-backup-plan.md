@@ -1,6 +1,6 @@
 ---
 title: The backup plan!
-description: The Formidine Rift! Roughly meaning the rift of fear. The name itself sent chills down the spine of those who had any idea what those words meant. For…
+description: Roudybeest and I are stopping at the abandoned Project Dynasty sites on our way home. Reading their story is one thing; standing in that silence is quite another.
 date: 2018-05-27
 draft: false
 tags:

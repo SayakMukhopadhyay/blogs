@@ -1,6 +1,6 @@
 ---
 title: I tried using ES Modules, I really did...
-description: I am an early adopter of technology, as long I don't have to pay and what better way to do that than using the latest and the greatest of the frameworks or…
+description: I wanted a fresh TypeScript starter using ES Modules. Two days of fighting imports, configuration and Jest later, I went back to CommonJS.
 date: 2021-10-05
 draft: false
 tags:

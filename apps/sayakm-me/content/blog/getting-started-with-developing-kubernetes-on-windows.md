@@ -1,6 +1,6 @@
 ---
 title: Getting started with developing Kubernetes on Windows
-description: Kubernetes, often referred to as K8s, is an open-source container orchestration platform that helps users deploy, scale and manage containerised workloads.…
+description: I use Windows, but the Kubernetes contributor docs mostly assume Linux. Here's how I set up a separate WSL2 environment to work on the project.
 date: 2024-10-08
 draft: false
 tags:

@@ -1,6 +1,6 @@
 ---
 title: Nebulae Run
-description: At last I have reached my first waypoint of my journey towards Solitude. TRAIKAAE AA-A H2 Nebula. Not really interesting but a change for sore eyes…
+description: Solitude can wait a little. I am taking the long way through the nebulae, stopping to look around rather than racing from one jump to the next.
 date: 2019-07-13
 draft: false
 tags:

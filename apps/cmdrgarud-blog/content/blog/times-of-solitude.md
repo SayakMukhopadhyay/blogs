@@ -1,6 +1,6 @@
 ---
 title: Times of Solitude
-description: Power, is a strange thing. Power can be said to be the ability to do something. The ability to make a change. This ability in turn can create fear in the…
+description: We have Solitude back, and I would like to keep it that way. For now, I am hoping for a quiet spell and some time to go mining.
 date: 2018-01-18
 draft: false
 tags:

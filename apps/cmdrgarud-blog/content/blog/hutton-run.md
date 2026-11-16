@@ -1,6 +1,6 @@
 ---
 title: Hutton Run
-description: I have done it. I have made the Hutton Run, without breaking a sweat.The idea to do the Hutton Run now of all times came to me suddenly while I was…
+description: Three years into my career, I finally felt like making the Hutton Run. One extra fuel tank and 83 minutes later, I had my mugs and could get back to packing for Solitude.
 date: 2019-06-23
 draft: false
 tags:

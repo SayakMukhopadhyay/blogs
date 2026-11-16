@@ -1,6 +1,6 @@
 ---
 title: Security Operations and inspection at Solitude
-description: The last few months have been quite busy. With my newfound drive to recruit new members, I was able to get some fresh blood in our squadron and the same…
+description: Weekly security patrols have got me flying with the squadron again. Now I am handing them over for a while and heading back to Solitude to see how our other home is doing.
 date: 2019-06-23
 draft: false
 tags:

@@ -1,6 +1,6 @@
 ---
 title: Reclaiming what is ours
-description: It's never a good feeling when you lose something that is rightfully yours, more so when you have earned it with the hard work of like-minded people.…
+description: I went looking for an enemy after we lost Solitude. A few conversations revealed a very different story, even if getting our system back was still going to take some work.
 date: 2017-12-20
 draft: false
 tags:

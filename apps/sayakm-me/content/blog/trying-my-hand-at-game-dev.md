@@ -1,6 +1,6 @@
 ---
 title: Trying my hand at game dev
-description: The last few years have been been draining. The constant lockdowns along with the persistent existential threat sucked all my enthusiasm out of me. Nothing…
+description: Game development finally gave me something to get excited about again. Then I spent weeks modelling a gun and wishing Blender worked like CAD.
 date: 2022-09-18
 draft: false
 tags:

@@ -1,6 +1,6 @@
 ---
 title: The Salvation that wasn't
-description: This has been one hell of a week. Or should I say that this week has been hell. I am not sure how to feel about the things that have gone through these past…
+description: I put my faith in Salvation once. Watching the Proteus Wave from my cockpit has left me with a very different view, and a lot of questions.
 date: 2022-08-12
 draft: false
 tags:

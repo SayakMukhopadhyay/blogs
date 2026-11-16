@@ -1,6 +1,6 @@
 ---
 title: Upgrading major versions of a multi instance Ghost setup
-description: I run a couple of blogs using Ghost and running on a Digital Ocean droplet and today I had to go through the arduous task of upgrading it. I am not…
+description: How I moved my Ghost blogs to a fresh DigitalOcean droplet after an overdue upgrade turned into a day of rebuilding servers.
 date: 2024-02-17
 draft: false
 tags:
