@@ -1,6 +1,6 @@
 ---
 title: Back in the black
-description: It has been a long time since I have made an entry. I have been mostly doing a desk job the past year, managing the faction, members and giving out orders.…
+description: Faction business has kept me in the bubble for too long. With things finally quiet, I am heading towards the Witch Head Nebula with a new fighter and my first crew member.
 date: 2019-03-10
 draft: false
 tags:
@@ -9,6 +9,13 @@ tags:
 authors:
   - garud
 image: /images/blog/back-in-the-black/hero.jpg
+imageCredit:
+  kind: screenshot
+  creator: CMDR Garud
+  creatorUrl: https://cmdrgarud.blog/
+  provider: Elite Dangerous
+  providerUrl: https://www.elitedangerous.com/
+  licenseUrl: https://creativecommons.org/licenses/by/4.0/
 imageAlt: ""
 ---
 
@@ -20,6 +27,6 @@ I joined the Pilot's Federation because I wanted to explore the galaxy. I had al
 
 ![Starting from Qa'wakana](/images/blog/back-in-the-black/359320_20190310204934_1.jpg)
 
-*Starting from Qa'wakana*
+*Starting from Qa'wakana · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 I am going to take this slow. I am going to map all systems on my route and hopefully I will come across something unique while I fill up my codex.

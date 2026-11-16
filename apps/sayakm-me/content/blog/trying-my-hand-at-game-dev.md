@@ -1,6 +1,6 @@
 ---
 title: Trying my hand at game dev
-description: The last few years have been been draining. The constant lockdowns along with the persistent existential threat sucked all my enthusiasm out of me. Nothing…
+description: Game development finally gave me something to get excited about again. Then I spent weeks modelling a gun and wishing Blender worked like CAD.
 date: 2022-09-18
 draft: false
 tags:
@@ -28,6 +28,8 @@ The last few years have been been draining. The constant lockdowns along with th
 
 ![Marie Kondo saying this one does not spark joy](/images/blog/trying-my-hand-at-game-dev/Screenshot_12.png)
 
+*Marie Kondo meme, cropped from the [Kapwing template](https://www.kapwing.com/explore/marie-kondo-sparks-joy-meme-template). Third-party material; excluded from this site’s Creative Commons licences.*
+
 That is until I decided to try my hand at game development.
 
 Now, I am a professional developer so writing code is no big thing for me. And thinking that I dove right into the murky waters. A few years back, I had tried using Unity and even made a couple of prototypes, but nothing fancy. This time, I decided that one way of keeping things interesting is to have a goal. And the goal has to be good enough to keep working towards it. So, I decided to work on a game idea that I had, slightly complicated but interesting nonetheless. And felt the Unreal Engine would be a better choice for something serious.
@@ -38,11 +40,13 @@ So, off I went to design a carbine! And that is when I came to know about Hard S
 
 ![Marie Kondo saying this one sparks joy](/images/blog/trying-my-hand-at-game-dev/Untitled2-2.png)
 
+*Marie Kondo meme, cropped from the [Kapwing template](https://www.kapwing.com/explore/marie-kondo-sparks-joy-meme-template). Third-party material; excluded from this site’s Creative Commons licences.*
+
 But that joy was short lived as I soon found all the difficulties around using only booleans. The biggest pain being bevelling. Applying a bevel to an edge that underwent a boolean operation is possible, but I can't modify the edge weight of such an edge. And it has been making me mad. I keep thinking how easy it would have been in a CAD program like an ex I can't forget about.
 
 ![The edges cut with a boolean cutter can't be given weights without applying the boolean](/images/blog/trying-my-hand-at-game-dev/Screenshot-2022-09-18-181539.png)
 
-*The edges cut with a boolean cutter can't be given weights without applying the boolean*
+*The edges cut with a boolean cutter can't be given weights without applying the boolean · Screenshot by [Sayak Mukhopadhyay](https://sayakm.me/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 But, I really don't want to give up and start modelling in a CAD right now. I really want to do this the "right" way and it seems like no one uses a CAD for game development. So, once I find the resolve to apply the cutter, I will do it and then bevel manually.
 

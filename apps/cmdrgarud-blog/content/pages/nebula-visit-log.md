@@ -2,10 +2,16 @@
 title: Nebula Visit Log
 description: Nebula Visited Date Coalsack UNKNOWN Eol Prou AA-A H89 Nebula Dec 17, 2016 Pleiades Nebula Apr 19, 2017 Dryooe Prou AA-A H55 Nebula Jan 25, 2018 Traikoa…
 updated: 2024-02-17T10:52:42.000Z
+image: /images/pages/nebula-visit-log/hero.png
+imageAlt: An exploration ship silhouetted against a purple nebula in Elite Dangerous.
+imageCredit:
+  kind: screenshot
+  creator: CMDR Garud
+  creatorUrl: https://cmdrgarud.blog/
+  provider: Elite Dangerous
+  providerUrl: https://www.elitedangerous.com/
+  licenseUrl: https://creativecommons.org/licenses/by/4.0/
 ---
-
-![Nebula Visit Log](/images/pages/nebula-visit-log/hero.png)
-
 
 | Nebula | Visited Date |
 | --- | --- |

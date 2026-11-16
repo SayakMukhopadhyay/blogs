@@ -1,6 +1,6 @@
 ---
 title: Exporting landscapes from Gaea to Unreal Engine 5
-description: Recently, while working on a game development project, I needed to create a landscape. I found the landscape tools in Unreal Engine 5 to be unsatisfactory…
+description: The landscape looked right in Gaea. Getting it into Unreal Engine at the right size was the next problem, and this is the workflow I settled on.
 date: 2024-02-18
 draft: false
 tags:
@@ -25,14 +25,10 @@ imageCredit:
 
 Recently, while working on a game development project, I needed to create a landscape. I found the landscape tools in Unreal Engine 5 to be unsatisfactory for what I wanted to create. That is when I came across [Gaea](https://quadspinner.com/), a node based terrain design tool. It had a free plan that was enough for me so I went ahead and downloaded it. I generated the landscape I was happy with, thanks to the help of the Gaea community, and then came across probably one of the most common questions people have with Gaea and Unreal Engine 5; How to export the terrain from Gaea into Unreal Engine 5 and scale correctly? I believe I have found a nice workflow so here's a short post detailing it.
 
-<a id="version-of-software-used"></a>
-
 ## Version of software used
 
 1.  Gaea Version 1.3.2 Community
 2.  Unreal Engine 5.3.2
-
-<a id="basic-points-to-keep-in-mind"></a>
 
 ## Basic points to keep in mind
 
@@ -41,8 +37,6 @@ Before we start, there are a [few things](https://docs.unrealengine.com/5.3/en-U
 1.  The heightmap's height is calculated by using values between -256 and 255.992, stored with 16-bit precision. So, roughly, there is a range of 512 in the Z-axis.
 2.  The default scale is 100. This is because Unreal Engine's default units are in centimeter and expect the heightmap's values to be in metres. For eg. a value of 0 in the heightmap is -512cm when the scale is 1. Most heightmap's are made in metres and so, for things to make sense, the default is set to 100.
 3.  Unreal Engine has some pre-defined landscape sizes/resolutions that are not exactly 1024 or 2048. The list of recommended landscape sizes can be found [here](https://docs.unrealengine.com/5.3/en-US/landscape-technical-guide-in-unreal-engine/). For our purpose in the rest of the blog, we will use 1009 x 1009.
-
-<a id="basic-configuration-in-gaea"></a>
 
 ## Basic configuration in Gaea
 
@@ -53,9 +47,7 @@ Before you start working on a new Gaea project, set up the "Terrain Definition" 
 
 ![Terrain Definition setup](/images/blog/gaea-exporting-landscapes-unreal/image.png)
 
-*Terrain Definition setup*
-
-<a id="build-configuration-in-gaea"></a>
+*Terrain Definition setup · Screenshot by [Sayak Mukhopadhyay](https://sayakm.me/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 ## Build configuration in Gaea
 
@@ -67,15 +59,13 @@ Now, once we have built our terrain, it's time to build and export the heightmap
 
 ![Build settings](/images/blog/gaea-exporting-landscapes-unreal/image-1.png)
 
-*Build settings*
+*Build settings · Screenshot by [Sayak Mukhopadhyay](https://sayakm.me/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 And we will start building our heightmap. The built heightmap will be in our file system. We will import the `.png` file in Unreal Engine 5.
 
 ![File system containing the heightmap](/images/blog/gaea-exporting-landscapes-unreal/image-2.png)
 
-*File system containing the heightmap*
-
-<a id="landscape-import-configuration-in-unreal-engine-5"></a>
+*File system containing the heightmap · Screenshot by [Sayak Mukhopadhyay](https://sayakm.me/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 ## Landscape import configuration in Unreal Engine 5
 
@@ -93,17 +83,17 @@ We will use the following options in the fields:
 
 ![Import options in Unreal Engine 5](/images/blog/gaea-exporting-landscapes-unreal/image-4.png)
 
-*Import options in Unreal Engine 5*
+*Import options in Unreal Engine 5 · Screenshot by [Sayak Mukhopadhyay](https://sayakm.me/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
-> 💡
-> 
-> Alternatively, one can also use `2x2 Sections` in the "Sections Per Component" options while making the "Number of Components" as `8, 8` to keep the "Overall Resolution" at `1009, 1009`. This can reduce the number of "Total Components" and depends on the use case.
+:::tip[Tip]
+
+Alternatively, one can also use `2x2 Sections` in the "Sections Per Component" options while making the "Number of Components" as `8, 8` to keep the "Overall Resolution" at `1009, 1009`. This can reduce the number of "Total Components" and depends on the use case.
+
+:::
 
 Click on "Import" to start the import. We should see the terrain imported with the correct scale and the bottom-most point of the terrain right on the XY plane.
 
 And with that, we have what we wanted.
-
-<a id="i-want-a-hiiiigh-landscape"></a>
 
 ## I want a hiiiigh landscape!
 
@@ -111,9 +101,7 @@ So, in the above steps, I have mentioned keeping the "Height" in Gaea's "Terrain
 
 ![Height in Gaea to Scale in Unreal Engine](/images/blog/gaea-exporting-landscapes-unreal/image-6.png)
 
-*Height in Gaea to Scale in Unreal Engine*
-
-<a id="using-a-sea-level"></a>
+*Height in Gaea to Scale in Unreal Engine · Screenshot by [Sayak Mukhopadhyay](https://sayakm.me/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 ## Using a sea level
 
@@ -121,6 +109,6 @@ If the landscape in Gaea uses the Sea node to simulate a sea level, then one can
 
 ![How a sea node's value relates to Unreal Engine's location co-ordinates](/images/blog/gaea-exporting-landscapes-unreal/image-7.png)
 
-*How a sea node's value relates to Unreal Engine's location co-ordinates*
+*How a sea node's value relates to Unreal Engine's location co-ordinates · Screenshot by [Sayak Mukhopadhyay](https://sayakm.me/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 That should be all. I hope it helps someone looking for a way to get the 2 working nicely. Let me know if something can be improved.

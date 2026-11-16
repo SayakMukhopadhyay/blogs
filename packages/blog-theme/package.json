@@ -12,9 +12,12 @@
   "exports": {
     "./shared": "./lib/shared.ts",
     "./blog": "./lib/blog.ts",
+    "./page": "./lib/page.ts",
+    "./site": "./lib/site.ts",
     "./layouts/home": "./layouts/home.tsx",
     "./layouts/blog": "./layouts/blog.tsx",
     "./source": "./lib/source.ts",
+    "./rehype-image-captions": "./lib/rehype-image-captions.ts",
     "./styles": {
       "types": "./styles.d.ts",
       "default": "./styles/global.css"
@@ -26,11 +29,15 @@
     "./layout": "./layouts/layout.tsx",
     "./pages/home": "./pages/home.tsx",
     "./pages/article": "./pages/article.tsx",
+    "./pages/standalone": "./pages/standalone.tsx",
+    "./pages/entry": "./pages/entry.tsx",
+    "./pages/licensing": "./pages/licensing.tsx",
     "./pages/tags": "./pages/tags.tsx",
     "./pages/tag": "./pages/tag.tsx",
     "./routes/search": "./routes/search.ts",
     "./routes/llms": "./routes/llms.ts",
     "./routes/llms-full": "./routes/llms-full.ts",
+    "./routes/rss": "./routes/rss.ts",
     "./routes/markdown": "./routes/markdown.ts"
   },
   "peerDependencies": {
@@ -51,7 +58,9 @@
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "cn": "^0.5.2",
+    "feed": "^6.0.0",
     "lucide-react": "^1.70.0",
+    "remark-directive": "^4.0.0",
     "zod": "^4.6.7",
     "@fuma-translate/react": "^1.0.2"
   }

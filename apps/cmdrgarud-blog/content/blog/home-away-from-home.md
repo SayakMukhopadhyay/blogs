@@ -1,6 +1,6 @@
 ---
 title: Home away from home - Preparing for the journey to Solitude
-description: It has been almost a year since we set up our offices in the Colonia region. We named the system where we set up our offices as Solitude and the named the…
+description: I am heading back to Solitude, with a new Diamondback Explorer for the journey and plans for a little recreational mining once I get there.
 date: 2017-12-06
 draft: false
 tags:
@@ -9,6 +9,13 @@ tags:
 authors:
   - garud
 image: /images/blog/home-away-from-home/hero.png
+imageCredit:
+  kind: screenshot
+  creator: CMDR Garud
+  creatorUrl: https://cmdrgarud.blog/
+  provider: Elite Dangerous
+  providerUrl: https://www.elitedangerous.com/
+  licenseUrl: https://creativecommons.org/licenses/by/4.0/
 imageAlt: ""
 ---
 

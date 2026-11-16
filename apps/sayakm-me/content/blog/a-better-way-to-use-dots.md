@@ -3,6 +3,7 @@ title: A better way to use Dots
 description: How I use my Dot as a personal assistant to coordinate Codex threads and keep everyday work moving.
 date: 2026-11-10
 draft: false
+featured: true
 tags:
   - AI
   - Codex
@@ -39,7 +40,7 @@ Somewhere in between, the conversation went off to something completely unrelate
 
 ![I will spend quite some time connected to it](/images/blog/a-better-way-to-use-dots/image-1.png)
 
-*I will spend quite some time connected to it*
+*I will spend quite some time connected to it · Screenshot by [Sayak Mukhopadhyay](https://sayakm.me/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 Checking on an edit, correcting a misunderstanding and moving on to the next problem are all fairly ordinary parts of working on code. But if I have to visit every thread and do each of those myself, I still have quite a bit to keep in my head. Being able to ask my Dot where we got to is useful.
 

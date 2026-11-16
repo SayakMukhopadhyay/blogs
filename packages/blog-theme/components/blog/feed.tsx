@@ -1,0 +1,66 @@
+'use client';
+
+import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
+import { usePathname } from 'next/navigation';
+import type { BlogPost } from '../../lib/blog';
+import { readFeedCount, subscribeFeed, writeFeedCount } from '../../lib/feed-state';
+import { PostRow } from './post-row';
+
+export function BlogFeed({ posts }: { posts: BlogPost[] }) {
+  const pathname = usePathname();
+  const key = `umbra:feed:${pathname}`;
+  const count = useSyncExternalStore(
+    subscribeFeed,
+    useCallback(() => readFeedCount(key, posts.length), [key, posts.length]),
+    () => posts.length,
+  );
+  const feedRef = useRef<HTMLDivElement>(null);
+  const moreRef = useRef<HTMLButtonElement>(null);
+  const sentinelRef = useRef<HTMLSpanElement>(null);
+  const remaining = posts.length - count;
+
+  useEffect(() => {
+    const sentinel = sentinelRef.current;
+    if (!sentinel || !remaining || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting) && document.activeElement !== moreRef.current) {
+          writeFeedCount(key, Math.min(posts.length, count + 3));
+        }
+      },
+      { rootMargin: '240px 0px' },
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [count, key, posts.length, remaining]);
+
+  function reveal() {
+    writeFeedCount(key, Math.min(posts.length, count + 3));
+    requestAnimationFrame(() => feedRef.current?.querySelectorAll<HTMLElement>('h2 a')[count]?.focus());
+  }
+
+  return (
+    <>
+      <div ref={feedRef} id="feed" className="flex flex-col gap-0" data-shown={count} data-total={posts.length}>
+        {posts.map((post, index) => (
+          <PostRow key={post.url} post={post} index={index} hidden={index >= count} />
+        ))}
+      </div>
+      <div
+        hidden={!remaining}
+        className="relative flex border-t border-fd-border pt-7.5 pb-5 [[hidden]]:hidden max-sm:pt-6.25"
+      >
+        <button
+          ref={moreRef}
+          type="button"
+          onClick={reveal}
+          aria-controls="feed"
+          className="min-h-11 cursor-pointer rounded-[25px] border border-[#6f6d69] px-5 py-2.5 text-[12px] hover:bg-[#e0dcd3] hover:text-[#171719] [[hidden]]:hidden"
+        >
+          Show {Math.min(3, remaining)} more {Math.min(3, remaining) === 1 ? 'entry' : 'entries'}
+        </button>
+        <span ref={sentinelRef} className="pointer-events-none absolute bottom-0 left-0 size-px" aria-hidden="true" />
+      </div>
+    </>
+  );
+}

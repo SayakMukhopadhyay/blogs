@@ -1,16 +1,17 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import { gitConfig } from './shared';
+import type { BlogSite } from './site';
 
-export function baseOptions(appName: string): BaseLayoutProps {
+export function baseOptions(site: BlogSite): BaseLayoutProps {
   return {
     nav: {
-      // JSX supported
-      title: appName,
+      title: site.name,
     },
     links: [
-      { text: 'Blog', url: '/' },
       { text: 'Tags', url: '/tags', active: 'nested-url' },
+      ...site.pages.map((page) => ({ text: page.title, url: page.url, active: 'url' as const })),
     ],
     githubUrl: `https://github.com/${gitConfig.user}/${gitConfig.repo}`,
+    themeSwitch: { enabled: false },
   };
 }

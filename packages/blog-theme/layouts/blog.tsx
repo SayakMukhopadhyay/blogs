@@ -1,6 +1,6 @@
-import { HomeLayout } from 'fumadocs-ui/layouts/home';
-import { baseOptions } from '../lib/layout.shared';
+import { HomeLayout } from './home';
+import type { BlogSite } from '../lib/site';
 
-export function BlogLayout({ appName, children }: LayoutProps<'/'> & { appName: string }) {
-  return <HomeLayout {...baseOptions(appName)}>{children}</HomeLayout>;
+export function BlogLayout(props: LayoutProps<'/'> & { site: BlogSite }) {
+  return <HomeLayout {...props} />;
 }

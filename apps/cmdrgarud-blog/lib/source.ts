@@ -1,8 +1,8 @@
 import type { BlogAuthor } from '@sayakm/blog-theme/blog';
 import { createContentSources } from '@sayakm/blog-theme/source';
-import { blog } from '@/.source/server';
+import { blog, pages } from '@/.source/server';
 
-export const { blogSource, blogLlms } = createContentSources(blog);
+export const { blogSource, blogLlms, pageSource } = createContentSources(blog, pages);
 
 const authors = {
   garud: {
@@ -14,9 +14,11 @@ const authors = {
     location: "Carpini Terminal, Qa'wakana",
     imageCredit: {
       kind: 'screenshot',
-      creator: 'Sayak Mukhopadhyay',
+      creator: 'CMDR Garud',
+      creatorUrl: 'https://cmdrgarud.blog/',
       provider: 'Elite Dangerous',
       providerUrl: 'https://www.elitedangerous.com/',
+      licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
     },
   },
 };

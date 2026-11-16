@@ -12,9 +12,11 @@ image: /images/blog/a-journeys-end-old/hero.png
 imageAlt: A cloaked character looking across a mountain lake in Pax Dei.
 imageCredit:
   kind: screenshot
-  creator: Sayak Mukhopadhyay
+  creator: Garud Karmadei
+  creatorUrl: https://garudkarmadei.blog/
   provider: Pax Dei
   providerUrl: https://playpaxdei.com/
+  licenseUrl: https://creativecommons.org/licenses/by/4.0/
 ---
 
 As I walked through the lush green valleys, it suddenly dawned on me how drastically different my life was going to be. Only a few months ago, I was invincible and highly trusted and now, I am an outcast on the run, spending months on foot to ensure that I have erased all my tracks. I was forced to stay away from villages, towns and cities and away from well-trodden roads, lest I was discovered or reported by those chasing me.

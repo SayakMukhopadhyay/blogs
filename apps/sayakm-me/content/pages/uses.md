@@ -2,15 +2,17 @@
 title: Uses
 description: Here is my complete setup that I use for work and other interests Desktop PC setup AMD Ryzen 5 5600X 2x32GB Trident Z Neo NVIDIA RTX 3070 Work Tools and…
 updated: 2025-02-20T07:06:54.000Z
+image: /images/pages/uses/daniel-eliashevskyi-aTg26S0_OC0-unsplash.jpg
+imageAlt: A desktop PC workstation with monitors and peripherals.
+imageCredit:
+  kind: photo
+  creator: Daniel Eliashevskyi
+  creatorUrl: https://unsplash.com/@deni_eliash
+  provider: Unsplash
+  providerUrl: https://unsplash.com/
+  sourcePageUrl: https://unsplash.com/photos/black-flat-screen-computer-monitor-beside-black-computer-keyboard-aTg26S0_OC0
+  licenseUrl: https://unsplash.com/license
 imageCredits:
-  - asset: /images/pages/uses/daniel-eliashevskyi-aTg26S0_OC0-unsplash.jpg
-    kind: photo
-    creator: Daniel Eliashevskyi
-    creatorUrl: https://unsplash.com/@deni_eliash
-    provider: Unsplash
-    providerUrl: https://unsplash.com/
-    sourcePageUrl: https://unsplash.com/photos/black-flat-screen-computer-monitor-beside-black-computer-keyboard-aTg26S0_OC0
-    licenseUrl: https://unsplash.com/license
   - asset: /images/pages/uses/christin-hume-mfB1B1s4sMc-unsplash.jpg
     kind: photo
     creator: Christin Hume
@@ -23,12 +25,6 @@ imageCredits:
 
 Here is my complete setup that I use for work and other interests
 
-![A desktop PC workstation with monitors and peripherals.](/images/pages/uses/daniel-eliashevskyi-aTg26S0_OC0-unsplash.jpg)
-
-*Photo by [Daniel Eliashevskyi](https://unsplash.com/@deni_eliash) on [Unsplash — view original](https://unsplash.com/photos/black-flat-screen-computer-monitor-beside-black-computer-keyboard-aTg26S0_OC0) ([license](https://unsplash.com/license)).*
-
-<a id="desktop"></a>
-
 ## Desktop
 
 PC setup
@@ -40,8 +36,6 @@ PC setup
 ![A person working on a laptop at a desk.](/images/pages/uses/christin-hume-mfB1B1s4sMc-unsplash.jpg)
 
 *Photo by [Christin Hume](https://unsplash.com/@christinhumephoto) on [Unsplash — view original](https://unsplash.com/photos/person-using-laptop-computer-Hcfwew744z4) ([license](https://unsplash.com/license)).*
-
-<a id="work"></a>
 
 ## Work
 

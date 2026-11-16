@@ -1,6 +1,6 @@
 ---
 title: Start of a new journey - A place called home
-description: NomadnounA member of a people that travels from place to place to find fresh pasture for its animals and has no permanent home.- Oxford DictionaryNomadic…
+description: I set out expecting to live as a nomad. Somewhere between rare trading and the Dangerous Games, Qa'wakana and the Knights of Karma began to feel like home.
 date: 2017-11-15
 draft: false
 tags:
@@ -10,6 +10,13 @@ tags:
 authors:
   - garud
 image: /images/blog/start-of-a-new-journey/hero.png
+imageCredit:
+  kind: screenshot
+  creator: CMDR Garud
+  creatorUrl: https://cmdrgarud.blog/
+  provider: Elite Dangerous
+  providerUrl: https://www.elitedangerous.com/
+  licenseUrl: https://creativecommons.org/licenses/by/4.0/
 imageAlt: ""
 ---
 
@@ -44,6 +51,6 @@ On the 4th July, we started looking for a system we could set up offices in. Aft
 
 ![Qa'wakana 6, the beautiful Earth Like World](/images/blog/start-of-a-new-journey/359320_20171115205852_1.png)
 
-*Qa'wakana 6, the beautiful Earth Like World*
+*Qa'wakana 6, the beautiful Earth Like World · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 I had realised that a home is important. It gives you a lot without having to sacrifice anything.

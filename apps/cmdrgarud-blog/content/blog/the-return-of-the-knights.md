@@ -1,6 +1,6 @@
 ---
 title: The return of the Knights
-description: Time flies! It seems like yesterday when I scrambled over to Solitude to protect our assets after it fell to foreign hands. Things are stable and looking…
+description: Roudybeest and I are taking the scenic route home from Solitude. There are sights to see, and my credit balance could do with a little exploration data.
 date: 2018-05-11
 draft: false
 tags:
@@ -9,6 +9,13 @@ tags:
 authors:
   - garud
 image: /images/blog/the-return-of-the-knights/hero.png
+imageCredit:
+  kind: screenshot
+  creator: CMDR Garud
+  creatorUrl: https://cmdrgarud.blog/
+  provider: Elite Dangerous
+  providerUrl: https://www.elitedangerous.com/
+  licenseUrl: https://creativecommons.org/licenses/by/4.0/
 imageAlt: ""
 ---
 

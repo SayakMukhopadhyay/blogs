@@ -1,8 +1,8 @@
 import type { BlogAuthor } from '@sayakm/blog-theme/blog';
 import { createContentSources } from '@sayakm/blog-theme/source';
-import { blog } from '@/.source/server';
+import { blog, pages } from '@/.source/server';
 
-export const { blogSource, blogLlms } = createContentSources(blog);
+export const { blogSource, blogLlms, pageSource } = createContentSources(blog, pages);
 
 const authors = {
   sayak: {
@@ -15,6 +15,8 @@ const authors = {
     imageCredit: {
       kind: 'photo',
       creator: 'Sayak Mukhopadhyay',
+      creatorUrl: 'https://sayakm.me/',
+      licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
     },
   },
 };

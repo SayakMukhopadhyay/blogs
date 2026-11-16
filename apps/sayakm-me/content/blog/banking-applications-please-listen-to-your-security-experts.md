@@ -1,6 +1,6 @@
 ---
 title: Banking applications, please listen to your security experts!
-description: Honestly, I have had it with Banking applications and their God awful "security" measures. Its almost as if they want malicious actors to get access to…
+description: Why I'm tired of banking apps making strong passwords harder to use and calling the inconvenience a security feature.
 date: 2021-10-09
 draft: false
 tags:
@@ -26,8 +26,6 @@ Honestly, I have had it with Banking applications and their God awful "security"
 
 Now, where should I start. How about something that not only banks but even big name tech companies are guilty of.
 
-<a id="expiring-passwords"></a>
-
 ## Expiring passwords
 
 Microsoft [released](https://docs.microsoft.com/en-gb/archive/blogs/secguide/security-baseline-final-for-windows-10-v1903-and-windows-server-v1903) a lengthy explainer on why password expiration is a bad practice (scroll down a bit in the link). In short:
@@ -39,8 +37,6 @@ Microsoft [released](https://docs.microsoft.com/en-gb/archive/blogs/secguide/sec
 The above points are directly copies from the linked article. I suggest everyone to have a read through that. Password expiry is an archaic practice that I have no idea why anyone came up with. It gives a false sense of security to the organizations and causes unnecessary friction to the end users. Just STOP.
 
 > Embedded media: [view on Tenor](https://tenor.com/view/its-time-to-stop-stop-clock-time-gif-5001372).
-
-<a id="disabling-right-clickcontext-menu"></a>
 
 ## Disabling right click/context menu
 
@@ -54,13 +50,9 @@ The above points are directly copies from the linked article. I suggest everyone
 
 Thankfully, the above is not a conversation I had to have in my real life. Why on earth would anyone disable context menus in the login forms is beyond me. What kind of attack surface are they trying to protect? Is it worth it to prevent a user from using a complex password and use "Name@123". Is the attack surface caused by bad passwords better smaller than the one being protected by the above. I am lost on this. I dare not even google it up. If anyone has any insights, please tweet me...
 
-<a id="sending-otp-over-sms"></a>
-
 ## Sending OTP over SMS
 
 When this one is looked in conjunction with the others, it makes the whole thing a criminal negligence. Sending OTPs over SMS is an extremely insecure practice. Full Stop. You might have all the security in the world, but if the OTP is jacked (and there are ways it can be), you will instantly lose access to your account. I am yet to see a single bank implementing any reliable 2FA of any sorts. Organisations need to realise how insecure this method is and stop implementing on new projects. Especially for such security critical tasks.
-
-<a id="frequent-session-expiration"></a>
 
 ## Frequent session expiration
 

@@ -1,20 +1,22 @@
 ---
 title: A journey's end
-description: As I walked through the lush green valleys, it suddenly dawned on me how drastically different my life would be. Only a few months ago, I was well respected…
+description: I had grown used to leaving places behind. After fire, flood and a long road north, I am beginning to think I might have found a home.
 date: 2026-01-13
 updated: 2026-01-13T18:06:28.000Z
 draft: false
 tags:
-  - diary
+  - Diary
 authors:
   - garud
 image: /images/blog/a-journeys-end/hero.png
 imageAlt: A fortified lakeside settlement surrounded by forest in Pax Dei.
 imageCredit:
   kind: screenshot
-  creator: Sayak Mukhopadhyay
+  creator: Garud Karmadei
+  creatorUrl: https://garudkarmadei.blog/
   provider: Pax Dei
   providerUrl: https://playpaxdei.com/
+  licenseUrl: https://creativecommons.org/licenses/by/4.0/
 ---
 
 As I walked through the lush green valleys, it suddenly dawned on me how drastically different my life would be. Only a few months ago, I was well respected and highly trusted; now I am an outcast on the run, spending months on foot to erase all my tracks. I was forced to stay away from villages, towns and cities and away from well-trodden roads, lest I be discovered or reported by those chasing me.

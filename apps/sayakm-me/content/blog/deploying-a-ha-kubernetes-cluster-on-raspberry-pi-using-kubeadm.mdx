@@ -1,6 +1,6 @@
 ---
 title: Deploying a HA Kubernetes cluster on Raspberry Pi using Kubeadm
-description: ❓Before I even begin, please note that things change fast in the Kubernetes space and unless you are using the exact same versions as mentioned in this…
+description: I wanted to understand the parts of Kubernetes that managed clusters hide. Six Raspberry Pis gave me a chance to get my hands dirty.
 date: 2022-06-23
 draft: false
 tags:
@@ -9,22 +9,25 @@ tags:
 authors:
   - sayak
 image: /images/blog/deploying-a-ha-kubernetes-cluster-on-raspberry-pi-using-kubeadm/hero.jpg
+imageCredit:
+  kind: photo
+  creator: Sayak Mukhopadhyay
+  creatorUrl: https://sayakm.me/
+  licenseUrl: https://creativecommons.org/licenses/by/4.0/
 imageAlt: Six Raspberry Pi boards mounted in a cluster rack.
 ---
 
-> ❓
-> 
-> Before I even begin, please note that things change fast in the Kubernetes space and unless you are using the exact same versions as mentioned in this post, this post might not be suitable for you.
+:::note[Notice]
+
+Before I even begin, please note that things change fast in the Kubernetes space and unless you are using the exact same versions as mentioned in this post, this post might not be suitable for you.
+
+:::
 
 I have been working on Kubernetes at work for a little less than a year but my job mostly involved setting up a managed cluster by a cloud provider and deploying applications and tools on said clusters. I hadn't had the opportunity to set up a cluster by myself. But, I always wanted to setup a bare metal cluster one day.
 
 Why bare metal, you say? Well, using VMs to set up a cluster didn't seem right as a lot of the networking would still be managed. I wanted to get my hands dirty with the difficult bits. This is where the Raspberry Pis come in. I had been eyeing to buy some pis to do a project for sometime but never got around it and this seemed like the perfect opportunity.
 
-<a id="getting-started"></a>
-
 ## Getting Started
-
-<a id="hardware-needed"></a>
 
 ### Hardware needed
 
@@ -40,15 +43,11 @@ Why bare metal, you say? Well, using VMs to set up a cluster didn't seem right a
 10.  HDMI to micro HDMI cable - [note 7](#nr7)
 11.  PC with microSD slot or microSD adapter
 
-<a id="software-needed"></a>
-
 ### Software needed
 
 1.  Raspberry Pi Imager - [https://www.raspberrypi.com/software/](https://www.raspberrypi.com/software/)
 2.  Windows Susbsystem for Linux (WSL2) - [note 8](#nr8)
 3.  Ubuntu 20.04.3-raspberry pi distribution - [note 9](#nr9)
-
-<a id="notes-regarding-the-above-requirements"></a>
 
 ### Notes regarding the above requirements
 
@@ -62,13 +61,9 @@ Why bare metal, you say? Well, using VMs to set up a cluster didn't seem right a
 8. <span id="nr8"></span>Not really needed if your primary system is not Windows, or if you are comfortable using ssh in Windows or want to use a better terminal.  
 9. <span id="nr9"></span>Not needed to be downloaded manually.
 
-<a id="setup"></a>
-
 ## Setup
 
 The 6 Raspberry Pis will be used for creating 3 control plane nodes and 3 worker nodes. All of them will be running [Ubuntu 20.04.3](https://releases.ubuntu.com/20.04/) and will be using [containerd](https://containerd.io/) as the container runtime. We will be using [Kubeadm](https://kubernetes.io/docs/reference/setup-tools/kubeadm/) to install Kubernetes in a [Highly Available, stacked etcd topology](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/ha-topology/#stacked-etcd-topology).
-
-<a id="initialise-microsd-cards"></a>
 
 ### Initialise microSD cards
 
@@ -80,31 +75,33 @@ Open the Raspberry Pi Imager software and click the `CHOOSE OS` button.
 
 ![Raspberry Pi Imager main screen](/images/blog/deploying-a-ha-kubernetes-cluster-on-raspberry-pi-using-kubeadm/New-Bitmap-image.jpg)
 
-*Raspberry Pi Imager main screen*
+*Raspberry Pi Imager main screen · Screenshot by [Sayak Mukhopadhyay](https://sayakm.me/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 Then in the list, click on `Other General Purpose OS`.
 
 ![OS selection screen](/images/blog/deploying-a-ha-kubernetes-cluster-on-raspberry-pi-using-kubeadm/Screenshot_3.png)
 
-*OS selection screen*
+*OS selection screen · Screenshot by [Sayak Mukhopadhyay](https://sayakm.me/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 Select `Ubuntu` in the next screen.
 
 ![List of General Purpose OSes](/images/blog/deploying-a-ha-kubernetes-cluster-on-raspberry-pi-using-kubeadm/Screenshot_4.png)
 
-*List of General Purpose OSes*
+*List of General Purpose OSes · Screenshot by [Sayak Mukhopadhyay](https://sayakm.me/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 Then select `Ubuntu Server 20.04.3 LTS (RPI 3/4/400)`. Ensure that you are selecting the one marked `64-bit` and support for `arm64` architecture.
 
 ![List of Ubuntu builds for Raspberry Pi](/images/blog/deploying-a-ha-kubernetes-cluster-on-raspberry-pi-using-kubeadm/Screenshot_5.png)
 
-*List of Ubuntu builds for Raspberry Pi*
+*List of Ubuntu builds for Raspberry Pi · Screenshot by [Sayak Mukhopadhyay](https://sayakm.me/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 Then click on `CHOOSE SD CARD`. A window should popup listing in the removable drives inserted. Carefully choose the drive which maps to your microSD card. Then click on `WRITE`. Once the writing is completed, you can eject the microSD card and proceed with writing the next card.
 
-> ❗
-> 
-> If you want to hot plug a monitor to your Pis, you will need to update some configuration on the microSD card. With the microSD card still connected to the PC, go to the drive (`F:` in my case) and edit the file `usercfg.txt` (so, in my case that would be `F:\usercfg.txt`). This file can also be changed from the OS itself. It's located at `/boot/firmware/usercfg.txt`. Ensure that it's as follow:
+:::note[Notice]
+
+If you want to hot plug a monitor to your Pis, you will need to update some configuration on the microSD card. With the microSD card still connected to the PC, go to the drive (`F:` in my case) and edit the file `usercfg.txt` (so, in my case that would be `F:\usercfg.txt`). This file can also be changed from the OS itself. It's located at `/boot/firmware/usercfg.txt`. Ensure that it's as follow:
+
+:::
 
 ```text
 # Place "config.txt" changes (dtparam, dtoverlay, disable_overscan, etc.) in
@@ -122,15 +119,15 @@ The values for `hdmi_group` and `hdmi_mode` might differ based on your needs. If
 
 When you have written all the cards you can pop them in into each of your Pis. Don't power on the Pis as of yet. Connect the Pis to the switch using the ethernet cables and ensure that the switch is connected to the router. Then, turn on each Pi and proceed with the Network setup.
 
-<a id="network-setup"></a>
-
 ### Network Setup
 
 Once the Pis are turned on, connect the monitor and keyboard to each Pi in turn and proceed as follows:
 
-> ❗
-> 
-> Change the hostnames to what you prefer. Don't copy the ones in here as they won't work.
+:::warning[Warning]
+
+Change the hostnames to what you prefer. Don't copy the ones in here as they won't work.
+
+:::
 
 1.  Change the hostname by `sudo hostnamectl set-hostname clstr-01-cp-01`. This will change the file `/etc/hostname` to add the hostname to it.  
     The `hostname` file only keeps track of the system hostname and should not be a FQDN.
@@ -600,15 +597,15 @@ Once the Pis are turned on, connect the monitor and keyboard to each Pi in turn 
      ```
      
 
-<a id="accessing-the-cluster"></a>
-
 ## Accessing the Cluster
 
 Now that the cluster is all set up, we can start connecting to it from outside the cluster. We do this by copying the config file from any one of the nodes. Run the following in Powershell.
 
-> ❗
-> 
-> Only running the `scp` command will result in any existing `config` file to be overwritten, so ensure you backup that file with the `Copy-Item` cmdlet as shown below.
+:::danger[Danger]
+
+Only running the `scp` command will result in any existing `config` file to be overwritten, so ensure you backup that file with the `Copy-Item` cmdlet as shown below.
+
+:::
 
 ```powershell
 # Backup any existing config file since the scp will overwrite such file. This will fail if no config file is present
@@ -630,14 +627,12 @@ clstr-01-nd-02   Ready    <none>                 224d   v1.22.2
 clstr-01-nd-03   Ready    <none>                 224d   v1.22.2
 ```
 
-<a id="thats-all-folks"></a>
-
 ### That's all folks!
 
 And with that, you have a fully functional Kubernetes cluster ready to roll. There are some other challenges like persistent volumes but that's a blog post for another day.
 
 ![The pi cluster in its glory](/images/blog/deploying-a-ha-kubernetes-cluster-on-raspberry-pi-using-kubeadm/IMG_20211112_234951.jpg)
 
-*The pi cluster in its glory*
+*The pi cluster in its glory · Photo by [Sayak Mukhopadhyay](https://sayakm.me/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 If you have any questions or have spotted a mistake, feel free to [tweet me](https://twitter.com/defineSayak).

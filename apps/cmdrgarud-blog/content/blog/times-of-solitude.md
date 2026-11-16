@@ -1,6 +1,6 @@
 ---
 title: Times of Solitude
-description: Power, is a strange thing. Power can be said to be the ability to do something. The ability to make a change. This ability in turn can create fear in the…
+description: We have Solitude back, and I would like to keep it that way. For now, I am hoping for a quiet spell and some time to go mining.
 date: 2018-01-18
 draft: false
 tags:
@@ -8,6 +8,13 @@ tags:
 authors:
   - garud
 image: /images/blog/times-of-solitude/hero.png
+imageCredit:
+  kind: screenshot
+  creator: CMDR Garud
+  creatorUrl: https://cmdrgarud.blog/
+  provider: Elite Dangerous
+  providerUrl: https://www.elitedangerous.com/
+  licenseUrl: https://creativecommons.org/licenses/by/4.0/
 imageAlt: ""
 ---
 
@@ -23,6 +30,6 @@ With the system back in hand, I am planning to spend some days idling around. I 
 
 ![Preparing to offload mined ores](/images/blog/times-of-solitude/359320_20180118220312_1.png)
 
-*Preparing to offload mined ores*
+*Preparing to offload mined ores · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 Let's see what the future presents. Until then, fly safe o7.

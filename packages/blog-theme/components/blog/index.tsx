@@ -6,6 +6,7 @@ import { ChevronLeftIcon, ChevronRightIcon, CornerLeftUpIcon, TagIcon } from 'lu
 import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../../lib/cn';
 import type { BlogAuthor, BlogPost, BlogTag } from '../../lib/blog';
+import { fullStop } from '../../lib/styles';
 import { BlogPanel } from './panel';
 
 const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
@@ -71,7 +72,7 @@ export function BlogPage({ toc, className, ...props }: BlogPageProps) {
     <article
       {...props}
       className={cn(
-        'mx-auto flex w-full max-w-[900px] flex-col gap-6 px-4 py-8',
+        'mx-auto flex w-full max-w-225 flex-col gap-6 px-4 py-8',
         // room for the panel
         toc && 'pb-24',
         className,
@@ -118,6 +119,17 @@ export function BlogBackLink({ children = 'Back to Blog', ...props }: ComponentP
 
 export function BlogTitle(props: ComponentProps<'h1'>) {
   return <h1 {...props} className={cn('text-2xl font-semibold', props.className)} />;
+}
+
+export function BlogTitleText({ title }: { title: string }) {
+  const hasTerminalPunctuation = /[.!?…][\s"'’”)\]}»]*$/u.test(title.trim());
+
+  return (
+    <>
+      {title}
+      {!hasTerminalPunctuation && <span className={fullStop}>.</span>}
+    </>
+  );
 }
 
 export function BlogDescription(props: ComponentProps<'p'>) {
@@ -208,7 +220,7 @@ export function BlogPostNav({
         </PostLink>
       )}
       {older && (
-        <PostLink post={older} className="sm:col-start-2 sm:items-end">
+        <PostLink post={older} className="items-end text-end sm:col-start-2">
           Older post
           <ChevronRightIcon className="size-3.5 rtl:rotate-180" />
         </PostLink>
@@ -222,7 +234,7 @@ function PostLink({ post, className, children }: { post: BlogPost; className?: s
     <Link
       href={post.url}
       className={cn(
-        'flex flex-col gap-1 rounded-xl border bg-fd-card p-4 text-fd-card-foreground transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground',
+        'flex flex-col gap-1 rounded-xl border bg-fd-card px-4 py-3 text-fd-card-foreground transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground',
         className,
       )}
     >

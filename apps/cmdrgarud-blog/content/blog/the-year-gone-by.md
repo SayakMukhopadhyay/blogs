@@ -1,6 +1,6 @@
 ---
 title: The year gone by
-description: Time sure flies, and it boosts by when you are enjoying your life. We have had our share of highs and lows but as a group we have accomplished a lot.Over…
+description: From losing eleven ships in a training session to helping establish our faction in Colonia, it has been quite a year. I have a lot to be thankful for.
 date: 2017-11-17
 draft: false
 tags:
@@ -11,6 +11,13 @@ tags:
 authors:
   - garud
 image: /images/blog/the-year-gone-by/hero.png
+imageCredit:
+  kind: screenshot
+  creator: CMDR Garud
+  creatorUrl: https://cmdrgarud.blog/
+  provider: Elite Dangerous
+  providerUrl: https://www.elitedangerous.com/
+  licenseUrl: https://creativecommons.org/licenses/by/4.0/
 imageAlt: ""
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: The First Great Planetary Expedition
-description: All journeys come to an end. Even the greatest ones. A journey of mine came to an end today. But as they say, it's not the end but the journey itself that…
+description: I joined a planetary expedition to give myself time to think. Fifty days and four lost SRVs later, I have a much clearer idea of what I want to do next.
 date: 2019-05-15
 draft: false
 tags:
@@ -9,6 +9,13 @@ tags:
 authors:
   - garud
 image: /images/blog/the-first-great-planetary-expedition/hero.png
+imageCredit:
+  kind: screenshot
+  creator: CMDR Garud
+  creatorUrl: https://cmdrgarud.blog/
+  provider: Elite Dangerous
+  providerUrl: https://www.elitedangerous.com/
+  licenseUrl: https://creativecommons.org/licenses/by/4.0/
 imageAlt: ""
 ---
 
@@ -24,6 +31,6 @@ I have now become invigorated with purpose now. I have to bring activity back to
 
 ![Reached the end](/images/blog/the-first-great-planetary-expedition/359320_20190515131750_1.png)
 
-*Reached the end*
+*Reached the end · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 A journey has ended and another is about to start.

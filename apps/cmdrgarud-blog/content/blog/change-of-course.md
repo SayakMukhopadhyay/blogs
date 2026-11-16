@@ -1,13 +1,21 @@
 ---
 title: Change of course
-description: Its been a little over 5 years since I got my pilot's license. What a ride it has been and I have thoroughly enjoyed every moment of it. But, as mentioned…
+description: I am leaving the Knights of Karma after five years. Keeping two factions going has taken its toll, and I need to find my own path again.
 date: 2021-08-09
 draft: false
+featured: true
 tags:
   - Knights of Karma
 authors:
   - garud
 image: /images/blog/change-of-course/hero.png
+imageCredit:
+  kind: screenshot
+  creator: CMDR Garud
+  creatorUrl: https://cmdrgarud.blog/
+  provider: Elite Dangerous
+  providerUrl: https://www.elitedangerous.com/
+  licenseUrl: https://creativecommons.org/licenses/by/4.0/
 imageAlt: ""
 imageCaption: Leaving Qa'wakana
 ---

@@ -1,6 +1,6 @@
 ---
 title: Security Operations and inspection at Solitude - Year 2
-description: This year has been largely uneventful for me. Apart from purchasing a Fleet Carrier for myself, I have been grinding through the routine. Hence, it has been…
+description: I am back in Colonia after another drop in Solitude's influence. The fighting is brief; the rumours from the bubble make it difficult to stay.
 date: 2020-10-30
 draft: false
 tags:
@@ -8,6 +8,13 @@ tags:
 authors:
   - garud
 image: /images/blog/security-operations-and-inspection-at-solitude-year-2/hero.png
+imageCredit:
+  kind: screenshot
+  creator: CMDR Garud
+  creatorUrl: https://cmdrgarud.blog/
+  provider: Elite Dangerous
+  providerUrl: https://www.elitedangerous.com/
+  licenseUrl: https://creativecommons.org/licenses/by/4.0/
 imageAlt: ""
 ---
 
@@ -21,4 +28,4 @@ The war was brief. With CMDR Loopios7 by my side, we made short work of the enem
 
 ![Docked and ready for departure from Colonia aboard ISTS Interstellar](/images/blog/security-operations-and-inspection-at-solitude-year-2/359320_20201030182502_1.png)
 
-*Docked and ready for departure from Colonia aboard ISTS Interstellar*
+*Docked and ready for departure from Colonia aboard ISTS Interstellar · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*

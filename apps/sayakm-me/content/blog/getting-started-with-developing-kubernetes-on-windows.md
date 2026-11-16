@@ -1,6 +1,6 @@
 ---
 title: Getting started with developing Kubernetes on Windows
-description: Kubernetes, often referred to as K8s, is an open-source container orchestration platform that helps users deploy, scale and manage containerised workloads.…
+description: I use Windows, but the Kubernetes contributor docs mostly assume Linux. Here's how I set up a separate WSL2 environment to work on the project.
 date: 2024-10-08
 draft: false
 tags:
@@ -30,8 +30,6 @@ Now, Kubernetes is a pretty large project and setting up the development environ
 
 But, it's not too complicated if you have WSL2. Developing on Windows directly is not worth it as the projects rely on a lot of tooling that Windows doesn't have. Yes, one could use MinGW or an alternative but it's not worth the hassle that might crop up later. Hence developing on WSL2 is the best option. If you are already using WSL2, you might already have a distribution installed. Although, one can start setting up the development environment in the same distribution. My advice is to create a separate distribution for K8s development. This will ensure that the development environment is isolated and is not impacted by other uses of WSL2.
 
-<a id="setup-the-wsl2-distro"></a>
-
 ## Setup the WSL2 Distro
 
 The first step is to create the WSL2 distribution that will contain the development environment. This step can be performed in multiple ways depending on your existing setup.
@@ -44,13 +42,9 @@ The first step is to create the WSL2 distribution that will contain the developm
 
 Going forward, we are using Ubuntu 24.04.1.
 
-<a id="setup-docker-desktop"></a>
-
 ## Setup Docker Desktop
 
 K8s also need Docker to be present inside the WSL2 instance. The easiest way to do this is to install Docker Desktop in Windows and enable integration with the WSL distribution. See the [documentation](https://docs.docker.com/desktop/wsl/#enabling-docker-support-in-wsl-2-distros) for instructions.
-
-<a id="setup-the-wsl2-environment"></a>
 
 ## Setup the WSL2 Environment
 
