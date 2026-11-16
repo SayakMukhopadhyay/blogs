@@ -1,18 +1,12 @@
-'use client';
-
 import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import type { BlogPost } from '../../lib/blog';
 import { cn } from '../../lib/cn';
-import { saveFeedPosition } from '../../lib/feed-state';
 import { eyebrow, postImageCredit, postMeta } from '../../lib/styles';
 import { ImageCredit } from '../image-credit';
 import { BlogDate } from './index';
 
 export function FeaturedPost({ post, className }: { post: BlogPost; className?: string }) {
-  const pathname = usePathname();
-
   return (
     <article
       aria-label="Featured"
@@ -21,10 +15,6 @@ export function FeaturedPost({ post, className }: { post: BlogPost; className?: 
         post.image ? 'grid-cols-2' : 'grid-cols-1',
         className,
       )}
-      onClickCapture={(event) => {
-        if (!(event.target instanceof Element) || !event.target.closest('a')) return;
-        saveFeedPosition(`umbra:feed:${pathname}`);
-      }}
     >
       {post.image && (
         <div className="relative col-start-2 row-start-1 min-h-95 min-w-0 overflow-hidden bg-[#242427] max-sm:aspect-8/5 max-sm:min-h-0">

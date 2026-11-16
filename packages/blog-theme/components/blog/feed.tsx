@@ -3,14 +3,7 @@
 import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
 import type { BlogPost } from '../../lib/blog';
-import {
-  cancelFeedRestore,
-  readFeedCount,
-  restoreFeedPosition,
-  saveFeedPosition,
-  subscribeFeed,
-  writeFeedCount,
-} from '../../lib/feed-state';
+import { readFeedCount, subscribeFeed, writeFeedCount } from '../../lib/feed-state';
 import { PostRow } from './post-row';
 
 export function BlogFeed({ posts }: { posts: BlogPost[] }) {
@@ -25,15 +18,6 @@ export function BlogFeed({ posts }: { posts: BlogPost[] }) {
   const moreRef = useRef<HTMLButtonElement>(null);
   const sentinelRef = useRef<HTMLSpanElement>(null);
   const remaining = posts.length - count;
-
-  useEffect(() => {
-    if (window.location.hash) {
-      cancelFeedRestore(key);
-      return;
-    }
-    const frame = requestAnimationFrame(() => restoreFeedPosition(key));
-    return () => cancelAnimationFrame(frame);
-  }, [key]);
 
   useEffect(() => {
     const sentinel = sentinelRef.current;
@@ -57,17 +41,7 @@ export function BlogFeed({ posts }: { posts: BlogPost[] }) {
 
   return (
     <>
-      <div
-        ref={feedRef}
-        id="feed"
-        className="flex flex-col gap-0"
-        data-shown={count}
-        data-total={posts.length}
-        onClickCapture={(event) => {
-          if (!(event.target instanceof Element) || !event.target.closest('a')) return;
-          saveFeedPosition(key);
-        }}
-      >
+      <div ref={feedRef} id="feed" className="flex flex-col gap-0" data-shown={count} data-total={posts.length}>
         {posts.map((post, index) => (
           <PostRow key={post.url} post={post} index={index} hidden={index >= count} />
         ))}

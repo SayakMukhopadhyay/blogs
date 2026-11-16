@@ -5,8 +5,7 @@ import { useEffect, useRef } from 'react';
 import { useTOCItems } from '../toc';
 import type { BlogAuthor } from '../../lib/blog';
 import { cn } from '../../lib/cn';
-import { backLink, eyebrow } from '../../lib/styles';
-import { BackToWriting } from './back-to-writing';
+import { eyebrow } from '../../lib/styles';
 import { SharePost } from './share';
 
 export function ArticleContents({ author }: { author?: BlogAuthor }) {
@@ -56,7 +55,6 @@ export function ArticleContents({ author }: { author?: BlogAuthor }) {
             </ol>
           </nav>
         </details>
-        <BackToWriting className={cn(backLink, 'mt-2 inline-block max-md:hidden')}>All writing</BackToWriting>
         <SharePost />
       </div>
     </aside>
