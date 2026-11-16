@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { BlogBackLink } from '../components/blog';
 import { ImageCredit } from '../components/image-credit';
 import { LicenseMark } from '../components/license-mark';
 import type { BlogImageCredit } from '../lib/blog';
@@ -19,7 +18,6 @@ export default function LicensingPage({ site, coverCredit }: { site: BlogSite; c
 
   return (
     <article className={cn(contentWidth, '[--page-width:900px] py-12')}>
-      <BlogBackLink href="/" />
       <h1 className="mt-6 mb-4 text-[clamp(32px,5vw,50px)] font-[450] leading-[1.1] tracking-[-0.045em]">
         Licensing and credits
       </h1>
