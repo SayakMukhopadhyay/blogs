@@ -2,9 +2,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { BlogPost } from '../../lib/blog';
 import { cn } from '../../lib/cn';
-import { eyebrow, postImageCredit, postMeta } from '../../lib/styles';
+import { postImageCredit, postMeta } from '../../lib/styles';
 import { ImageCredit } from '../image-credit';
-import { BlogDate } from './index';
+import { BlogDate, BlogTitleText } from './index';
+import { PostTags } from './tags';
 
 export function PostRow({ post, index, hidden }: { post: BlogPost; index: number; hidden?: boolean }) {
   return (
@@ -48,12 +49,10 @@ export function PostRow({ post, index, hidden }: { post: BlogPost; index: number
           post.image ? 'col-start-2 group-even/post:col-start-1' : 'col-span-full',
         )}
       >
-        <p className={cn(eyebrow, 'text-[#c7c2b8]')}>
-          {post.tags.length ? post.tags.map((tag) => tag.name).join(' · ') : 'From the notebook'}
-        </p>
+        <PostTags tags={post.tags} />
         <h2 className="mt-4.25 text-[clamp(29px,2.7vw,40px)] leading-[1.12] font-[450] tracking-[-0.045em] wrap-anywhere max-lg:text-[29px] max-sm:mt-3.25 max-sm:text-[31px]">
           <Link href={post.url} className="hover:underline">
-            {post.title}
+            <BlogTitleText title={post.title} />
           </Link>
         </h2>
         {post.description && (

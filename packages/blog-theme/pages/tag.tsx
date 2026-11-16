@@ -1,6 +1,10 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { BlogBackLink, BlogCards, BlogHeader, BlogTitle } from '../components/blog';
+import { ArrowLeftIcon } from 'lucide-react';
+import { ContentShell } from '../components/blog/content-shell';
+import { PostRow } from '../components/blog/post-row';
+import { TagHeader } from '../components/blog/tags';
 import { type BlogAuthor, getPosts, getTagPosts, getTags } from '../lib/blog';
 import type { BlogSource } from '../lib/source';
 
@@ -18,13 +22,26 @@ export default async function Page({
   if (!result) notFound();
 
   return (
-    <div className="mx-auto flex w-full max-w-(--fd-layout-width) flex-col gap-4 px-4 py-12">
-      <BlogHeader>
-        <BlogBackLink href="/tags">All Tags</BlogBackLink>
-        <BlogTitle>{result.tag.name}</BlogTitle>
-      </BlogHeader>
-      <BlogCards posts={result.posts} />
-    </div>
+    <ContentShell as="div" surface="opaque" className="pb-4">
+      <TagHeader
+        label={
+          <Link
+            href="/tags"
+            className="inline-flex min-h-11 items-center gap-2 text-[12px] font-normal tracking-normal text-fd-muted-foreground normal-case hover:text-fd-foreground"
+          >
+            <ArrowLeftIcon className="size-3.5" aria-hidden="true" />
+            All tags
+          </Link>
+        }
+        title={result.tag.name}
+        description={`${result.posts.length} ${result.posts.length === 1 ? 'article' : 'articles'}`}
+      />
+      <div className="mt-10 flex flex-col gap-0 max-sm:mt-7">
+        {result.posts.map((post, index) => (
+          <PostRow key={post.url} post={post} index={index} />
+        ))}
+      </div>
+    </ContentShell>
   );
 }
 
