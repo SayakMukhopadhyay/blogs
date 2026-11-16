@@ -29,8 +29,6 @@ I am on a holiday right now so I have plenty of time to rage about people on the
 
 Before that, let me introduce myself. I am a long time Elite Dangerous player and go by [CMDR Garud](https://cmdrgarud.blog/) in game. I decided to put this out in my personal blog as these thoughts are not a great fit for my RP blog. Moreover, it involves discussion of other games which I wouldn't do role playing as CMDR Garud. Consider these thoughts to be from Sayak and not from Garud.
 
-<a id="the-appeal-of-elite-dangerous"></a>
-
 ## The Appeal of Elite Dangerous
 
 Here the writer is pretty much spot on. The fact that you can do pretty much whatever you want, go wherever you want with your ship in Elite Dangerous is a core appeal of the game. But the writer makes some assumptions about Elite Dangerous that is just not true.
@@ -42,8 +40,6 @@ And although Elite Dangerous falls in the same genre as No Man's Sky and Star Ci
 ![A destroyed megaship looms solemnly](/images/blog/elite-dangerous-will-not-be-a-dead-game-by-2024/359320_20210909014012_1.png)
 
 *A destroyed megaship looms solemnly · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
-
-<a id="wheres-the-flaw"></a>
 
 ## Where's the flaw?
 
@@ -57,15 +53,11 @@ Honestly, if someone says that a game was repetitive after playing it for over 1
 
 *A world to come · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
-<a id="nothing-except-self-motivation"></a>
-
 ## Nothing, except self motivation
 
 I almost have no problem in this segment although it is written in a negative tone. So, let me reiterate it in a positive one.
 
 Elite Dangerous is a Galaxy sized sandbox where the game doesn't railroad you in playing the way it wants. You play the game you want with the tools available to you. It focuses on realism and like any realistic scenario, you are not the Hero. You are nothing in the beginning. Your purpose in Elite Dangerous is to create your own path, blaze your own trail and have a journey from nothing to influencing your own region of space and even the future of the galaxy!
-
-<a id="what-keeps-elite-dangerous-running"></a>
 
 ## What keeps Elite Dangerous running
 
@@ -74,8 +66,6 @@ I agree that the community plays a big part in shaping Elite Dangerous. The tool
 The community is a huge part of the Elite Dangerous experience. You might be a solo player but being a part of the community can greatly increase the satisfaction that you can draw from the game.
 
 At this stage I would like to stress the fact that it would be unfair to compare Elite Dangerous to any random game which doesn't need a player to be a part of the community to enjoy it. If you don't want to be a part of the community, you will probably not enjoy Elite Dangerous for long. And that is fine! Just like if you don't like horror, you won't enjoy a horror game for long no matter how well it is made!
-
-<a id="elite-dangerous-demise"></a>
 
 ## Elite Dangerous' demise
 
@@ -87,8 +77,6 @@ Moreover ship interiors were never cancelled. They weren't promised in the first
 
 *This is not the wreckage you are looking for · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
-<a id="half-baked-deliveries-everywhere"></a>
-
 ## Half-baked deliveries everywhere
 
 This is a frequent complain. And this I kind of agree with. Elite Dangerous has the tendency to release a core gameplay loop first and then improve upon it later. Would it have been better to release things a gameplay loop fully finished? Maybe? But there is a risk that the community won't like the loop and it will be a lot of wasted effort so the developers will double down and so on. I don't see a great outcome from this.
@@ -96,8 +84,6 @@ This is a frequent complain. And this I kind of agree with. Elite Dangerous has 
 Live service gaming is here to stay and I personally don't hate this system. It keeps things fresh or keeps our hopes for fresh things in the future.
 
 My feelings end at "something is missing" and I can't make a cohesive argument as to exactly what it is. I have heard people say that Elite Dangerous lacks "inter-connectivity" between different parts of the gameplay. But if someone asks me to explain I won't be able to. As such, I keep my opinions my own. Cause its possible that this "feeling" is just a result of the community repeating a sentiment and me subconsciously echoing it. Maybe majority of the community just echoes this sentiment without understanding where it comes from.
-
-<a id="you-wouldnt-talk-you-wouldnt-listen"></a>
 
 ## You wouldn't talk, you wouldn't listen
 
@@ -112,8 +98,6 @@ Also, gamers need to understand that games are just software. Gamers are just an
 _Sigh,_ I got sidetracked. As you might know this part is a personal pet peeve of mine. Having the perfect amount of communication is next to impossible. The more you communicate, the more communication will be demanded. And any discussion of future ideas will immediately be converted as a promise. Case in point, the blog in question, as pointed earlier.
 
 I am not the kind of person who complains without knowing a way to fix the thing I am complaining about. If I don't know how to fix, I get someone who knows how to fix. The community managers of Elite Dangerous are doing more than ever to keep the community updated with the latest happenings and honestly I don't see what better could be done.
-
-<a id="can-elite-dangerous-be-saved"></a>
 
 ## Can Elite Dangerous be saved?
 
@@ -132,8 +116,6 @@ Also, a note to the author. Elite Dangerous is not your game. In this "purely ca
 ![I don't look this depressed in real life I swear](/images/blog/elite-dangerous-will-not-be-a-dead-game-by-2024/359320_20210520162949_1.png)
 
 *I don't look this depressed in real life I swear · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
-
-<a id="my-personal-thoughts-on-elite-dangerous"></a>
 
 ## My personal thoughts on Elite Dangerous
 

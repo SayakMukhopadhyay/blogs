@@ -25,8 +25,6 @@ imageCredits:
 
 Here is my complete setup that I use for work and other interests
 
-<a id="desktop"></a>
-
 ## Desktop
 
 PC setup
@@ -38,8 +36,6 @@ PC setup
 ![A person working on a laptop at a desk.](/images/pages/uses/christin-hume-mfB1B1s4sMc-unsplash.jpg)
 
 *Photo by [Christin Hume](https://unsplash.com/@christinhumephoto) on [Unsplash — view original](https://unsplash.com/photos/person-using-laptop-computer-Hcfwew744z4) ([license](https://unsplash.com/license)).*
-
-<a id="work"></a>
 
 ## Work
 
