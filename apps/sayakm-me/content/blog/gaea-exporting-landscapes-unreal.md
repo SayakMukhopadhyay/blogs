@@ -1,6 +1,6 @@
 ---
 title: Exporting landscapes from Gaea to Unreal Engine 5
-description: Recently, while working on a game development project, I needed to create a landscape. I found the landscape tools in Unreal Engine 5 to be unsatisfactory…
+description: The landscape looked right in Gaea. Getting it into Unreal Engine at the right size was the next problem, and this is the workflow I settled on.
 date: 2024-02-18
 draft: false
 tags:

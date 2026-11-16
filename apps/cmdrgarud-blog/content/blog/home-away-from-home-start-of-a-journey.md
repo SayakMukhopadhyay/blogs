@@ -1,6 +1,6 @@
 ---
 title: Home away from home - Start of a journey
-description: Everything is packed and I am all set to go.I planned to take my time, discover a few star systems, maybe an Earth-like World but the news we received was…
+description: I had planned to take my time on the way to Solitude. News that we were losing our home put an end to that idea.
 date: 2017-12-11
 draft: false
 tags:

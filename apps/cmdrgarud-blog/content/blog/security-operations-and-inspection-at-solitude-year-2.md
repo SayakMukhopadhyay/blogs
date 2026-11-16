@@ -1,6 +1,6 @@
 ---
 title: Security Operations and inspection at Solitude - Year 2
-description: This year has been largely uneventful for me. Apart from purchasing a Fleet Carrier for myself, I have been grinding through the routine. Hence, it has been…
+description: I am back in Colonia after another drop in Solitude's influence. The fighting is brief; the rumours from the bubble make it difficult to stay.
 date: 2020-10-30
 draft: false
 tags:

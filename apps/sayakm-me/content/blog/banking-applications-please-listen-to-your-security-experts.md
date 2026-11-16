@@ -1,6 +1,6 @@
 ---
 title: Banking applications, please listen to your security experts!
-description: Honestly, I have had it with Banking applications and their God awful "security" measures. Its almost as if they want malicious actors to get access to…
+description: Why I'm tired of banking apps making strong passwords harder to use and calling the inconvenience a security feature.
 date: 2021-10-09
 draft: false
 tags:

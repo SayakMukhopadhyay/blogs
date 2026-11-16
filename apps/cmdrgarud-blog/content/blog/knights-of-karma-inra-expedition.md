@@ -1,6 +1,6 @@
 ---
 title: Actions of our past
-description: The present is determined by our past actions, and the future by the present.- Swami VivekanandaHumanity never learns. Time and again we have caused total…
+description: I wanted other Commanders to see what INRA had done, so we organised an expedition through the abandoned bases. Getting everyone there safely proved harder than I had hoped.
 date: 2017-11-27
 draft: false
 tags:

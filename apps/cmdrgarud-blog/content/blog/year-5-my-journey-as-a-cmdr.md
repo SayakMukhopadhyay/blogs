@@ -1,6 +1,6 @@
 ---
 title: Year 5 - My journey as a CMDR
-description: Life is about the journey, not the destination- AnonymousToday marks 5 years since I got my Pilot's Federation license. 5 years since I first got called a…
+description: Five years after getting my licence, I am looking back at the people and journeys that made me a Commander, and wondering what the next five might bring.
 date: 2021-06-21
 draft: false
 tags:

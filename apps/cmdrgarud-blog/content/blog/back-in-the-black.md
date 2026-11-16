@@ -1,6 +1,6 @@
 ---
 title: Back in the black
-description: It has been a long time since I have made an entry. I have been mostly doing a desk job the past year, managing the faction, members and giving out orders.…
+description: Faction business has kept me in the bubble for too long. With things finally quiet, I am heading towards the Witch Head Nebula with a new fighter and my first crew member.
 date: 2019-03-10
 draft: false
 tags:

@@ -1,6 +1,6 @@
 ---
 title: Our Second Anniversary
-description: Another year gone. A rather uneventful year, which is not a bad thing of course. This year, I started being more of a diplomat. Diplomacy has its fun…
+description: Our second anniversary gave me a chance to put diplomacy aside and climb into an Eagle. Turns out my combat skills needed the exercise.
 date: 2018-06-09
 draft: false
 tags:

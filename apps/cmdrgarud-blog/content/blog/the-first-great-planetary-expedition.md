@@ -1,6 +1,6 @@
 ---
 title: The First Great Planetary Expedition
-description: All journeys come to an end. Even the greatest ones. A journey of mine came to an end today. But as they say, it's not the end but the journey itself that…
+description: I joined a planetary expedition to give myself time to think. Fifty days and four lost SRVs later, I have a much clearer idea of what I want to do next.
 date: 2019-05-15
 draft: false
 tags:

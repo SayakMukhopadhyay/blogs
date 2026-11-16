@@ -1,6 +1,6 @@
 ---
 title: A journey's end
-description: As I walked through the lush green valleys, it suddenly dawned on me how drastically different my life would be. Only a few months ago, I was well respected…
+description: I had grown used to leaving places behind. After fire, flood and a long road north, I am beginning to think I might have found a home.
 date: 2026-01-13
 updated: 2026-01-13T18:06:28.000Z
 draft: false

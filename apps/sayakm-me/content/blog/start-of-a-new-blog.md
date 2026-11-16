@@ -1,6 +1,6 @@
 ---
 title: Start of a new blog
-description: Well, so here I am. After working professionally over 5 years and 4 more as an engineer, I have finally decided to finally put in some effort into maintain…
+description: I've tried starting blogs before, but I always wanted room for more than programming tips. This time, I'm giving those other thoughts a home.
 date: 2021-10-01
 draft: false
 tags:

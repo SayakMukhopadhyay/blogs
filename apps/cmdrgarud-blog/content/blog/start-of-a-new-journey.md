@@ -1,6 +1,6 @@
 ---
 title: Start of a new journey - A place called home
-description: NomadnounA member of a people that travels from place to place to find fresh pasture for its animals and has no permanent home.- Oxford DictionaryNomadic…
+description: I set out expecting to live as a nomad. Somewhere between rare trading and the Dangerous Games, Qa'wakana and the Knights of Karma began to feel like home.
 date: 2017-11-15
 draft: false
 tags:
