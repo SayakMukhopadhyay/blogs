@@ -2,13 +2,14 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
-import { BlogBody, BlogDate, BlogDescription, BlogPostNav, BlogTags, BlogTitle } from '../components/blog';
+import { BlogDate, BlogDescription, BlogPostNav, BlogTags, BlogTitle } from '../components/blog';
 import { getMDXComponents } from '../components/mdx';
 import { type BlogAuthor, findPost, getPosts } from '../lib/blog';
 import type { BlogSource } from '../lib/source';
 import { ArticleHero } from '../components/blog/article-hero';
 import { ArticleContents, ArticleContentsPopover } from '../components/blog/article-contents';
 import { ContentShell } from '../components/blog/content-shell';
+import { ReadingLayout } from '../components/blog/reading-layout';
 import { SharePost } from '../components/blog/share';
 import { ScrollControl } from '../components/scroll-control';
 import { TOCProvider } from 'fumadocs-ui/components/toc';
@@ -76,41 +77,35 @@ export default async function Page({
           data-article-surface=""
           className={cn('pt-8 max-md:pt-6.25 print:mt-0!', newer || older ? 'pb-0' : 'pb-4')}
         >
-          <div
-            className={cn(
-              'grid grid-cols-[190px_minmax(0,1fr)_190px] gap-15',
-              'max-xl:grid-cols-[170px_minmax(0,1fr)_170px] max-xl:gap-8.75 max-lg:grid-cols-[150px_minmax(0,1fr)_150px] max-lg:gap-6.25 max-md:flex max-md:flex-col max-md:gap-0 print:block!',
-            )}
+          <ReadingLayout
+            leftSidebar={
+              author && (
+                <aside className="col-start-1 row-start-1 min-w-0 print:hidden" aria-label="Entry author">
+                  <div className={articleRailPane}>
+                    {author.image && (
+                      <Image
+                        src={author.image}
+                        alt=""
+                        width={96}
+                        height={96}
+                        className="mx-auto mb-4 size-24 rounded-full object-cover"
+                      />
+                    )}
+                    <p className={cn(eyebrow, 'text-center tracking-[0.07em]')}>{author.name}</p>
+                    {author.bio && (
+                      <p className="mt-3 text-center text-[12px] leading-[1.85] text-fd-muted-foreground max-md:hidden">
+                        {author.bio}
+                      </p>
+                    )}
+                  </div>
+                </aside>
+              )
+            }
+            rightSidebar={<ArticleContents />}
           >
-            {author && (
-              <aside className="col-start-1 row-start-1 min-w-0 print:hidden" aria-label="Entry author">
-                <div className={articleRailPane}>
-                  {author.image && (
-                    <Image
-                      src={author.image}
-                      alt=""
-                      width={96}
-                      height={96}
-                      className="mx-auto mb-4 size-24 rounded-full object-cover"
-                    />
-                  )}
-                  <p className={cn(eyebrow, 'text-center tracking-[0.07em]')}>{author.name}</p>
-                  {author.bio && (
-                    <p className="mt-3 text-center text-[12px] leading-[1.85] text-fd-muted-foreground max-md:hidden">
-                      {author.bio}
-                    </p>
-                  )}
-                </div>
-              </aside>
-            )}
-            <ArticleContents />
-            <div className="col-start-2 row-start-1 min-w-0 text-[#d0ceca]">
-              <BlogBody className="text-[16px] leading-[1.9] prose-p:text-justify prose-li:text-justify prose-headings:text-start [&_.not-prose]:text-start [&_img]:h-auto [&_img]:max-w-full [&_img]:object-contain [&_pre]:max-w-full [&_pre]:overflow-x-auto [&_pre]:text-start [&_:where(p,li,a)]:wrap-anywhere">
-                <span id="article-text" className="block h-px" aria-hidden="true" />
-                <MDX components={getMDXComponents({ a: createRelativeLink(blogSource, page) })} />
-              </BlogBody>
-            </div>
-          </div>
+            <span id="article-text" className="block h-px" aria-hidden="true" />
+            <MDX components={getMDXComponents({ a: createRelativeLink(blogSource, page) })} />
+          </ReadingLayout>
           <BlogPostNav
             newer={newer}
             older={older}

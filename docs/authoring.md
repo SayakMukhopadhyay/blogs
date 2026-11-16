@@ -41,6 +41,8 @@ Standalone documents in each application's `content/pages/` directory compile th
 
 Set `image`, `imageAlt`, and `imageCredit` to give a standalone page the shared Umbra image hero and its visible attribution. The hero shows the page title; `description` remains metadata. Keep the primary image and its credit in frontmatter rather than repeating them in the body. Other body images retain their individual captions and optional `imageCredits` records. Pages without a primary image receive a text heading. About me uses the existing profile banner, Uses uses its workstation photograph, and Nebula Visit Log uses its nebula screenshot.
 
+Articles and standalone pages share `ReadingLayout` for their centred reading column and prose styling. It uses the same responsive widths whether or not author and contents sidebars are supplied; below 768px, the body fills the content area. Standalone pages use the same native Fumadocs contents sidebar and mobile bar as articles, with links derived from their headings and a link to the start of the page content.
+
 The existing page bindings are:
 
 | Site             | Source                              | Route               |
