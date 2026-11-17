@@ -31,4 +31,4 @@ While returning from Solitude, the Scutum-Sagittarii Conflux region falls roughl
 
 *Conflux Beta Site · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
-The project happened when Frame Shift Drives were not developed yet. The have now. This questions the validity of the project as it has become far easier to travel large distances in short time frames and with the advent of the Colonia bubble, humanity, presumably, have a safe haven in the event of a catastrophe.
+The project happened when Frame Shift Drives were not developed yet. They have now. This questions the validity of the project as it has become far easier to travel large distances in short time frames and with the advent of the Colonia bubble, humanity, presumably, have a safe haven in the event of a catastrophe.

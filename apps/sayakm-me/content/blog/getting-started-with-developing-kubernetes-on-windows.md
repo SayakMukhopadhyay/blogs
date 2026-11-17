@@ -28,9 +28,9 @@ Kubernetes, often referred to as K8s, is an open-source container orchestration 
 
 Now, Kubernetes is a pretty large project and setting up the development environment might not be trivial. Still, the Kubernetes community has provided a [helpful resource](https://github.com/kubernetes/community/blob/master/contributors/devel/development.md) which walks through the steps to get a development environment setup. But like many other projects in the cloud native space, it's very much Linux centric. Windows users like me might feel a bit lost.
 
-But, it's not too complicated if you have WSL2. Developing on Windows directly is not worth it as the projects rely on a lot of tooling that Windows doesn't have. Yes, one could use MinGW or an alternative but it's not worth the hassle that might crop up later. Hence developing on WSL2 is the best option. If you are already using WSL2, you might already have a distribution installed. Although, one can start setting up the development environment in the same distribution. My advice is to create a separate distribution for K8s development. This will ensure that the development environment is isolated and is not impacted by other uses of WSL2.
+But, it's not too complicated if you have WSL2. Developing on Windows directly is not worth it as the projects rely on a lot of tooling that Windows doesn't have. Yes, one could use MinGW or an alternative, but it's not worth the hassle that might crop up later. Hence, developing on WSL2 is the best option. If you are already using WSL2, you might already have a distribution installed. Although, one can start setting up the development environment in the same distribution. My advice is to create a separate distribution for K8s development. This will ensure that the development environment is isolated and is not impacted by other uses of WSL2.
 
-## Setup the WSL2 Distro
+## Set up the WSL2 Distro
 
 The first step is to create the WSL2 distribution that will contain the development environment. This step can be performed in multiple ways depending on your existing setup.
 
@@ -46,9 +46,9 @@ Going forward, we are using Ubuntu 24.04.1.
 
 K8s also need Docker to be present inside the WSL2 instance. The easiest way to do this is to install Docker Desktop in Windows and enable integration with the WSL distribution. See the [documentation](https://docs.docker.com/desktop/wsl/#enabling-docker-support-in-wsl-2-distros) for instructions.
 
-## Setup the WSL2 Environment
+## Set up the WSL2 Environment
 
-Now it's time to login to the WSL2 distribution and set it up.
+Now it's time to log in to the WSL2 distribution and set it up.
 
 1.  We will start by installing the GNU tools.
     
@@ -88,7 +88,7 @@ Now it's time to login to the WSL2 distribution and set it up.
     cd kubernetes
     ```
     
-    Make sure to replace `<username>` with your the GitHub username where the fork is located.
+    Make sure to replace `<username>` with your GitHub username where the fork is located.
     
 6.  Finally, we install `etcd`.
     

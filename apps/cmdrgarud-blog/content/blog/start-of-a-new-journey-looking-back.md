@@ -18,7 +18,7 @@ imageCredit:
 imageAlt: ""
 ---
 
-There always comes a point in someone's life when you sit back and reflect at your past, your actions and weigh them against the consequences. It has been over a year since I got my Pilots Federation license. I started solo like many of us. Eyes bright with starlight and with hopes of wonderous adventures in this vast space.
+There always comes a point in someone's life when you sit back and reflect at your past, your actions and weigh them against the consequences. It has been over a year since I got my Pilots Federation licence. I started solo like many of us. Eyes bright with starlight and with hopes of wonderous adventures in this vast space.
 
 I always knew that I would never be one of those tough commanders out there. I was good at analytical and logical thinking but never so good at firing weapons. And needless to say, space is Dangerous. Looking back, I wonder if it would have been better if I had taken up the dedicated combat training classes.
 
@@ -28,6 +28,6 @@ Fun or not, I realised that a Sidewinder just wouldn't cut it. I wanted to explo
 
 > Hey Commander, Knights of Karma would welcome someone like you in our ranks. We provide wings to the wingless and support new Commanders in their endeavours, we could help you and in turn hope you would help others in the group less experienced.
 
-Now, I never fit into groups and circles. Reason why I decided to make a solo career but something in him struck a chord with me. Maybe it's the way he carried himself or the words he spoke but I agreed.
+Now, I never fit into groups and circles. Reason why I decided to make a solo career but something in him struck a chord with me. Maybe it's the way he carried himself or the words he spoke, but I agreed.
 
 Looking back, I wonder what would have happened if I had declined the offer.

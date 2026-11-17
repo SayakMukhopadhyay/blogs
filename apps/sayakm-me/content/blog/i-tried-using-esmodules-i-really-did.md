@@ -25,15 +25,15 @@ imageCredit:
 
 I am an early adopter of technology, as long I don't have to pay and what better way to do that than using the latest and the greatest of the frameworks or tools while developing. This is my experience of trying to use ES Modules in my TypeScript project and my thoughts on it.
 
-I am working on a library to scaffold discord bots, (I maintain a couple of them and a scaffold would decrease a lot of the redundant work) and I use TypeScript for that. Now, I started my project using [tsdx](https://tsdx.io/) but I soon [found out](https://github.com/jaredpalmer/tsdx/issues/1065) that it was not maintained nowadays. So, instead of using a fork, I decided to roll out my own Typescript starter to use it myself and for the community. Enter [ts-boot](https://github.com/SayakMukhopadhyay/ts-boot) which is still a WIP (contributions welcome).
+I am working on a library to scaffold discord bots, (I maintain a couple of them and a scaffold would decrease a lot of the redundant work) and I use TypeScript for that. Now, I started my project using [tsdx](https://tsdx.io/), but I soon [found out](https://github.com/jaredpalmer/tsdx/issues/1065) that it was not maintained nowadays. So, instead of using a fork, I decided to roll out my own TypeScript starter to use it myself and for the community. Enter [ts-boot](https://github.com/SayakMukhopadhyay/ts-boot) which is still a WIP (contributions welcome).
 
-Since I had a clean slate in front of me, I was thinking of using the latest standards and what could be more latest than using ES Modules instead of CommonJS. TypeScript with ES2020 targeting Node 14+ and ES Modules would be bleeding edge and a dream to develop right?
+Since I had a clean slate in front of me, I was thinking of using the latest standards and what could be even more latest than using ES Modules instead of CommonJS. TypeScript with ES2020 targeting Node 14+ and ES Modules would be bleeding edge and a dream to develop right?
 
 Wrong!
 
-Now before the internet people starts judging me I should state that this is not my first rodeo in TypeScript. I have a love-hate relationship with TypeScript. I keep coming back to Typescript only to get frustrated again. I love typed languages yet the disjoint way that most libraries have their code and typings separated (via [DefinitelyTyped](https://github.com/DefinitelyTyped/DefinitelyTyped)) makes things more cumbersome that it needs to be. Quite a few times I have faced the issue wherein the `@types` package has not been updated for a package that has been. This causes friction that I could have avoided if I just stuck with JavaScript. But those sweet sweet types brought me back again and again.
+Now before the internet people starts judging me I should state that this is not my first rodeo in TypeScript. I have a love-hate relationship with TypeScript. I keep coming back to TypeScript only to get frustrated again. I love typed languages yet the disjoint way that most libraries have their code and typings separated (via [DefinitelyTyped](https://github.com/DefinitelyTyped/DefinitelyTyped)) makes things more cumbersome that it needs to be. Quite a few times I have faced the issue wherein the `@types` package has not been updated for a package that has been. This causes friction that I could have avoided if I just stuck with JavaScript. But those sweet sweet types brought me back again and again.
 
-Now don't get me wrong. I hardly face any issues nowadays. Many large packages provide their own types which makes things much smoother and for those that still have broken types, I can use `any` casting to force things to work. Now you might ask, why I don't contribute by fixing the types. I do. But working with the DefinitelyTyped monorepo with its bazillion files is not exactly a great experience. I can do a bare clone in git but still, its not exactly a great experience.
+Now don't get me wrong. I hardly face any issues nowadays. Many large packages provide their own types which makes things much smoother and for those that still have broken types, I can use `any` casting to force things to work. Now you might ask why I don't contribute by fixing the types. I do. But working with the DefinitelyTyped monorepo with its bazillion files is not exactly a great experience. I can do a bare clone in git but still, it's not exactly a great experience.
 
 So, knowing all these pains, I still decided to not only use TypeScript but also use ES Modules in my latest project. This is what my `package.json` and `tsconfig.json` looks like:
 
@@ -167,7 +167,7 @@ const { render } = mustache;
 
 src/commands.ts
 
-Moreover, during importing another module, one needs to use the `.js` extension. For eg.
+Moreover, during importing another module, one needs to use the `.js` extension. For e.g.
 
 ```typescript
 import { Commands } from './commands.js';
@@ -188,7 +188,7 @@ module.exports = {
 
 jest.config.js
 
-Now I don't know if I missed something or was messing something up on my part but I had already spent around 2 days working on scaffolding the library which would scaffold TypesScript project so that I could scaffold my project which scaffolds a Discord project. I threw my arms in the air, changed the config to use CommonJS and started writing this blog. Maybe I will have an easier time in a year or so.
+Now I don't know if I missed something or was messing something up on my part, but I had already spent around 2 days working on scaffolding the library which would scaffold TypeScript project so that I could scaffold my project which scaffolds a Discord project. I threw my arms in the air, changed the config to use CommonJS and started writing this blog. Maybe I will have an easier time in a year or so.
 
 Look forward to more posts from me regarding my experiences in working with my projects.
 

@@ -24,4 +24,4 @@ I realised that we had bad security ratings in some of our backwater systems. So
 
 But then I realised that it was over a year since I had last visited Solitude. It was time for an inspection visit to see if everything was working fine for the Knights of Colonial Karma faction.
 
-Thus I have decided to leave for Solitude sometime this week. I have passed over the reigns to host the weekly sec ops and will be out of the bubble for at least a couple of months. Hopefully I will make my Exploration Elite rank in this trip.
+Thus, I have decided to leave for Solitude sometime this week. I have passed over the reigns to host the weekly sec ops and will be out of the bubble for at least a couple of months. Hopefully I will make my Exploration Elite rank in this trip.

@@ -35,17 +35,17 @@ PC setup
 
 ![A person working on a laptop at a desk.](/images/pages/uses/christin-hume-mfB1B1s4sMc-unsplash.jpg)
 
-*Photo by [Christin Hume](https://unsplash.com/@christinhumephoto) on [Unsplash — view original](https://unsplash.com/photos/person-using-laptop-computer-Hcfwew744z4) ([license](https://unsplash.com/license)).*
+*Photo by [Christin Hume](https://unsplash.com/@christinhumephoto) on [Unsplash — view original](https://unsplash.com/photos/person-using-laptop-computer-Hcfwew744z4) ([licence](https://unsplash.com/license)).*
 
 ## Work
 
 Tools and applications I use for work
 
 -   [Windows 11](https://www.microsoft.com/en-in/windows/) - Windows is where I started and where I am. It's my daily driver and I feel at home with it even though I am an insider and use the Beta build...
--   [Ubuntu WSL](https://ubuntu.com/desktop/wsl) - ...but I am equally comfortable on Linux, especially Debian based systems. Ubuntu is my go to distro and I use it regularly via [WSL](https://learn.microsoft.com/en-us/windows/wsl/).
--   [Firefox](https://www.mozilla.org/en-US/firefox/) - I have been using Firefox since the day I started using a PC. I don't remember why I started using Firefox but I definitely can't do without it.
+-   [Ubuntu WSL](https://ubuntu.com/desktop/wsl) - ...but I am equally comfortable on Linux, especially Debian based systems. Ubuntu is my go-to distro and I use it regularly via [WSL](https://learn.microsoft.com/en-us/windows/wsl/).
+-   [Firefox](https://www.mozilla.org/en-US/firefox/) - I have been using Firefox since the day I started using a PC. I don't remember why I started using Firefox, but I definitely can't do without it.
 -   [Edge](https://www.microsoft.com/en-us/edge/) - Edge is my choice of Chromium based browser and its workspaces and the separation of personal and work accounts are the main reasons why I _sometimes_ prefer it over Firefox.
 -   [Microsoft 365](https://www.office.com/) - For all the businessy things. Ngl, I hardly have any need for them.
--   [Jetbrains](https://www.jetbrains.com/) - Arguably the best suite of software out there. The Jetbrains suite of IDEs is what I primarily use for my day to day work and I can't be thankful enough that it exists.
--   [Visual Studio](https://visualstudio.microsoft.com/) - For those pesky legacy reasons when Jetbrains Rider doesn't work.
--   [Visual Studio Code](https://code.visualstudio.com/) - My text editor of choice. Also great when I need to make minor edits to source code for which I don't want to spend 10 seconds opening up a Jetbrains IDE. Also pretty useful for debugging bash scripts since Jetbrains IDEs doesn't allow setting breakpoints to `.sh` files.
+-   [JetBrains](https://www.jetbrains.com/) - Arguably the best suite of software out there. The JetBrains suite of IDEs is what I primarily use for my day-to-day work and I can't be thankful enough that it exists.
+-   [Visual Studio](https://visualstudio.microsoft.com/) - For those pesky legacy reasons when JetBrains Rider doesn't work.
+-   [Visual Studio Code](https://code.visualstudio.com/) - My text editor of choice. Also, great when I need to make minor edits to source code for which I don't want to spend 10 seconds opening up a JetBrains IDE. Also pretty useful for debugging bash scripts since JetBrains IDEs doesn't allow setting breakpoints to `.sh` files.

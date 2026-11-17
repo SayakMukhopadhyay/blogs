@@ -19,7 +19,7 @@ imageCredit:
 imageAlt: ""
 ---
 
-Another year gone. A rather uneventful year, which is not a bad thing of course. This year, I started being more of a diplomat. Diplomacy has its fun moments and its dull moments but I have started to enjoy the company of other CMDRs instead of being a lone explorer.
+Another year gone. A rather uneventful year, which is not a bad thing of course. This year, I started being more of a diplomat. Diplomacy has its fun moments and its dull moments, but I have started to enjoy the company of other CMDRs instead of being a lone explorer.
 
 So, to celebrate the company of other CMDRs in Knights of Karma, we decided that we should have a celebratory event on our anniversary. And what better way than to duke it out in Eagles in a last man standing event. And so we had the 1st Knights of Karma Battle Royal at Qa'wakana on the 9th of June.
 

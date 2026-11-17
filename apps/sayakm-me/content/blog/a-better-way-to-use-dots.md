@@ -50,7 +50,7 @@ Of course, this needs some context. If I say "go check that thing" when there ar
 
 For a task like that, I could give an instruction along these lines (this is an example, not a word-for-word transcript):
 
-> In the existing route cleanup task, ask Codex to focus on the PUT validation issue. GET does not seem to have the same problem, so leave it alone unless there is a related reason to change it. Check what changed and whether anything needs my input. Leave the changes for me to review before committing.
+> In the existing route clean-up task, ask Codex to focus on the PUT validation issue. GET does not seem to have the same problem, so leave it alone unless there is a related reason to change it. Check what changed and whether anything needs my input. Leave the changes for me to review before committing.
 
 That gives it a task to follow, a distinction to preserve and something useful to report back. I don't need every line of the coding conversation repeated to me, but I do need to know what changed and what was checked.
 
@@ -60,7 +60,7 @@ And yes, I still need to review the work. A report that an edit is finished give
 
 ## It does not have to be about code
 
-This post itself started in a conversation with my Dot. I was scrolling through X after asking my Dot to make some changes when I came across the same complaint for the umpteenth time, that Dots are useless for coding. I asked the Dot what it thought about me writing a blog post on that and then I asked it to scaffold the markdown file and find an image on unsplash that would work as a hero image. It created a new thread to work on that and I started drafting the post. When it was ready, I asked it to copy the existing draft into the scaffold and it did that before I resumed writing.
+This post itself started in a conversation with my Dot. I was scrolling through X after asking my Dot to make some changes when I came across the same complaint for the umpteenth time, that Dots are useless for coding. I asked the Dot what it thought about me writing a blog post on that, and then I asked it to scaffold the Markdown file and find an image on unsplash that would work as a hero image. It created a new thread to work on that and I started drafting the post. When it was ready, I asked it to copy the existing draft into the scaffold, and it did that before I resumed writing.
 
 It is the same idea as the coding tasks. I can bring something up, have the work continue in an appropriate place and come back to it when I need to. The thing being worked on happens to be a blog post this time.
 

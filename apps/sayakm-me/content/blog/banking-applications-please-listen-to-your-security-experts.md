@@ -22,7 +22,7 @@ imageCredit:
   licenseUrl: https://unsplash.com/license
 ---
 
-Honestly, I have had it with Banking applications and their God awful "security" measures. Its almost as if they _want_ malicious actors to get access to their customer's accounts. And its not just any one bank in particular, I have seen the same thing over and over again with multiple ones, at least those in India. I can't comment on other international banks but I have a hunch they would be pretty much the same.
+Honestly, I have had it with Banking applications and their God awful "security" measures. Its almost as if they _want_ malicious actors to get access to their customer's accounts. And it's not just any one bank in particular, I have seen the same thing over and over again with multiple ones, at least those in India. I can't comment on other international banks, but I have a hunch they would be pretty much the same.
 
 Now, where should I start. How about something that not only banks but even big name tech companies are guilty of.
 
@@ -31,10 +31,10 @@ Now, where should I start. How about something that not only banks but even big 
 Microsoft [released](https://docs.microsoft.com/en-gb/archive/blogs/secguide/security-baseline-final-for-windows-10-v1903-and-windows-server-v1903) a lengthy explainer on why password expiration is a bad practice (scroll down a bit in the link). In short:
 
 1.  When humans are forced to change their passwords, too often they’ll make a small and predictable alteration to their existing passwords, and/or forget their new passwords.
-2.  Periodic password expiration is a defense _only_ against the probability that a password (or hash) will be stolen during its validity interval and will be used by an unauthorized entity. If a password is never stolen, there’s no need to expire it. And if you have evidence that a password has been stolen, you would presumably act immediately rather than wait for expiration to fix the problem.
-3.  What should the recommended expiration period be? If an organization has successfully implemented banned-password lists, multi-factor authentication, detection of password-guessing attacks, and detection of anomalous logon attempts, do they need _any_ periodic password expiration? And if they haven’t implemented modern mitigations, how much protection will they _really_ gain from password expiration?
+2.  Periodic password expiration is a defence _only_ against the probability that a password (or hash) will be stolen during its validity interval and will be used by an unauthorised entity. If a password is never stolen, there’s no need to expire it. And if you have evidence that a password has been stolen, you would presumably act immediately rather than wait for expiration to fix the problem.
+3.  What should the recommended expiration period be? If an organisation has successfully implemented banned-password lists, multifactor authentication, detection of password-guessing attacks, and detection of anomalous logon attempts, do they need _any_ periodic password expiration? And if they haven’t implemented modern mitigations, how much protection will they _really_ gain from password expiration?
 
-The above points are directly copies from the linked article. I suggest everyone to have a read through that. Password expiry is an archaic practice that I have no idea why anyone came up with. It gives a false sense of security to the organizations and causes unnecessary friction to the end users. Just STOP.
+The above points are directly copies from the linked article. I suggest everyone to have a read through that. Password expiry is an archaic practice that I have no idea why anyone came up with. It gives a false sense of security to the organisations and causes unnecessary friction to the end users. Just STOP.
 
 > Embedded media: [view on Tenor](https://tenor.com/view/its-time-to-stop-stop-clock-time-gif-5001372).
 
@@ -44,7 +44,7 @@ The above points are directly copies from the linked article. I suggest everyone
 
 **Banking Portal:** NOOO! You can't go around pasting text into the password field. What if, what if a _hacker_ ummm does something. Yeah, like uh, copy your password from this field, yeahh, that's it!
 
-**Me:** But I have already copied it onto my clipboard. If someone is sniffing my clipboard, then its already gone and its my fault for not protecting my system. Moreover, why disable pastes? What will a "hacker" do by pasting on behalf of me?
+**Me:** But I have already copied it onto my clipboard. If someone is sniffing my clipboard, then its already gone, and it's my fault for not protecting my system. Moreover, why disable pastes? What will a "hacker" do by pasting on behalf of me?
 
 **Banking Portal:** Rrreeeeee...
 
@@ -56,13 +56,13 @@ When this one is looked in conjunction with the others, it makes the whole thing
 
 ## Frequent session expiration
 
-Ok, so this one is not the fault of the banks. And it might be a bit controlversial one too. This is because the above is because of a [certain requirement](https://www.pcisecuritystandards.org/document_library?category=pcidss&document=pci_dss) of PCI DSS (Payment Card Industry Data Security Standard). Reqquirement 8.1.8 states that:
+OK, so this one is not the fault of the banks. And it might be a bit controversial one too. This is because the above is because of a [certain requirement](https://www.pcisecuritystandards.org/document_library?category=pcidss&document=pci_dss) of PCI DSS (Payment Card Industry Data Security Standard). Reqquirement 8.1.8 states that:
 
 > If a session has been idle for more than 15 minutes, require the user to re-authenticate to re-activate the terminal or session.
 
 Now, I get, I get. The intention of this requirement is to ensure that someone else isn't able to access the account from the same system when the user walks away. It even mentioned in the above doc:
 
-> When users walk away from an open machine with access to critical system components or cardholder data, that machine may be used by others in the user’s absence, resulting in unauthorized account access and/or misuse.
+> When users walk away from an open machine with access to critical system components or cardholder data, that machine may be used by others in the user’s absence, resulting in unauthorised account access and/or misuse.
 
 Isn't there a discrepancy between the intention and the implementation. The intention is surely when the user "walks away" or isn't in front of the system. So, why does the session still time out when I am looking at my bank balance and dwelling in my pain. Should switching to a different tab be considered "walking away"? Should banks start monitoring users via a webcam to see if the user is "walking away"? In my opinion, this is a poorly worded and an even poorly implemented requirement. Cause the only way to keep the session running would be click something (which I guess sends a request to the backend which refreshes the stay alive lifetime) or click on the annoying popup which asks me if I am there 1 minute before the session expires. Here is a better (allegedly in my head) idea that I cooked up in a couple of seconds. How about sending a stay alive pulse on mouse movement. That won't solve my staring into my transactions while I reconsider my life choices but should provide a much better experience to most other users. All in all, this needs better implementation and I wish OS developers and web developers came together to find a better way to implement this.
 

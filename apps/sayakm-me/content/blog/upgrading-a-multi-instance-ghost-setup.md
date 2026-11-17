@@ -22,7 +22,7 @@ imageCredit:
   licenseUrl: https://unsplash.com/license
 ---
 
-I run a couple of blogs using Ghost and running on a Digital Ocean droplet and today I had to go through the arduous task of upgrading it. I am not exaggerating when I say arduous as it was anything but trivial. Initially, I started by upgrading the Ghost instances in place but soon I realised that it was going to be more of a pain than I wanted. You see, I had set up my blog more than 5 years back using the formerly 1-click installation of Ghost (now called marketplace image installation) and in my infinite wisdom neglected to upgrade the installation. And thus I found that it was still running on Ubuntu 18.04 and Node 14. So, I decided that instead of spending hours trying to upgrade from the latest v4 to v5 of Ghost and potentially ruining the installation and crying in a corner in misery, I could just spin up a droplet, install Ghost afresh, and restore a backup. A genius idea I must say!
+I run a couple of blogs using Ghost and running on a DigitalOcean droplet, and today I had to go through the arduous task of upgrading it. I am not exaggerating when I say arduous as it was anything but trivial. Initially, I started by upgrading the Ghost instances in place, but soon I realised that it was going to be more of a pain than I wanted. You see, I had set up my blog more than 5 years back using the formerly 1-click installation of Ghost (now called marketplace image installation) and in my infinite wisdom neglected to upgrade the installation. And thus I found that it was still running on Ubuntu 18.04 and Node 14. So, I decided that instead of spending hours trying to upgrade from the latest v4 to v5 of Ghost and potentially ruining the installation and crying in a corner in misery, I could just spin up a droplet, install Ghost afresh, and restore a backup. A genius idea I must say!
 
 But first some system information:
 
@@ -40,11 +40,11 @@ Destination system:
 
 :::note[Notice]
 
-I have noticed that I could not start a Ghost instance with 1GB RAM. My experience tells me that I should be able to run 2 blogs with 1GB RAM but I think that initialisation is a resource intensive process and needs a burst of memory. So, I created a droplet of 1GB RAM and scaled it to 2GB without scaling storage, so that once I completed the migration, I can scale it back down to 1GB.
+I have noticed that I could not start a Ghost instance with 1GB RAM. My experience tells me that I should be able to run 2 blogs with 1GB RAM, but I think that initialisation is a resource intensive process and needs a burst of memory. So, I created a droplet of 1GB RAM and scaled it to 2GB without scaling storage, so that once I completed the migration, I can scale it back down to 1GB.
 
 :::
 
-I expected things to be an easy affair but soon I was proved wrong when I realised that the Digital Ocean marketplace image itself doesn't support multi instance Ghost installations.
+I expected things to be an easy affair, but soon I was proved wrong when I realised that the DigitalOcean marketplace image itself doesn't support multi instance Ghost installations.
 
 After spending over 24 hours researching and bringing up and destroying droplets over and over again to get the results I wanted, I finally found out the perfect steps to create a multi instance setup when starting from a marketplace image and how to migrate an existing setup to the new one. Hopefully, this will save some time for someone.
 
@@ -78,14 +78,14 @@ Perform the following steps in the source droplet.
     
     This will generate a `.zip` file for each backed up directory.
 4.  Download the backups to a local system. We will need them shortly.
-5.  Turn off the droplet from the Digital Ocean control panel or run the following in the terminal to shut down the droplet
+5.  Turn off the droplet from the DigitalOcean control panel or run the following in the terminal to shut down the droplet
     
     ```sh
     poweroff
     ```
     
-6.  Take a snapshot of the droplet from Digital Ocean. Taking a snapshot means that in case something horrible happens, we can create a fresh droplet from the snapshot.
-7.  Turn on the droplet from the Digital Ocean control panel once the snapshot is done.
+6.  Take a snapshot of the droplet from DigitalOcean. Taking a snapshot means that in case something horrible happens, we can create a fresh droplet from the snapshot.
+7.  Turn on the droplet from the DigitalOcean control panel once the snapshot is done.
 
 :::warning[Warning]
 
@@ -162,13 +162,13 @@ However, it is helpful to have access to the source blogs even after the destina
     ```
     
 
-## Setup the destination blog
+## Set up the destination blog
 
-Now, it's time to setup the destination droplet and blogs.
+Now, it's time to set up the destination droplet and blogs.
 
-1.  Create the destination droplet in Digital Ocean with the Ghost Marketplace image.
+1.  Create the destination droplet in DigitalOcean with the Ghost Marketplace image.
 2.  Once the droplet gets created, update the IP of the existing blog domains to the IPs of the new droplet.
-3.  Now access the droplet using SSH. The Ghost CLI will start initialising the droplet with the default Ghost installation. We don't want this installation but we do want some of the bootstrapping it does. So, we will provide our options carefully.
+3.  Now access the droplet using SSH. The Ghost CLI will start initialising the droplet with the default Ghost installation. We don't want this installation, but we do want some of the bootstrapping it does. So, we will provide our options carefully.
 4.  The configuration will pause to ask for the blog URL and SSL certificate email. Provide a generic URL that is not controlled as we don't need an SSL certificate to be generated. Here's what the output will look like. Of course, the SSL step will fail. That's expected and fine.
     
     ```sh
@@ -312,9 +312,9 @@ Next, we will need to create directories for each of our blogs. The following st
     chmod 775 /var/www/sayak
     ```
     
-4.  Before we install Ghost, we will need to ensure that the database it needs is already present. The Ghost startup creates a database called `ghost_production` for the pre-created instance. For new instances, this is not automatically created but we will use that database as a template for our new database. We will need to login to MySQL as the root user and for that, we need that password.
+4.  Before we install Ghost, we will need to ensure that the database it needs is already present. The Ghost startup creates a database called `ghost_production` for the pre-created instance. For new instances, this is not automatically created, but we will use that database as a template for our new database. We will need to log in to MySQL as the root user and for that, we need that password.
     
-    Thankfully, it's already present in the file `/root/.digitialocean_password`. Once we get the password from the file, we will login to MySQL as the `root` user.
+    Thankfully, it's already present in the file `/root/.digitialocean_password`. Once we get the password from the file, we will log in to MySQL as the `root` user.
     
     ```sh
     cat /root/.digitialocean_password
@@ -511,10 +511,10 @@ And with that, the destination Ghost blog is up and running. Now to follow the a
 
 ## Importing from backup
 
-Now wait! We have the destination blog running but we are yet to transfer the data. That's a simpler part and is already documented by the folks at Ghost but for the sake of completeness, I will reiterate them.
+Now wait! We have the destination blog running, but we are yet to transfer the data. That's a simpler part and is already documented by the folks at Ghost but for the sake of completeness, I will reiterate them.
 
 1.  Copy the backups present in the local system to a location in the destination droplet.
-2.  Ensure you are in the Ghost installation directory, for eg. `/var/www/sayak`. If not, head to it using
+2.  Ensure you are in the Ghost installation directory, for e.g. `/var/www/sayak`. If not, head to it using
     
     ```sh
     cd /var/www/sayak
@@ -562,14 +562,14 @@ Now wait! We have the destination blog running but we are yet to transfer the da
 
 ## Updating profile images
 
-This step should not be needed but looks like for some reason, the admin profile image and the cover image aren't getting restored. The trivial way to fix it is to upload the images again in the web admin portal but I am nitpicky and don't want to re-upload images already present in the server. And yes, I checked, the files are there but the database entries are empty. So, we are going to fix that!
+This step should not be needed but looks like for some reason, the admin profile image and the cover image aren't getting restored. The trivial way to fix it is to upload the images again in the web admin portal, but I am nitpicky and don't want to re-upload images already present in the server. And yes, I checked, the files are there but the database entries are empty. So, we are going to fix that!
 
-For this, we need a few info.
+For this, we need to know a few things.
 
 1.  The MySQL ghost username. We have been using `ghost-69` so that's what it will be.
 2.  The Password for the above username. We have used `thepassword` as an example.
 3.  The MySQL hostname. It's `127.0.0.1` as noted earlier.
-4.  In the `json` file present in `/var/www/sayak/content/data`, need to get the values of `profile_image` and `cover_image` from `db.data.users` key. The values should start with `https://sayakm.me/content/images`. Either or both can even be `null`. If both are `null` then the following steps don't need to be followed and you are done!
+4.  In the `json` file present in `/var/www/sayak/content/data`, need to get the values of `profile_image` and `cover_image` from `db.data.users` key. The values should start with `https://sayakm.me/content/images`. Either or both can even be `null`. If both are `null` then the following steps don't need to be followed, and you are done!
 
 Once we have them, we can go ahead with updating the database.
 
@@ -609,7 +609,7 @@ Once we have them, we can go ahead with updating the database.
     UPDATE users SET profile_image = 'value-from-the-profile_image-key', cover_image = 'value-from-the-cover_image-key' WHERE id=1;
     ```
     
-    If one of `profile_image` or `cover_image` in the `JSON` file is `null`, don't include that in the above SQL. For eg. if `profile_image` is not `null` but `cover_image` is `null` in the `JSON` file, the SQL command should instead be
+    If one of `profile_image` or `cover_image` in the `JSON` file is `null`, don't include that in the above SQL. For e.g. if `profile_image` is not `null` but `cover_image` is `null` in the `JSON` file, the SQL command should instead be
     
     ```sql
     UPDATE users SET profile_image = 'value-from-the-profile_image-key' WHERE id=1;

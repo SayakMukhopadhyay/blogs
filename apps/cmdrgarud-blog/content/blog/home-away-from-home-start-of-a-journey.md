@@ -18,7 +18,7 @@ imageCredit:
 imageAlt: ""
 ---
 
-Everything is packed and I am all set to go.
+Everything is packed, and I am all set to go.
 
 I planned to take my time, discover a few star systems, maybe an Earth-like World but the news we received was the worst in months.
 
@@ -28,4 +28,4 @@ I left immediately. I made a check of the reinforcements that could be called. C
 
 Whoever these people are, they are probably the worst kind of group. But they have highly underestimated us. They are going to pay for their actions. In full.
 
-Currently, I am preparing my Fer-de-Lance by transferring the modules I engineered. Once ready, we are going to show that it was a really bad idea to mess with us.
+Currently, I am preparing my Fer-de-Lance by transferring the modules I engineered. Once ready, we are going to show that it was a terrible idea to mess with us.

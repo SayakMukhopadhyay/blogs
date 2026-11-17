@@ -31,12 +31,12 @@ I knew that I was poor at combat but dying 11 times in an hour was maybe crossin
 
 Then the Colonia Expansion Initiative happened.
 
-The governing body of the Colonia system, some 23 thousand light years away from the bubble formed around the space port Jaques, decided to launch the initiative to give commanders a chance to leave the chaos and bickering of the bubble systems. We put forward our name for a faction in Colonia, the Knights of Colonial Karma. We hauled Galactic Travel Guides all the way to Colonia for 3 months before winning in the month of March in year 3303.
+The governing body of the Colonia system, some 23 thousand light years away from the bubble formed around the spaceport Jaques, decided to launch the initiative to give commanders a chance to leave the chaos and bickering of the bubble systems. We put forward our name for a faction in Colonia, the Knights of Colonial Karma. We hauled Galactic Travel Guides all the way to Colonia for 3 months before winning in the month of March in year 3303.
 
-It was during this period, on the 11th of December, 3302, that I was promoted to a Grand Master by CMDR Blood Drunk, the uppermost echelon of the Knights of Karma apart from the founders themselves. That day was probably one of my happiest days that I can remember of. I was also made the the head of the Knights of Colonial Karma and I set out for our own system, Solitude.
+It was during this period, on the 11th of December 3302, that I was promoted to a Grand Master by CMDR Blood Drunk, the uppermost echelon of the Knights of Karma apart from the founders themselves. That day was probably one of my happiest days that I can remember of. I was also made the head of the Knights of Colonial Karma and I set out for our own system, Solitude.
 
 Once there, I joined the Colonia Militia Forces, one to keep the area safe and two to improve my combat prowess in a low risk environment. I didn't want to destroy my shiny Fer-de-Lance in the middle of nowhere.
 
-But our 1 year anniversary of the formation of the group was fast approaching. CMDR Blood Drunk went ahead and prepared a community goal for all to participate in order to build a mining asset for us. I had to return back to the bubble as fast as possible. The goal was a success and we were able to build the asset. It was another feather to our cap.
+But our 1-year anniversary of the formation of the group was fast approaching. CMDR Blood Drunk went ahead and prepared a community goal for all to participate in order to build a mining asset for us. I had to return back to the bubble as fast as possible. The goal was a success, and we were able to build the asset. It was another feather to our cap.
 
 Which puts me where I stand now. A nice home, great friends, lots of assets and a future to look forward to.
