@@ -224,8 +224,8 @@ dist
 .pnp.*
 
 ### Custom
-# Astro
-.astro/
+# AI Agent generated notes
+AgentNotes/
 
 # Documentation application artifacts
 .source/
