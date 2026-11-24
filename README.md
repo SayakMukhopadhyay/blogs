@@ -18,7 +18,7 @@ The private `@sayakm/blog-theme` workspace in `packages/blog-theme` owns the sha
 
 The shared Fumadocs configuration defines separate `content/blog/` and `content/pages/` collections. Each application's `source.config.ts` re-exports that configuration; its `lib/source.ts` binds app-local `.source/server` output through the shared source factory. Fumadocs compiles Markdown and MDX with the shared callout and image-caption plugins. Generated `.source/`, `.next/`, and `out/` directories are not source files.
 
-`apps/sample-blog` is a reference workspace outside the root production checks and builds. The sibling site repositories are GitHub Pages deployment endpoints; application changes belong in this monorepo.
+`apps/sample-blog` is a reference workspace outside the root production checks and builds. The sibling site repositories are legacy GitHub Pages endpoints. Keep application changes in this monorepo.
 
 ## Local development
 
@@ -140,33 +140,124 @@ When cross-posting to DEV, enable **Mark the RSS source as canonical URL by defa
 
 ## Deployment
 
-GitHub Actions builds each site for the root of its custom domain and deploys its static export without a Node.js server:
+GitHub Actions validates each site, builds an image from the same source revision, and promotes the published image tag in Landscape. Argo CD reconciles the chart changes to the cluster.
 
-| Site                 | Destination repository                                                                          | Source artifact           |
-| -------------------- | ----------------------------------------------------------------------------------------------- | ------------------------- |
-| `sayakm.me`          | [SayakMukhopadhyay/sayakm-me](https://github.com/SayakMukhopadhyay/sayakm-me)                   | `site-sayakm-me`          |
-| `cmdrgarud.blog`     | [SayakMukhopadhyay/cmdrgarud-blog](https://github.com/SayakMukhopadhyay/cmdrgarud-blog)         | `site-cmdrgarud-blog`     |
-| `garudkarmadei.blog` | [SayakMukhopadhyay/garudkarmadei-blog](https://github.com/SayakMukhopadhyay/garudkarmadei-blog) | `site-garudkarmadei-blog` |
+[pipeline.yaml](.github/workflows/pipeline.yaml) starts on pushes to `main`, pull requests targeting `main`, and manual dispatches. [detect-delivery-changes.yaml](.github/workflows/detect-delivery-changes.yaml) checks the full push range, the PR changes from its merge base, or the selected commit against its first parent for a manual run. Delivery inputs include the entire `apps/` directory, the shared blog theme, and the root build and workflow inputs. The filter excludes app and package READMEs, `AGENTS.md`, and `docs/` directories, along with root documentation and other files outside those inputs.
 
-[pipeline.yaml](.github/workflows/pipeline.yaml) owns workflow events: every pull request targeting `main`, pushes to `main` that change production build inputs, and manual runs. A manual run on another ref validates without publishing. Sample-app, documentation, licence, provenance, lint, and formatting-only changes do not trigger production deployment.
+[deliver-blogs.yaml](.github/workflows/deliver-blogs.yaml) runs formatting, lint, and TypeScript checks, then builds and validates all three static exports when delivery inputs match. Matching PRs and manual runs on other branches validate only. Matching pushes and manual runs on `main` in the Blogs source repository also publish and promote the images.
 
-The pipeline calls [ci.yaml](.github/workflows/ci.yaml) for formatting, lint, and TypeScript checks, followed by builds and static-output validation for all three sites. Each site's `out/` is built once per run. All checks and builds must succeed before [trigger-deploy-pages.yaml](.github/workflows/trigger-deploy-pages.yaml) dispatches any destination. Eligible `main` runs retain the immutable site artifacts for seven days.
+### Kubernetes delivery
 
-The `deploy-pages` repository-dispatch payload identifies the source repository, workflow run ID, commit SHA, and artifact. Each destination validates the fixed source and artifact name, downloads that exact source-run artifact, and deploys it with GitHub Pages. Destination repositories contain their deployment workflow and human-maintained metadata; no application source or generated output is committed there.
+[prepare-blogs.yaml](.github/workflows/prepare-blogs.yaml) uses [apps/Dockerfile](apps/Dockerfile) with `apps/` as the default context and the repository root as `workspace`. It builds each npm workspace into an unprivileged NGINX image that serves files on port `8080` and exposes `/healthz`.
 
-### GitHub configuration
+Before landing these workflows on `main`, configure the single `blogs` GitHub Environment.
 
-Configure a fine-grained personal access token owned by `SayakMukhopadhyay`, scoped to `SayakMukhopadhyay/blogs` and the three destination repositories. It needs **Actions: read** for cross-repository artifact downloads and **Contents: read and write** for repository-dispatch events, plus implicitly granted Metadata read access. It does not need Administration, Pages, or Workflows permission. Use an expiration date and rotate the token before expiry.
+1. Create or select `blogs` under **Settings → Environments**.
+2. Record the three `BLOGS_*_URL` values under **Settings → Secrets and variables → Actions → Variables**, then remove their repository entries.
+3. Under **Settings → Environments → blogs → Environment variables**, set the variables below. Include the trailing slash in the GitOps prefix and use the ACR login server hostname as shown. [GitHub environment variable setup](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables#creating-configuration-variables-for-an-environment)
 
-Store the token as the Actions repository secret `BLOGS_PUBLISHER_TOKEN` in all four repositories. Never include it in dispatch payloads. The destination's automatic `GITHUB_TOKEN` performs Pages configuration and deployment with its workflow-declared permissions; the personal token is used only for cross-repository dispatch and artifact access. Pull-request validation has no event path to this secret.
+| Environment variable           | Value                                                    |
+| ------------------------------ | -------------------------------------------------------- |
+| `BLOGS_CMDRGARUD_BLOG_URL`     | `https://cmdrgarud.blog`                                 |
+| `BLOGS_GARUDKARMADEI_BLOG_URL` | `https://garudkarmadei.blog`                             |
+| `BLOGS_SAYAKM_ME_URL`          | `https://sayakm.me`                                      |
+| `GITOPS_ENVIRONMENT_PREFIX`    | `hetzner-fsn1-dc4-prod/`                                 |
+| `AZURE_CLIENT_ID`              | Client ID of the personal user-assigned managed identity |
+| `AZURE_TENANT_ID`              | Microsoft Entra tenant ID of that identity               |
+| `AZURE_SUBSCRIPTION_ID`        | Subscription ID of the personal registry                 |
+| `AZURE_ACR_LOGIN_SERVER`       | `sayakm-gzgnczeparachshy.azurecr.io`                     |
 
-In each destination repository, select **GitHub Actions** as the Pages publishing source and configure the exact custom domain from the table. There is no repository-name base path. With Actions publishing, the custom domain lives in Pages settings and does not require a committed `CNAME` file.
+The publish and deploy jobs use `vars[matrix.url-variable]` for their GitHub deployment links. Publishing also uses that value for the image's OCI URL label. GitHub creates a deployment record for each publish and GitOps job.
 
-### Deployment recovery
+The three private images are tagged `sayakm-gzgnczeparachshy.azurecr.io/blogs/<app>:build-<source-sha>`. As in Andromeda Docs, the shared `azure-acr-token` action signs in to Azure with GitHub OIDC and supplies a short-lived ACR login to `image-build-push`. Once all three images are published, [deploy.yaml](.github/workflows/deploy.yaml) promotes their common tag by updating `staticSites.image.tag` one site at a time in `blogs/envs/hetzner-fsn1-dc4-prod/<app>/values.yaml`.
 
-Production source runs serialize without cancellation, and each destination serializes its own deployments. A destination failure can leave a partial release across the three sites; its previous Pages release remains active.
+To build and run an image locally, use the same contexts and set `BLOG_APP` to the app directory name.
 
-To retry a failed destination within artifact retention, manually run its deployment workflow with the successful source run's required `source_run_id`. After the seven-day artifacts expire, rerun source publishing on `main` to generate new artifacts and dispatch all three destinations. A failed source build dispatches no destination.
+```sh
+docker buildx build --build-context workspace=. --build-arg BLOG_APP=sayakm-me --load --tag blogs/sayakm-me:local apps
+docker run --rm --read-only --tmpfs /tmp:rw,mode=1777 --publish 127.0.0.1:8080:8080 blogs/sayakm-me:local
+```
+
+### Private registry setup
+
+Use a personal Azure Container Registry with anonymous pulls disabled. The GitHub-hosted runner and the Kubernetes nodes both need network access to its registry endpoints. All three blog hostnames serve anonymous requests.
+
+1. Confirm that the personal ACR's **Overview → Login server** matches `sayakm-gzgnczeparachshy.azurecr.io`. The three Landscape wrappers use this hostname with their `blogs/<app>` paths.
+2. In Azure **Managed Identities**, create a dedicated user-assigned managed identity in the personal subscription. On the identity, open **Settings → Federated credentials → Add Credential**. The **GitHub Actions deploying Azure resources** scenario uses owner `SayakMukhopadhyay`, repository `blogs`, entity type **Environment**, and environment `blogs`. Confirm issuer `https://token.actions.githubusercontent.com`, audience `api://AzureADTokenExchange`, and the exact subject below. Limit the GitHub `blogs` environment's deployment branches to `main`. [Microsoft managed identity federation setup](https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation-create-trust-user-assigned-managed-identity#configure-a-federated-identity-credential-on-a-user-assigned-managed-identity) · [GitHub OIDC subjects](https://docs.github.com/en/actions/reference/security/oidc#example-subject-claims)
+
+   | GitHub subject format | Azure federated credential subject                                    |
+   | --------------------- | --------------------------------------------------------------------- |
+   | Immutable default     | `repo:SayakMukhopadhyay@<owner-id>/blogs@<repo-id>:environment:blogs` |
+   | Name-based default    | `repo:SayakMukhopadhyay/blogs:environment:blogs`                      |
+
+   Confirm the repository's subject format before creating the credential. Repositories created after July 15, 2026 use the immutable default. If the GitHub preset supplies a different subject, use **Other issuer** to enter the exact subject for the `blogs` job. The following read-only checks show the repository creation date, IDs, and OIDC subject settings. [GitHub immutable OIDC subjects](https://docs.github.com/en/actions/reference/security/oidc#immutable-subject-claims) · [GitHub OIDC API](https://docs.github.com/en/rest/actions/oidc#get-the-customization-template-for-an-oidc-subject-claim-for-a-repository)
+
+   ```sh
+   gh api repos/SayakMukhopadhyay/blogs --jq '{created_at, owner_id: .owner.id, repo_id: .id}'
+   gh api -H 'X-GitHub-Api-Version: 2026-03-10' repos/SayakMukhopadhyay/blogs/actions/oidc/customization/sub
+   ```
+
+3. Check the registry's permission mode under **Properties**. In the ACR resource's **Access control (IAM)**, assign the publisher role to the new managed identity.
+
+   | ACR permission mode                         | Publisher role                                                                                                                                        |
+   | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | RBAC Registry Permissions                   | `AcrPush` at registry scope                                                                                                                           |
+   | RBAC Registry + ABAC Repository Permissions | `Container Registry Repository Writer` with a repository-name condition for `blogs/cmdrgarud-blog`, `blogs/garudkarmadei-blog`, and `blogs/sayakm-me` |
+
+   These roles let the publisher push and inspect images by repository name. [Microsoft ACR role definitions](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-rbac-built-in-roles-directory-reference) · [Microsoft ABAC repository role assignment](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-rbac-abac-repository-permissions)
+
+4. For cluster pulls, use the separate personal user-assigned managed identity `cluster-container-retriever`. Assign it `Container Registry Repository Reader` at the `sayakm` registry scope with no ABAC condition, as in the Greybody setup. [Microsoft ACR role definitions](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-rbac-built-in-roles-directory-reference#container-registry-repository-reader)
+5. On the pull identity, configure one federated credential per namespace. Each uses issuer `https://oidc.sayakm.me`, audience `api://AzureADTokenExchange`, and its exact subject below. The service account annotations in the Landscape wrappers must match the pull identity's Client ID and Tenant ID. [Microsoft managed identity federation setup](https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation-create-trust-user-assigned-managed-identity#configure-a-federated-identity-credential-on-a-user-assigned-managed-identity)
+
+   ```text
+   system:serviceaccount:blogs-cmdrgarud-blog:cluster-container-retriever
+   system:serviceaccount:blogs-garudkarmadei-blog:cluster-container-retriever
+   system:serviceaccount:blogs-sayakm-me:cluster-container-retriever
+   ```
+
+The External Secrets `ACRAccessToken` generator uses the namespaced service accounts to generate and refresh `personal-acr-token` in the three blog namespaces. Each Deployment references that `kubernetes.io/dockerconfigjson` Secret through `imagePullSecrets`. [External Secrets ACR generator](https://external-secrets.io/v2.12.0/api/generator/acr/)
+
+### Complete the cutover
+
+1. Complete [private registry setup](#private-registry-setup) and configure the `blogs` variables under [Kubernetes delivery](#kubernetes-delivery). Set the GitOps App's `GITOPS_APP_CLIENT_ID` variable and `GITOPS_APP_PRIVATE_KEY` secret in the Blogs repository. The App needs Contents write access and permission to update `main` in `SayakMukhopadhyay/k8s-landscape-charts`. Review and land the three chart wrappers with the verified personal ACR hostname and the Traefik origin grants. Reconcile the production External Secrets release before activating the Blogs ApplicationSet.
+2. Confirm the Cloudflare account, KFlared provider and accepted zones, edge certificates, and any aliases or redirect rules for each domain. The current personal provider covers `sayakm.me`. Confirm or configure provider coverage for both `.blog` zones before creating their bindings. KFlared checks the zone allowlist even with DNS automation disabled, and each binding's provider reference is immutable. Record the existing DNS targets and proxy settings, and confirm the production hostnames allow anonymous requests without Cloudflare Access login.
+3. Land the Blogs workflow on `main` after the chart wrappers are in place. Confirm the personal ACR contains all three `blogs/<app>:build-<source-sha>` images and that all three Landscape wrappers pin that tag. Check each image's OCI URL label and each GitHub deployment link against its site URL.
+4. Land `product/blogs.yaml` in `k8s-landscape-appsets` once all three wrapper tags are valid. Its merge starts Argo CD reconciliation. In each `blogs-<app>` namespace, wait for `ExternalSecret/personal-acr-token` to be Ready and confirm the generated Secret's type is `kubernetes.io/dockerconfigjson`. Verify each Deployment rollout completes and its Pod events show a successful node pull of the new tag. Check that the Services are healthy and the HTTPRoutes report `Accepted` and `ResolvedRefs`. Forward Traefik's ClusterIP in one terminal.
+
+   ```sh
+   kubectl -n traefik port-forward service/traefik-cloudflare 18080:80
+   ```
+
+   In another terminal, verify the correct anonymous response for each canonical hostname. Check `/healthz`, an article and its assets, RSS, search, and a missing route as well.
+
+   ```sh
+   for host in sayakm.me cmdrgarud.blog garudkarmadei.blog; do
+     curl --fail --silent --show-error -H "Host: $host" http://127.0.0.1:18080/
+   done
+   ```
+
+5. Set each wrapper's verified `cloudflareTunnel.providerName` and enable its `cloudflareTunnel`. Wait for all three bindings to become ready before switching public DNS. KFlared DNS automation remains disabled. Get the tunnel ID for each hostname.
+
+   ```sh
+   for app in sayakm-me cmdrgarud-blog garudkarmadei-blog; do
+     kubectl -n "blogs-$app" wait --for=condition=Ready "cloudflaretunnelbinding/$app" --timeout=180s
+     kubectl -n "blogs-$app" get "cloudflaretunnelbinding/$app" -o jsonpath='{.status.tunnelID}'
+     printf '\n'
+   done
+   ```
+
+6. Replace the three Pages origin records with proxied CNAMEs to their respective `<tunnelID>.cfargotunnel.com` targets. Preserve the verified behavior of any aliases and unrelated records. From a clean client, verify trusted HTTPS without a login redirect, a representative article and its assets, RSS links on the production hostname, search, redirects, and the 404 page for every domain. [Cloudflare Tunnel DNS records](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/routing-to-tunnel/dns/)
+
+### Recover the deployment
+
+- If promotion stops partway through, inspect all three tags and rerun the failed jobs only while that source revision is still the intended release. For an image rollback, pause the Blogs pipeline and cancel in-flight promotions before pinning a previous validated tag in the personal ACR for the affected site. Verify Argo CD reconciliation and public HTTPS before resuming delivery.
+- Before retiring Pages, restore saved DNS and proxy settings only if the former origin still serves the correct site over trusted HTTPS. For `sayakm.me`, confirm the Pages origin certificate is valid for that hostname before relying on it. Check the saved origin with `curl --resolve "sayakm.me:443:$pages_origin_ip" --fail https://sayakm.me/`. If the origin fails, restore a verified cluster tag and tunnel configuration or use an approved healthy origin. Keep the tunnel running until the restored DNS path is healthy.
+
+### Decommission GitHub Pages
+
+1. Once all three sites are healthy on Kubernetes and the Pages fallback is no longer needed, confirm that apex and alias records no longer target Pages. Retain domain verification TXT records and unrelated DNS records.
+2. Wait for in-flight legacy Pages runs to finish. Disable `.github/workflows/deploy-pages.yaml` in the [sayakm-me](https://github.com/SayakMukhopadhyay/sayakm-me), [cmdrgarud-blog](https://github.com/SayakMukhopadhyay/cmdrgarud-blog), and [garudkarmadei-blog](https://github.com/SayakMukhopadhyay/garudkarmadei-blog) repositories. Remove each custom domain in **Settings → Pages**, unpublish each site, and recheck the public cluster routes. [Remove a Pages custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site#removing-a-custom-domain) · [Unpublish a Pages site](https://docs.github.com/en/pages/getting-started-with-github-pages/unpublishing-a-github-pages-site)
+3. Remove the Pages-only `BLOGS_PUBLISHER_TOKEN` Actions secret from the Blogs repo and the three destination repos. Revoke the underlying token after confirming it has no other consumers. Keep the repositories and their history, shared Actions, GitOps App credentials, private ACR images, Azure publisher and pull identities with their federated credentials, and the Landscape and Cloudflare infrastructure. Restoring Pages after decommissioning requires a working publication workflow, restored settings and domain bindings, and a fresh verified deploy.
 
 ## Licensing
 

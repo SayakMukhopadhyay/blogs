@@ -6,7 +6,7 @@ Keep site-specific content, assets, and identity within the corresponding direct
 
 Keep application routes as thin framework entry points. Shared document setup, page composition, data lookup, and search/Markdown endpoint behavior belong in the theme package. Use the selected Umbra presentation with Inter typography and a neutral charcoal palette. Keep Fumadocs providers, supported layout slots, native MDX rendering, search, and contents tracking. Separate components, page composition, data helpers, and styles; keep identity configuration app-local. The ignored design-lab folder is a read-only visual reference, not production source. Do not port Astro functionality or add optional enhancements unless explicitly requested. See [Repository layout](README.md#repository-layout) for the current structure.
 
-The sibling repositories `sayakm-me`, `cmdrgarud-blog`, and `garudkarmadei-blog` are GitHub Pages deployment endpoints. They do not store generated output. Change the source application here and let the source publishing workflow dispatch an immutable artifact to the matching destination workflow.
+The sibling repositories `sayakm-me`, `cmdrgarud-blog`, and `garudkarmadei-blog` are legacy GitHub Pages endpoints. Keep all application changes in this monorepo and follow the [cutover and decommissioning instructions](README.md#complete-the-cutover) to retire the old deployments.
 
 ## Documentation
 
@@ -38,4 +38,4 @@ Update the root `ASSET-CREDITS.md` whenever image media is added, replaced, or r
 
 ## Deployment
 
-Source publishing must build and validate every application before dispatching any destination. Keep the publishing workflow's push-path allowlist synchronized with every production build input; documentation, licence, provenance, lint, and formatting-only changes must not trigger deployment. Cross-repository dispatch and artifact access use the fine-grained personal access token stored as the `BLOGS_PUBLISHER_TOKEN` Actions secret. Destination repositories download the fixed artifact for their site, repackage it as a Pages artifact, and deploy it through official GitHub Pages actions without committing generated files.
+Build and validate all three production applications before publishing private images to the personal Azure Container Registry. Promote the common tag to Landscape serially after all three images publish. Verify that Kubernetes pulls all three images and completes their rollouts before switching DNS. Keep all three sites accessible anonymously. Keep delivery change detection aligned with production build inputs and preserve the existing app and package documentation exclusions.

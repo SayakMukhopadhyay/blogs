@@ -1,0 +1,74 @@
+name: Prepare Blogs
+
+on:
+  workflow_call:
+    outputs:
+      image-tag:
+        description: Full source-SHA tag published for all three images
+        value: ${{ jobs.publish-images.outputs.image-tag }}
+
+permissions: {}
+
+jobs:
+  publish-images:
+    name: Publish ${{ matrix.app }} image
+    if: >-
+      github.event_name == 'push' ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: blogs
+      url: ${{ vars[matrix.url-variable] }}
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      image-tag: ${{ steps.image.outputs.image-reference != '' && format('build-{0}', github.sha) || '' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: cmdrgarud-blog
+            title: CMDR Garud
+            description: Into the Black
+            url-variable: BLOGS_CMDRGARUD_BLOG_URL
+          - app: garudkarmadei-blog
+            title: Garud Karmadei
+            description: The diary of Garud
+            url-variable: BLOGS_GARUDKARMADEI_BLOG_URL
+          - app: sayakm-me
+            title: Sayak's Blog
+            description: Overengineering everything
+            url-variable: BLOGS_SAYAKM_ME_URL
+
+    steps:
+      - id: acr-token
+        name: Create short-lived ACR access token
+        uses: SayakMukhopadhyay/github-actions/azure-acr-token@v1
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          login-server: ${{ vars.AZURE_ACR_LOGIN_SERVER }}
+
+      - name: Build and publish the site image
+        id: image
+        uses: SayakMukhopadhyay/github-actions/image-build-push@v1
+        with:
+          tag: build-${{ github.sha }}
+          version: build-${{ github.sha }}
+          registry: ${{ vars.AZURE_ACR_LOGIN_SERVER }}
+          image-repository: blogs
+          component: ${{ matrix.app }}
+          username: ${{ steps.acr-token.outputs.username }}
+          password: ${{ steps.acr-token.outputs.access-token }}
+          working-directory: apps
+          build-contexts: |
+            workspace=.
+          build-args: |
+            BLOG_APP=${{ matrix.app }}
+            BLOG_IMAGE_TITLE=${{ matrix.title }}
+            BLOG_IMAGE_DESCRIPTION=${{ matrix.description }}
+            BLOG_IMAGE_URL=${{ vars[matrix.url-variable] }}
+          push: 'true'

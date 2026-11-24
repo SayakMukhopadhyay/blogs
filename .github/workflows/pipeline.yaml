@@ -4,24 +4,6 @@ on:
   push:
     branches:
       - main
-    paths:
-      - .github/workflows/pipeline.yaml
-      - .github/workflows/ci.yaml
-      - .github/workflows/trigger-deploy-pages.yaml
-      - .nvmrc
-      - package.json
-      - package-lock.json
-      - tsconfig.base.json
-      - apps/sayakm-me/**
-      - apps/cmdrgarud-blog/**
-      - apps/garudkarmadei-blog/**
-      - packages/blog-theme/**
-      - '!apps/*/README.md'
-      - '!apps/*/AGENTS.md'
-      - '!apps/*/docs/**'
-      - '!packages/*/README.md'
-      - '!packages/*/AGENTS.md'
-      - '!packages/*/docs/**'
   pull_request:
     branches:
       - main
@@ -34,20 +16,20 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  ci:
+  detect-delivery-changes:
+    name: Detect Delivery Changes
     permissions:
       contents: read
-    uses: ./.github/workflows/ci.yaml
-    with:
-      publish-artifacts: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') }}
+    uses: $/.github/workflows/detect-delivery-changes.yaml
 
-  deploy-pages:
-    if: >-
-      github.event_name == 'push' ||
-      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+  deliver-blogs:
+    name: Deliver Blogs
+    if: needs.detect-delivery-changes.outputs.blogs-changed == 'true'
     needs:
-      - ci
-    permissions: {}
-    uses: ./.github/workflows/trigger-deploy-pages.yaml
+      - detect-delivery-changes
+    permissions:
+      contents: read
+      id-token: write
+    uses: $/.github/workflows/deliver-blogs.yaml
     secrets:
-      BLOGS_PUBLISHER_TOKEN: ${{ secrets.BLOGS_PUBLISHER_TOKEN }}
+      GITOPS_APP_PRIVATE_KEY: ${{ secrets.GITOPS_APP_PRIVATE_KEY }}

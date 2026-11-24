@@ -1,13 +1,11 @@
-name: CI
+name: Deliver Blogs
 
 on:
   workflow_call:
-    inputs:
-      publish-artifacts:
-        description: Upload the generated sites for the deployment workflow
+    secrets:
+      GITOPS_APP_PRIVATE_KEY:
+        description: GitHub App private key used for production GitOps promotion
         required: false
-        default: false
-        type: boolean
 
 permissions: {}
 
@@ -34,7 +32,7 @@ jobs:
       - name: Check TypeScript
         run: npm run check
 
-  build:
+  build-blogs:
     name: Build ${{ matrix.app }}
     needs:
       - quality
@@ -64,12 +62,25 @@ jobs:
         with:
           path: apps/${{ matrix.app }}/out
 
-      - name: Upload generated site
-        if: inputs.publish-artifacts
-        uses: actions/upload-artifact@v7
-        with:
-          name: site-${{ matrix.app }}
-          path: apps/${{ matrix.app }}/out
-          if-no-files-found: error
-          include-hidden-files: true
-          retention-days: 7
+  prepare-blogs:
+    name: Prepare Blogs
+    needs:
+      - build-blogs
+    permissions:
+      contents: read
+      id-token: write
+    uses: $/.github/workflows/prepare-blogs.yaml
+
+  deploy-blogs:
+    name: Deploy Blogs
+    if: needs.prepare-blogs.outputs.image-tag != ''
+    needs:
+      - prepare-blogs
+    permissions: {}
+    uses: $/.github/workflows/deploy.yaml
+    with:
+      deployment-environment: blogs
+      chart-name: blogs
+      image-tag: ${{ needs.prepare-blogs.outputs.image-tag }}
+    secrets:
+      GITOPS_APP_PRIVATE_KEY: ${{ secrets.GITOPS_APP_PRIVATE_KEY }}
