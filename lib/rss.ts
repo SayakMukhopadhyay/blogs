@@ -1,11 +1,11 @@
 import { Feed } from 'feed';
-import { getPosts, type BlogAuthor } from './blog';
+import { getPosts } from './blog';
 import { writingLicenseUrl } from './licenses';
 import { renderRSSContent } from './rss-content';
-import type { BlogSite } from './site';
-import type { BlogSource } from './source';
+import { blogAuthors, blogSite } from './site';
+import { blogSource } from './source';
 
-export async function getRSS(blogSource: BlogSource, blogAuthors: Record<string, BlogAuthor>, blogSite: BlogSite) {
+export async function getRSS() {
   const feed = new Feed({
     title: blogSite.name,
     description: blogSite.description,

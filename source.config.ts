@@ -10,7 +10,7 @@ import { customPageSchema } from './lib/page';
 import { siteId } from './lib/profiles';
 import { rehypeImageCaptions } from './lib/rehype-image-captions';
 
-const contentDir = 'content/' + siteId(process.env.BLOG_SITE);
+const contentDir = 'content/' + siteId();
 const blogDir = contentDir + '/blog';
 const pageDir = contentDir + '/pages';
 const postprocess = { includeProcessedMarkdown: true };

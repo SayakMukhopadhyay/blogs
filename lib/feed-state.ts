@@ -1,5 +1,5 @@
 const counts = new Map<string, number>();
-export const feedChange = 'umbra-feed-change';
+const feedChange = 'umbra-feed-change';
 
 export function readFeedCount(key: string, total: number) {
   let stored = counts.get(key);

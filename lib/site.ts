@@ -1,27 +1,13 @@
 import { getSiteProfile } from './profiles';
+import { blogImageSize, getPageImageUrl } from './shared';
 import { pageSource } from './source';
-
-export interface BlogSite {
-  name: string;
-  description: string;
-  url: string;
-  logo: string;
-  pages: {
-    title: string;
-    url: string;
-  }[];
-  cover: {
-    src: string;
-    alt: string;
-  };
-}
 
 const profile = getSiteProfile();
 
 export const blogAuthors = profile.authors;
 export const siteCoverCredit = profile.coverCredit;
 
-export const blogSite: BlogSite = {
+export const blogSite = {
   name: profile.name,
   description: profile.description,
   url: profile.url,
@@ -32,3 +18,14 @@ export const blogSite: BlogSite = {
     alt: profile.coverAlt,
   },
 };
+
+export type BlogSite = typeof blogSite;
+
+export function getSiteOpenGraph(url: string) {
+  return {
+    type: 'website' as const,
+    siteName: profile.name,
+    url,
+    images: [{ ...blogImageSize, url: getPageImageUrl({ slugs: [] }).url, alt: profile.name }],
+  };
+}

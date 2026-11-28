@@ -3,13 +3,14 @@ import { ImageCredit } from '@/components/image-credit';
 import { LicenseMark } from '@/components/license-mark';
 import { mediaLicenseUrl, writingLicenseUrl } from '@/lib/licenses';
 import { gitConfig } from '@/lib/shared';
-import { blogSite as site, siteCoverCredit as coverCredit } from '@/lib/site';
+import { blogSite as site, getSiteOpenGraph, siteCoverCredit as coverCredit } from '@/lib/site';
 import { cn } from '@/lib/cn';
 import { contentWidth } from '@/lib/styles';
 
 export const metadata: Metadata = {
   title: 'Licensing and credits',
   description: 'Licenses and attribution for the writing, photographs, screenshots, and other material on this site.',
+  openGraph: getSiteOpenGraph('/licensing'),
 };
 
 export default function LicensingPage() {

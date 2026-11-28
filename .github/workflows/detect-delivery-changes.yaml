@@ -48,4 +48,4 @@ jobs:
         with:
           base-ref: ${{ steps.event-range.outputs.base-ref }}
           head-ref: ${{ steps.event-range.outputs.head-ref }}
-          pattern: '^(?:\.github/(?:scripts/Resolve-DeliveryEventRange\.ps1|workflows/(?:deploy|detect-delivery-changes|deliver-blogs|pipeline|prepare-blogs)\.yaml)|\.dockerignore|\.nvmrc|Dockerfile|nginx\.conf|package(?:-lock)?\.json|(?:next|postcss)\.config\.js|source\.config\.ts|tsconfig\.json|(?:app|components|content|lib|scripts)/.+)$'
+          pattern: '^(?:\.github/(?:scripts/Resolve-DeliveryEventRange\.ps1|workflows/(?:deploy|detect-delivery-changes|deliver-blogs|pipeline|prepare-blogs)\.yaml)|\.dockerignore|\.nvmrc|Dockerfile|nginx\.conf|package(?:-lock)?\.json|(?:next|postcss)\.config\.js|source\.config\.ts|tsconfig\.json|(?:app|components|content|lib)/.+)$'

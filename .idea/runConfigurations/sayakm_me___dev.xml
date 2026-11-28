@@ -5,9 +5,10 @@
     <scripts>
       <script value="dev" />
     </scripts>
-    <arguments value="-- sayakm-me" />
     <node-interpreter value="project" />
-    <envs />
+    <envs>
+      <env name="BLOG_SITE" value="sayakm-me" />
+    </envs>
     <method v="2" />
   </configuration>
 </component>

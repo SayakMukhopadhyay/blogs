@@ -5,9 +5,10 @@
     <scripts>
       <script value="dev" />
     </scripts>
-    <arguments value="-- cmdrgarud-blog" />
     <node-interpreter value="project" />
-    <envs />
+    <envs>
+      <env name="BLOG_SITE" value="cmdrgarud-blog" />
+    </envs>
     <method v="2" />
   </configuration>
 </component>

@@ -2,12 +2,14 @@ import type { Metadata } from 'next';
 import { ContentShell } from '@/components/blog/content-shell';
 import { TagDirectory, TagHeader } from '@/components/blog/tags';
 import { getPosts, getTags } from '@/lib/blog';
+import { getSiteOpenGraph } from '@/lib/site';
 import { blogSource } from '@/lib/source';
 import { fullStop } from '@/lib/styles';
 
 export const metadata: Metadata = {
   title: 'Blog tags',
   description: 'Browse blog posts by tag.',
+  openGraph: getSiteOpenGraph('/tags'),
 };
 
 export default function Page() {

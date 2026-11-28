@@ -44,6 +44,8 @@ jobs:
           - cmdrgarud-blog
           - garudkarmadei-blog
           - sayakm-me
+    env:
+      BLOG_SITE: ${{ matrix.app }}
 
     steps:
       - name: Checkout and install Node dependencies
@@ -52,10 +54,10 @@ jobs:
           node-version-file: .nvmrc
 
       - name: Check TypeScript
-        run: npm run check -- "${{ matrix.app }}"
+        run: npm run types:check
 
       - name: Build site
-        run: npm run build -- "${{ matrix.app }}"
+        run: npm run build
 
       - name: Validate generated site
         uses: SayakMukhopadhyay/github-actions/validate-static-site@v1

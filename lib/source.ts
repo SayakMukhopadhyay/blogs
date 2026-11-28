@@ -26,5 +26,3 @@ export const blogLlms = llms(blogSource, {
 ${await page.data.getText('processed')}`;
   },
 });
-
-export type BlogSource = typeof blogSource;

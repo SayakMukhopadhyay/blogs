@@ -11,6 +11,8 @@ import { getMDXComponents } from '@/components/mdx';
 import { ScrollControl } from '@/components/scroll-control';
 import { cn } from '@/lib/cn';
 import { pageSource } from '@/lib/source';
+import { blogSite } from '@/lib/site';
+import { blogImageSize, getPageImageUrl } from '@/lib/shared';
 import { heroCopyColumn, wideContentWidth } from '@/lib/styles';
 
 export default function StandalonePage({ slug }: { slug: string }) {
@@ -78,7 +80,9 @@ export function getStandaloneMetadata(slug: string): Metadata {
       type: 'website',
       title: page.data.title,
       description: page.data.description,
-      ...(page.data.image && { images: [page.data.image] }),
+      siteName: blogSite.name,
+      url: page.url,
+      images: [{ ...blogImageSize, url: getPageImageUrl(page).url, alt: page.data.title }],
     },
   };
 }

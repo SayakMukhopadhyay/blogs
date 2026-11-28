@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { getFeaturedPost, getPosts } from '@/lib/blog';
 import { blogSource } from '@/lib/source';
-import { blogAuthors, blogSite, siteCoverCredit } from '@/lib/site';
+import { blogAuthors, blogSite, getSiteOpenGraph, siteCoverCredit } from '@/lib/site';
+import { blogRoute } from '@/lib/shared';
 import { HomeHero } from '@/components/blog/home-hero';
 import { BlogFeed } from '@/components/blog/feed';
 import { ContentShell } from '@/components/blog/content-shell';
@@ -11,6 +12,7 @@ import { ScrollControl } from '@/components/scroll-control';
 export const metadata: Metadata = {
   title: 'Blog',
   description: 'Browse the latest blog posts.',
+  openGraph: getSiteOpenGraph(blogRoute),
 };
 
 export default function Page() {

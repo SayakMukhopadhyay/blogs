@@ -14,29 +14,31 @@ Keep enduring setup, authoring, architecture, and deployment documentation in th
 
 The root `app/` defines the routes and uses `app/global.css` for app-wide styles. Reusable UI lives in `components/` and the site identity, schemas, and content helpers live in `lib/`. Each profile supplies its domain, branding, authors, and credits through `lib/profiles.ts`.
 
-`source.config.ts` compiles the selected profile's `blog/` and `pages/` directories with the shared callout and image-caption plugins. `lib/source.ts` exposes the generated Fumadocs collections to the routes. The launcher copies the profile's tracked public assets into the Git-ignored root `public/`. Fumadocs and Next generate `.source/`, `.next/`, and `out/`.
+`source.config.ts` compiles the selected profile's `blog/` and `pages/` directories with the shared callout and image-caption plugins. `lib/source.ts` exposes the generated Fumadocs collections to the routes. Next links the Git-ignored root `public/` to the selected profile's assets, so asset edits are visible during dev and each static export includes the selected files. Fumadocs and Next generate `.source/`, `.next/`, and `out/`.
 
 ## Local development
 
-Use npm and Node.js 26.3.0 or later. From the repository root, install dependencies and select a profile to run.
+Use npm and Node.js 26.3.0 or later. Set `BLOG_SITE` in your shell, IDE run configuration, or a root `.env.local` file. For example, put `BLOG_SITE=sayakm-me` in `.env.local`.
 
 ```console
 npm ci
-npm run dev -- sayakm-me
+npm run dev
 ```
 
-Use one active profile per checkout. For simultaneous dev servers, use separate checkouts and ports. Pass additional Next arguments after the profile, for example `npm run dev -- cmdrgarud-blog --port 3001`.
+Use one active profile per checkout. Stop dev before checking or building because these commands regenerate `.source/`. For simultaneous dev servers, use separate checkouts and ports. Pass Next options with `npm run dev -- --port 3001`.
+
+If your checkout still has the launcher’s generated root `public/` directory, move it aside once so Next can create the link. Make asset edits within the selected profile's `public/` directory.
 
 Run repository-wide formatting and lint checks, then type-check and build the selected profile.
 
 ```console
 npm run lint
 npm run format:check
-npm run check -- sayakm-me
-npm run build -- sayakm-me
+npm run types:check
+npm run build
 ```
 
-`npm run preview` serves the latest static export from the root `out/`. Each successful build replaces that export. Review affected homepages, articles, standalone pages, tags, search, images, and links at desktop and mobile widths. Stop local servers when finished.
+`npm start` serves the latest static export from the root `out/`. Each successful build replaces that export. Review affected homepages, articles, standalone pages, tags, search, images, and links at desktop and mobile widths. Stop local servers when finished.
 
 ## Authoring
 
@@ -98,6 +100,8 @@ Keep assets within the owning profile and reference images with root-relative `/
 | Author portraits, branding, icons, and homepage covers | `public/images/site/`           |
 | Standalone-page images                                 | `public/images/pages/`          |
 | Downloadable documents                                 | `public/files/`                 |
+
+Each site generates full-bleed 1200 × 630 Open Graph cards using its logo and domain. A post or page uses its cover when the cover credit lists a licence. Other cards use the profile cover.
 
 Post covers and homepage post images use that post's `imageCredit`. A credit requires `creator`; include verified `kind`, `creatorUrl`, `provider`, `providerUrl`, `sourcePageUrl`, `originalAssetUrl`, and `licenseUrl` when applicable. Creator, provider, source, and licence links are separate. A creator without a supplied URL remains plain text; alt text or a descriptive caption does not replace attribution.
 

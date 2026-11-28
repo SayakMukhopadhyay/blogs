@@ -18,10 +18,9 @@ COPY --chown=node:node next.config.js postcss.config.js source.config.ts tsconfi
 COPY --chown=node:node app/ app/
 COPY --chown=node:node components/ components/
 COPY --chown=node:node lib/ lib/
-COPY --chown=node:node scripts/ scripts/
 COPY --chown=node:node content/${BLOG_SITE}/ content/${BLOG_SITE}/
 
-RUN npm run build -- "${BLOG_SITE}"
+RUN npm run build
 
 FROM docker.io/nginx/nginx-unprivileged:${NGINX_VERSION}-trixie AS production
 

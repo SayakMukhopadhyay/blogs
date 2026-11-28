@@ -107,11 +107,12 @@ const profiles = {
   },
 } satisfies Record<string, SiteProfile>;
 
-export function siteId(value: string | undefined): keyof typeof profiles {
+export function siteId(): keyof typeof profiles {
+  const value = process.env.BLOG_SITE;
   if (value && Object.hasOwn(profiles, value)) return value as keyof typeof profiles;
   throw new Error('Select a site profile: ' + Object.keys(profiles).join(', '));
 }
 
 export function getSiteProfile(): SiteProfile {
-  return profiles[siteId(process.env.BLOG_SITE)];
+  return profiles[siteId()];
 }

@@ -5,7 +5,8 @@ import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { BlogDate, BlogDescription, BlogPostNav, BlogTags, BlogTitle } from '@/components/blog';
 import { getMDXComponents } from '@/components/mdx';
 import { findPost, getPosts } from '@/lib/blog';
-import { blogAuthors } from '@/lib/site';
+import { blogAuthors, blogSite } from '@/lib/site';
+import { blogImageSize, getPageImageUrl } from '@/lib/shared';
 import { blogSource } from '@/lib/source';
 import { ArticleHero } from '@/components/blog/article-hero';
 import { ArticleContents, ArticleContentsPopover } from '@/components/blog/article-contents';
@@ -125,8 +126,10 @@ export function getArticleMetadata(slug: string): Metadata {
       type: 'article',
       title: page.data.title,
       description: page.data.description,
+      siteName: blogSite.name,
+      url: page.url,
       ...(page.data.date && { publishedTime: new Date(page.data.date).toISOString() }),
-      ...(page.data.image && { images: [page.data.image] }),
+      images: [{ ...blogImageSize, url: getPageImageUrl(page).url, alt: page.data.title }],
     },
   };
 }

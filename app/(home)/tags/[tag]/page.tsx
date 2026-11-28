@@ -6,7 +6,7 @@ import { ContentShell } from '@/components/blog/content-shell';
 import { PostRow } from '@/components/blog/post-row';
 import { TagHeader } from '@/components/blog/tags';
 import { getPosts, getTagPosts, getTags } from '@/lib/blog';
-import { blogAuthors } from '@/lib/site';
+import { blogAuthors, getSiteOpenGraph } from '@/lib/site';
 import { blogSource } from '@/lib/source';
 
 export default async function Page({ params }: PageProps<'/tags/[tag]'>) {
@@ -49,6 +49,7 @@ export async function generateMetadata({ params }: PageProps<'/tags/[tag]'>): Pr
 
   return {
     title: result.tag.name,
+    openGraph: getSiteOpenGraph(result.tag.url),
     description: `Blog posts tagged ${result.tag.name}.`,
   };
 }

@@ -80,10 +80,10 @@ interface BlogPage {
  *
  * With i18n, pass your config to it: `createGetUrl(blogRoute, i18n)`.
  */
-export const getBlogUrl = createGetUrl(blogRoute);
+const getBlogUrl = createGetUrl(blogRoute);
 
 /** lowercase, whitespace replaced by `-` */
-export function tagSlug(tag: string): string {
+function tagSlug(tag: string): string {
   return tag.toLowerCase().replace(/\s+/g, '-');
 }
 
