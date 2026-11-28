@@ -4,8 +4,8 @@ on:
   workflow_call:
     secrets:
       GITOPS_APP_PRIVATE_KEY:
-        description: GitHub App private key used for production GitOps promotion
-        required: false
+        description: GitHub App private key used to update the GitOps repository
+        required: true
 
 permissions: {}
 

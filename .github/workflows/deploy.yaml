@@ -17,7 +17,7 @@ on:
         type: string
     secrets:
       GITOPS_APP_PRIVATE_KEY:
-        description: GitHub App private key for GitOps chart updates
+        description: GitHub App private key used to update the GitOps repository
         required: true
 
 permissions: {}
@@ -44,8 +44,8 @@ jobs:
             url-variable: BLOGS_SAYAKM_ME_URL
 
     steps:
-      - name: Create GitOps installation token
-        id: gitops-token
+      - id: gitops-token
+        name: Create GitOps installation token
         uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
         with:
           client-id: ${{ vars.GITOPS_APP_CLIENT_ID }}
@@ -58,9 +58,6 @@ jobs:
         uses: SayakMukhopadhyay/github-actions/static-site-update-deploy@v1
         with:
           token: ${{ steps.gitops-token.outputs.token }}
-          environment: >-
-            ${{ endsWith(vars.GITOPS_ENVIRONMENT_PREFIX, '/') &&
-            !contains(vars.GITOPS_ENVIRONMENT_PREFIX, '..') &&
-            format('{0}{1}', vars.GITOPS_ENVIRONMENT_PREFIX, matrix.app) || '' }}
+          environment: ${{ vars.GITOPS_ENVIRONMENT_PREFIX }}${{ matrix.app }}
           chart-name: ${{ inputs.chart-name }}
           image-version: ${{ inputs.image-tag }}

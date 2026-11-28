@@ -4,7 +4,7 @@ on:
   workflow_call:
     outputs:
       image-tag:
-        description: Full source-SHA tag published for all three images
+        description: Published documentation image tag for all three images
         value: ${{ jobs.publish-images.outputs.image-tag }}
 
 permissions: {}
@@ -52,8 +52,8 @@ jobs:
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
           login-server: ${{ vars.AZURE_ACR_LOGIN_SERVER }}
 
-      - name: Build and publish the site image
-        id: image
+      - id: image
+        name: Build and publish the site image
         uses: SayakMukhopadhyay/github-actions/image-build-push@v1
         with:
           tag: build-${{ github.sha }}
