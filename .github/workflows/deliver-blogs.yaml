@@ -29,9 +29,6 @@ jobs:
       - name: Lint source
         run: npm run lint
 
-      - name: Check TypeScript
-        run: npm run check
-
   build-blogs:
     name: Build ${{ matrix.app }}
     needs:
@@ -54,13 +51,16 @@ jobs:
         with:
           node-version-file: .nvmrc
 
-      - name: Check and build site
-        run: npm run build --workspace="apps/${{ matrix.app }}"
+      - name: Check TypeScript
+        run: npm run check -- "${{ matrix.app }}"
+
+      - name: Build site
+        run: npm run build -- "${{ matrix.app }}"
 
       - name: Validate generated site
         uses: SayakMukhopadhyay/github-actions/validate-static-site@v1
         with:
-          path: apps/${{ matrix.app }}/out
+          path: out
 
   prepare-blogs:
     name: Prepare Blogs

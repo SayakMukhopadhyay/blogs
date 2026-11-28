@@ -1,6 +1,6 @@
 # Asset credits
 
-This is the maintained provenance inventory for media used by the three sites in this repository. The **Site** column identifies the application, and each **Asset** path is relative to that application's directory under `apps/`. Each creator and source statement describes the asset itself; it does not grant rights in third-party material depicted by an asset or any reuse rights beyond the applicable license or permission.
+This is the maintained provenance inventory for media used by the three sites in this repository. The **Site** column identifies the profile, and each **Asset** path is relative to that profile's directory under `content/`. Each creator and source statement applies to the asset itself. Reuse of the asset and any depicted third-party material is governed by the applicable licences and permissions.
 
 Original photos and captures marked 🅭 🅯 CC BY 4.0 use [LICENSE-MEDIA.md](LICENSE-MEDIA.md). The license covers the creator’s rights in the photo/capture; depicted third-party material retains its own rights. Community and Unsplash material keep their separately stated terms.
 

@@ -1,59 +1,48 @@
 # Blogs
 
-Authoritative source monorepo for three Next.js/Fumadocs blogs:
+One Next.js/Fumadocs app builds a separate site for each profile.
 
-| Site                                             | Application               | npm workspace                |
-| ------------------------------------------------ | ------------------------- | ---------------------------- |
-| [sayakm.me](https://sayakm.me)                   | `apps/sayakm-me`          | `@sayakm/sayakm-me`          |
-| [cmdrgarud.blog](https://cmdrgarud.blog)         | `apps/cmdrgarud-blog`     | `@sayakm/cmdrgarud-blog`     |
-| [garudkarmadei.blog](https://garudkarmadei.blog) | `apps/garudkarmadei-blog` | `@sayakm/garudkarmadei-blog` |
+| Site                                             | Profile              | Writing and assets            |
+| ------------------------------------------------ | -------------------- | ----------------------------- |
+| [sayakm.me](https://sayakm.me)                   | `sayakm-me`          | `content/sayakm-me/`          |
+| [cmdrgarud.blog](https://cmdrgarud.blog)         | `cmdrgarud-blog`     | `content/cmdrgarud-blog/`     |
+| [garudkarmadei.blog](https://garudkarmadei.blog) | `garudkarmadei-blog` | `content/garudkarmadei-blog/` |
 
 Keep enduring setup, authoring, architecture, and deployment documentation in this README. Implementation history and past verification records belong in Git history.
 
 ## Repository layout
 
-Each application owns its writing, media, authors, and branding. Its root-level `app/`, `lib/`, `content/`, and `public/` directories contain the application; there is no application `src/` directory. Preserve the full domain-derived application names: `me` and `blog` represent top-level domains.
+The root `app/` defines the routes and uses `app/global.css` for app-wide styles. Reusable UI lives in `components/` and the site identity, schemas, and content helpers live in `lib/`. Each profile supplies its domain, branding, authors, and credits through `lib/profiles.ts`.
 
-The private `@sayakm/blog-theme` workspace in `packages/blog-theme` owns the shared Umbra layout, components, styles, content schemas, rendering, and data helpers. Application routes are thin entry points into the shared package. The theme provides homepages, article and standalone-page reading layouts, tag browsing, static search, image captions and zoom, sharing controls, and generated LLM text.
-
-The shared Fumadocs configuration defines separate `content/blog/` and `content/pages/` collections. Each application's `source.config.ts` re-exports that configuration; its `lib/source.ts` binds app-local `.source/server` output through the shared source factory. Fumadocs compiles Markdown and MDX with the shared callout and image-caption plugins. Generated `.source/`, `.next/`, and `out/` directories are not source files.
-
-`apps/sample-blog` is a reference workspace outside the root production checks and builds. The sibling site repositories are legacy GitHub Pages endpoints. Keep application changes in this monorepo.
+`source.config.ts` compiles the selected profile's `blog/` and `pages/` directories with the shared callout and image-caption plugins. `lib/source.ts` exposes the generated Fumadocs collections to the routes. The launcher copies the profile's tracked public assets into the Git-ignored root `public/`. Fumadocs and Next generate `.source/`, `.next/`, and `out/`.
 
 ## Local development
 
-Use npm and Node.js 26.3.0 or later, as required by the package manifests. From the repository root:
+Use npm and Node.js 26.3.0 or later. From the repository root, install dependencies and select a profile to run.
 
 ```console
 npm ci
-npm run dev --workspace=@sayakm/sayakm-me
+npm run dev -- sayakm-me
 ```
 
-Replace the workspace name with `@sayakm/cmdrgarud-blog` or `@sayakm/garudkarmadei-blog` as needed. Pass a different port to run multiple development servers, for example `npm run dev --workspace=@sayakm/cmdrgarud-blog -- --port 3001`.
+Use one active profile per checkout. For simultaneous dev servers, use separate checkouts and ports. Pass additional Next arguments after the profile, for example `npm run dev -- cmdrgarud-blog --port 3001`.
 
-Validate the three production applications and their shared package from the root:
+Run repository-wide formatting and lint checks, then type-check and build the selected profile.
 
 ```console
-npm run check
 npm run lint
 npm run format:check
-npm run build
+npm run check -- sayakm-me
+npm run build -- sayakm-me
 ```
 
-To build and preview one site's static export:
-
-```console
-npm run build --workspace=@sayakm/sayakm-me
-npm run preview --workspace=@sayakm/sayakm-me
-```
-
-Each application exports to its own `out/` directory. Review affected homepages, articles, standalone pages, tags, search, images, and links at desktop and mobile widths. Stop local servers when finished.
+`npm run preview` serves the latest static export from the root `out/`. Each successful build replaces that export. Review affected homepages, articles, standalone pages, tags, search, images, and links at desktop and mobile widths. Stop local servers when finished.
 
 ## Authoring
 
-Paths in this section are relative to the chosen application. Use lowercase, kebab-case `.md` or `.mdx` filenames; the filename determines the root URL, such as `/my-new-post`. Use MDX for JSX, including authored HTML elements.
+Paths in this section are relative to the chosen `content/<profile>/` directory. Use lowercase, kebab-case `.md` or `.mdx` filenames. The filename determines the root URL, such as `/my-new-post`. Use MDX for JSX, including authored HTML elements.
 
-Put published posts in `content/blog/` and unfinished posts in `content/drafts/`. A `draft` frontmatter flag does not exclude a file in `content/blog/` from publication.
+Put posts in `blog/` and set `draft: true` while a post is unfinished. Drafts are visible in dev for review. The production build skips them before generating the collections used by routes, listings, search, RSS, and LLM exports.
 
 ```yaml
 ---
@@ -73,15 +62,15 @@ imageCredit:
 ---
 ```
 
-Author keys come from `blogAuthors` in the application's `lib/source.ts`. Tag labels are displayed as written. Set `date` on every published post to keep its publication date stable, including in RSS.
+Author keys come from the profile's `authors` in `lib/profiles.ts`. Tag labels are displayed as written. Set `date` on every published post to keep its publication date stable, including in RSS.
 
 Add `featured: true` to at most one post per blog to select the homepage's Featured block. Multiple selections fail the production build. The featured post is excluded only from the regular homepage list; it remains in tags, search, RSS, Markdown/LLM exports, and chronological article navigation.
 
 ### Standalone pages
 
-Publish standalone documents from `content/pages/`. They use `title` and optional `description`, `updated`, `image`, `imageAlt`, `imageCredit`, and image-specific `imageCredits` frontmatter. A primary image uses the shared page hero and attribution; keep it in frontmatter instead of repeating it in the body. Pages without an image receive a text heading.
+Put standalone documents in `pages/`. They use `title` and optional `description`, `updated`, `image`, `imageAlt`, `imageCredit`, and image-specific `imageCredits` frontmatter. Set `draft: true` to preview an unfinished page in dev. The primary image in frontmatter supplies the page hero and attribution. Pages without an image receive a text heading.
 
-The shared `[slug]` entry point makes each document available at its filename-derived root URL, and navigation derives from `pageSource`. No per-document TSX route or route registry is needed. Standalone pages share article prose, image rendering, and contents navigation, while remaining outside blog feeds, tags, blog search, and LLM exports. Keep unfinished pages outside `content/pages/`.
+The shared `[slug]` entry point makes each published document available at its filename-derived root URL, and navigation derives from `pageSource`. Standalone pages share article prose, image rendering, and contents navigation. Blog feeds, tags, search, and LLM exports use the post collection.
 
 Use unique, single-segment slugs that do not collide with posts or explicit application routes. Static generation validates slug shape, not naming collisions; check the exported result when adding a page.
 
@@ -101,7 +90,7 @@ The bracketed text is the visible title. Callout bodies support ordinary Markdow
 
 ### Images and attribution
 
-Keep assets within the owning application and reference images with root-relative `/images/...` URLs:
+Keep assets within the owning profile and reference images with root-relative `/images/...` URLs.
 
 | Assets                                                 | Directory                       |
 | ------------------------------------------------------ | ------------------------------- |
@@ -112,7 +101,7 @@ Keep assets within the owning application and reference images with root-relativ
 
 Post covers and homepage post images use that post's `imageCredit`. A credit requires `creator`; include verified `kind`, `creatorUrl`, `provider`, `providerUrl`, `sourcePageUrl`, `originalAssetUrl`, and `licenseUrl` when applicable. Creator, provider, source, and licence links are separate. A creator without a supplied URL remains plain text; alt text or a descriptive caption does not replace attribution.
 
-Each application's `lib/media.ts` supplies only its homepage-cover credit, and author portraits carry their own credit in `lib/source.ts`. Neither is a fallback for post images.
+The profile in `lib/profiles.ts` supplies the homepage-cover and author portrait credits. Set each post's cover credit in its own frontmatter.
 
 Place body images on their own line, followed by an emphasized paragraph containing the image-specific caption and credit:
 
@@ -126,7 +115,7 @@ The shared pipeline associates that paragraph with the image, preserving links a
 
 Use the publishing identity specified in [LICENSE-MEDIA.md](LICENSE-MEDIA.md): CMDR Garud for Elite Dangerous captures, Garud Karmadei for Pax Dei captures, and Sayak Mukhopadhyay for other original photographs and software/development screenshots. Original photos and captures explicitly marked 🅭 🅯 use CC BY 4.0; third-party and community images retain their supplied terms. Do not invent creator, source, permission, or licence information.
 
-Record every image exactly once in [ASSET-CREDITS.md](ASSET-CREDITS.md), grouped by asset type. Use the site domain in the first column and an application-relative asset path; use a monorepo-relative path only for assets outside an application. Preserve source links and permissions in the inventory and image metadata. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for the media policy. Commit writing, media, and provenance updates together.
+Record every image exactly once in [ASSET-CREDITS.md](ASSET-CREDITS.md), grouped by asset type. Use the site domain in the first column and a path relative to the profile directory. Use repository-relative paths for shared assets. Preserve source links and permissions in the inventory and image metadata. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for the media policy. Commit writing, media, and provenance updates together.
 
 ## RSS feeds
 
@@ -134,7 +123,7 @@ Each site generates `/rss.xml` during its normal static build, with discovery me
 
 Descriptions remain summaries; `content:encoded` contains the full article body as HTML, including headings, code blocks, callouts, body images, captions, and credit links. Image and link URLs are absolute, including links to article sections. The frontmatter cover image is not added to the RSS item. Interactive website features such as image zoom are not included.
 
-Shared generation lives in `packages/blog-theme/lib/rss.ts` and `rss-content.ts`, with thin static application routes. Undated posts use feed generation time as a fallback. Author names use Dublin Core's `creator` element because RSS's `author` element requires an email address. A content change updates the feed on the next build and deployment.
+Feed generation lives in `lib/rss.ts` and `lib/rss-content.ts`. Undated posts use feed generation time as a fallback. Author names use Dublin Core's `creator` element because RSS's `author` element requires an email address. A content change updates the feed on the next build and deployment.
 
 When cross-posting to DEV, enable **Mark the RSS source as canonical URL by default** and review imported drafts, including formatting, cover images, and publication dates, before publishing. See [DEV's RSS import guide](https://dev.to/p/publishing_from_rss_guide).
 
@@ -142,13 +131,13 @@ When cross-posting to DEV, enable **Mark the RSS source as canonical URL by defa
 
 GitHub Actions validates each site, builds an image from the same source revision, and promotes the published image tag in Landscape. Argo CD reconciles the chart changes to the cluster.
 
-[pipeline.yaml](.github/workflows/pipeline.yaml) starts on pushes to `main`, pull requests targeting `main`, and manual dispatches. [detect-delivery-changes.yaml](.github/workflows/detect-delivery-changes.yaml) checks the full push range, the PR changes from its merge base, or the selected commit against its first parent for a manual run. Delivery inputs include the entire `apps/` directory, the shared blog theme, and the root build and workflow inputs. The filter excludes app and package READMEs, `AGENTS.md`, and `docs/` directories, along with root documentation and other files outside those inputs.
+[pipeline.yaml](.github/workflows/pipeline.yaml) starts on pushes to `main`, pull requests targeting `main`, and manual dispatches. [detect-delivery-changes.yaml](.github/workflows/detect-delivery-changes.yaml) checks the full push range, the PR changes from its merge base, or the selected commit against its first parent for a manual run. Delivery inputs include the root application, profile content and assets, build configuration, and delivery workflows.
 
 [deliver-blogs.yaml](.github/workflows/deliver-blogs.yaml) runs formatting, lint, and TypeScript checks, then builds and validates all three static exports when delivery inputs match. Matching PRs and manual runs on other branches validate only. Matching pushes and manual runs on `main` in the Blogs source repository also publish and promote the images.
 
 ### Kubernetes delivery
 
-[prepare-blogs.yaml](.github/workflows/prepare-blogs.yaml) uses [apps/Dockerfile](apps/Dockerfile) with `apps/` as the default context and the repository root as `workspace`. It builds each npm workspace into an unprivileged NGINX image that serves files on port `8080` and exposes `/healthz`.
+[prepare-blogs.yaml](.github/workflows/prepare-blogs.yaml) builds one image per profile using the root [Dockerfile](Dockerfile). The image packages that profile's static export and serves it with unprivileged NGINX on port `8080`, with a health probe at `/healthz`.
 
 Before landing these workflows on `main`, configure the single `blogs` GitHub Environment.
 
@@ -171,10 +160,10 @@ The publish and deploy jobs use `vars[matrix.url-variable]` for their GitHub dep
 
 The three private images are tagged `sayakm-gzgnczeparachshy.azurecr.io/blogs/<app>:build-<source-sha>`. As in Andromeda Docs, the shared `azure-acr-token` action signs in to Azure with GitHub OIDC and supplies a short-lived ACR login to `image-build-push`. Once all three images are published, [deploy.yaml](.github/workflows/deploy.yaml) promotes their common tag by updating `staticSites.image.tag` one site at a time in `blogs/envs/hetzner-fsn1-dc4-prod/<app>/values.yaml`.
 
-To build and run an image locally, use the same contexts and set `BLOG_APP` to the app directory name.
+To build and run an image locally, set `BLOG_SITE` to the profile ID.
 
 ```sh
-docker buildx build --build-context workspace=. --build-arg BLOG_APP=sayakm-me --load --tag blogs/sayakm-me:local apps
+docker buildx build --build-arg BLOG_SITE=sayakm-me --load --tag blogs/sayakm-me:local .
 docker run --rm --read-only --tmpfs /tmp:rw,mode=1777 --publish 127.0.0.1:8080:8080 blogs/sayakm-me:local
 ```
 

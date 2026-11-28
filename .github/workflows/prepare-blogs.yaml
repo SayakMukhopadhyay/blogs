@@ -63,11 +63,8 @@ jobs:
           component: ${{ matrix.app }}
           username: ${{ steps.acr-token.outputs.username }}
           password: ${{ steps.acr-token.outputs.access-token }}
-          working-directory: apps
-          build-contexts: |
-            workspace=.
           build-args: |
-            BLOG_APP=${{ matrix.app }}
+            BLOG_SITE=${{ matrix.app }}
             BLOG_IMAGE_TITLE=${{ matrix.title }}
             BLOG_IMAGE_DESCRIPTION=${{ matrix.description }}
             BLOG_IMAGE_URL=${{ vars[matrix.url-variable] }}

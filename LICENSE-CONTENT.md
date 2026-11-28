@@ -2,10 +2,10 @@
 
 Copyright (c) Sayak Mukhopadhyay.
 
-Unless an individual file states otherwise, the original written content authored by Sayak Mukhopadhyay, including writing published under the CMDR Garud and Garud Karmadei personas, in the following locations is licensed under the [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License](https://creativecommons.org/licenses/by-nc-nd/4.0/):
+Unless an individual file states otherwise, the [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License](https://creativecommons.org/licenses/by-nc-nd/4.0/) applies to original writing by Sayak Mukhopadhyay published from the following locations. This includes writing under the CMDR Garud and Garud Karmadei personas.
 
-- `apps/*/content/blog/**/*.{md,mdx}`
-- `apps/*/content/pages/**/*.{md,mdx}`
+- `content/*/blog/**/*.{md,mdx}`
+- `content/*/pages/**/*.{md,mdx}`
 
 This license permits sharing the material with appropriate attribution, for noncommercial purposes, without distributing adaptations. The Creative Commons legal terms prevail over this summary.
 

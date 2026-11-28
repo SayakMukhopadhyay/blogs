@@ -2,17 +2,13 @@
 
 !package.json
 !package-lock.json
-!tsconfig.base.json
-!apps/sayakm-me/package.json
-!apps/cmdrgarud-blog/package.json
-!apps/garudkarmadei-blog/package.json
-!packages/blog-theme/
-!packages/blog-theme/**
-
-**/.env*
-**/.next
-**/.source
-**/node_modules
-**/out
-**/next-env.d.ts
-**/*.tsbuildinfo
+!tsconfig.json
+!source.config.ts
+!next.config.js
+!postcss.config.js
+!nginx.conf
+!app/
+!components/
+!lib/
+!scripts/
+!content/
