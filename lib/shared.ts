@@ -1,6 +1,7 @@
 import { createGetUrl } from 'fumadocs-core/source';
 
 export const blogRoute = '/';
+export const draftsRoute = '/drafts';
 export const blogImageRoute = '/og/blog';
 export const blogsContentRoute = '/llms.mdx/blog';
 export const blogImageSize = { width: 1200, height: 630 };

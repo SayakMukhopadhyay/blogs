@@ -10,13 +10,13 @@ import { ReadingLayout } from '@/components/blog/reading-layout';
 import { getMDXComponents } from '@/components/mdx';
 import { ScrollControl } from '@/components/scroll-control';
 import { cn } from '@/lib/cn';
-import { pageSource } from '@/lib/source';
+import type { pageSource } from '@/lib/source';
 import { blogSite } from '@/lib/site';
 import { blogImageSize, getPageImageUrl } from '@/lib/shared';
 import { heroCopyColumn, wideContentWidth } from '@/lib/styles';
 
-export default function StandalonePage({ slug }: { slug: string }) {
-  const page = pageSource.getPage([slug]);
+export default function StandalonePage({ slug, source }: { slug: string; source: typeof pageSource }) {
+  const page = source.getPage([slug]);
   if (!page) notFound();
   const MDX = page.data.body;
   const title = (
@@ -60,7 +60,7 @@ export default function StandalonePage({ slug }: { slug: string }) {
         >
           <ReadingLayout rightSidebar={<ArticleContents />}>
             <span id="page-text" className="block h-px" aria-hidden="true" />
-            <MDX components={getMDXComponents({ a: createRelativeLink(pageSource, page) })} />
+            <MDX components={getMDXComponents({ a: createRelativeLink(source, page) })} />
           </ReadingLayout>
         </ContentShell>
       </article>
@@ -69,8 +69,8 @@ export default function StandalonePage({ slug }: { slug: string }) {
   );
 }
 
-export function getStandaloneMetadata(slug: string): Metadata {
-  const page = pageSource.getPage([slug]);
+export function getStandaloneMetadata(slug: string, source: typeof pageSource): Metadata {
+  const page = source.getPage([slug]);
   if (!page) notFound();
 
   return {

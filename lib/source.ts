@@ -5,15 +5,29 @@ import { blogRoute, getPageMarkdownUrl } from '@/lib/shared';
 
 export const blogSource = loader({
   baseUrl: blogRoute,
-  source: toFumadocsSource(blog, []),
+  source: toFumadocsSource(
+    blog.filter((post) => post.draft !== true),
+    [],
+  ),
   plugins: [],
 });
 
 export const pageSource = loader({
   baseUrl: blogRoute,
-  source: toFumadocsSource(pages, []),
+  source: toFumadocsSource(
+    pages.filter((page) => page.draft !== true),
+    [],
+  ),
   plugins: [],
 });
+
+export const previewSources =
+  process.env.NODE_ENV === 'development'
+    ? {
+        blog: loader({ baseUrl: blogRoute, source: toFumadocsSource(blog, []) }),
+        pages: loader({ baseUrl: blogRoute, source: toFumadocsSource(pages, []) }),
+      }
+    : undefined;
 
 export const blogLlms = llms(blogSource, {
   renderUrl: (node, { lang }) => {

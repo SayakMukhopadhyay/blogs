@@ -15,10 +15,12 @@ export function HomeHero({
   site,
   author,
   coverCredit,
+  title = site.description,
 }: {
   site: BlogSite;
   author?: BlogAuthor;
   coverCredit: BlogImageCredit;
+  title?: string;
 }) {
   return (
     <Hero
@@ -52,7 +54,7 @@ export function HomeHero({
               'max-lg:mt-0 max-sm:mb-5',
             )}
           >
-            {site.description}
+            {title}
             <span className={fullStop}>.</span>
           </h1>
           {author?.bio && (

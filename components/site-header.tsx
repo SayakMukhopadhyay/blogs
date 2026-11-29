@@ -7,7 +7,7 @@ import { useHomeLayout } from 'fumadocs-ui/layouts/home';
 import { LinkItem } from 'fumadocs-ui/layouts/shared';
 import { type ComponentProps, useEffect, useRef } from 'react';
 import { cn } from '@/lib/cn';
-import { blogRoute } from '@/lib/shared';
+import { blogRoute, draftsRoute } from '@/lib/shared';
 
 export function SiteHeader({ className, ...props }: ComponentProps<'header'>) {
   const {
@@ -17,6 +17,7 @@ export function SiteHeader({ className, ...props }: ComponentProps<'header'>) {
   } = useHomeLayout();
   const pageLinks = navItems.filter((item) => 'url' in item && item.type !== 'menu' && item.type !== 'icon');
   const pathname = usePathname();
+  const hasHomeHero = pathname === blogRoute || (process.env.NODE_ENV === 'development' && pathname === draftsRoute);
   const headerRef = useRef<HTMLElement>(null);
   const brandRef = useRef<HTMLAnchorElement>(null);
 
@@ -31,7 +32,7 @@ export function SiteHeader({ className, ...props }: ComponentProps<'header'>) {
     function refresh() {
       frame = 0;
       if (!header || !brand) return;
-      const homeTop = pathname === blogRoute && window.scrollY <= 0;
+      const homeTop = hasHomeHero && window.scrollY <= 0;
       header.dataset.homeTop = String(homeTop);
 
       const cutoff = header.getBoundingClientRect().bottom;
@@ -75,14 +76,14 @@ export function SiteHeader({ className, ...props }: ComponentProps<'header'>) {
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
     };
-  }, [pathname]);
+  }, [pathname, hasHomeHero]);
 
   return (
     <header
       {...props}
       ref={headerRef}
       data-site-header=""
-      data-home-top={pathname === blogRoute}
+      data-home-top={hasHomeHero}
       className={cn(
         'sticky top-0 z-40 flex min-h-(--site-header-height) shrink-0 items-center gap-6.25 border-b border-white/10 bg-[#121214f5] px-[max(56px,calc((100%-1600px)/2))] backdrop-blur-xl backdrop-saturate-150 supports-backdrop-filter:bg-[#121214b8] max-lg:gap-5 max-lg:px-8 max-sm:gap-2.5 max-sm:px-5 print:hidden',
         'transition-[background-color,border-color,backdrop-filter] duration-250 ease-in-out motion-reduce:transition-none',
@@ -94,9 +95,9 @@ export function SiteHeader({ className, ...props }: ComponentProps<'header'>) {
         ref={brandRef}
         href={blogRoute}
         className="mr-auto inline-flex shrink-0 transition-opacity duration-250 ease-in-out data-[visible=false]:pointer-events-none data-[visible=false]:opacity-0 focus-visible:opacity-100 focus-visible:transition-none motion-reduce:transition-none"
-        data-visible={pathname !== blogRoute}
-        inert={pathname === blogRoute}
-        aria-hidden={pathname === blogRoute || undefined}
+        data-visible={!hasHomeHero}
+        inert={hasHomeHero}
+        aria-hidden={hasHomeHero || undefined}
         aria-label={typeof nav?.title === 'string' ? `${nav.title} home` : 'Blog home'}
       >
         <Image

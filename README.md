@@ -44,7 +44,7 @@ npm run build
 
 Paths in this section are relative to the chosen `content/<profile>/` directory. Use lowercase, kebab-case `.md` or `.mdx` filenames. The filename determines the root URL, such as `/my-new-post`. Use MDX for JSX, including authored HTML elements.
 
-Put posts in `blog/` and set `draft: true` while a post is unfinished. Drafts are visible in dev for review. The production build skips them before generating the collections used by routes, listings, search, RSS, and LLM exports.
+Put posts in `blog/` and set `draft: true` while a post is unfinished. Open **Drafts** beside **Tags** in dev to preview drafts. The homepage, tags, search, RSS, and LLM exports show published content in both modes. Production builds exclude the Drafts menu and routes.
 
 ```yaml
 ---
@@ -70,7 +70,7 @@ Add `featured: true` to at most one post per blog to select the homepage's Featu
 
 ### Standalone pages
 
-Put standalone documents in `pages/`. They use `title` and optional `description`, `updated`, `image`, `imageAlt`, `imageCredit`, and image-specific `imageCredits` frontmatter. Set `draft: true` to preview an unfinished page in dev. The primary image in frontmatter supplies the page hero and attribution. Pages without an image receive a text heading.
+Put standalone documents in `pages/`. They use `title` and optional `description`, `updated`, `image`, `imageAlt`, `imageCredit`, and image-specific `imageCredits` frontmatter. Set `draft: true` to preview an unfinished page from the Drafts list in dev. The primary image in frontmatter supplies the page hero and attribution. Pages without an image receive a text heading.
 
 The shared `[slug]` entry point makes each published document available at its filename-derived root URL, and navigation derives from `pageSource`. Standalone pages share article prose, image rendering, and contents navigation. Blog feeds, tags, search, and LLM exports use the post collection.
 

@@ -1,5 +1,5 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
-import { gitConfig } from '@/lib/shared';
+import { draftsRoute, gitConfig } from '@/lib/shared';
 import type { BlogSite } from '@/lib/site';
 
 export function baseOptions(site: BlogSite): BaseLayoutProps {
@@ -8,6 +8,7 @@ export function baseOptions(site: BlogSite): BaseLayoutProps {
       title: site.name,
     },
     links: [
+      ...(process.env.NODE_ENV === 'development' ? [{ text: 'Drafts', url: draftsRoute }] : []),
       { text: 'Tags', url: '/tags', active: 'nested-url' },
       ...site.pages.map((page) => ({ text: page.title, url: page.url, active: 'url' as const })),
     ],

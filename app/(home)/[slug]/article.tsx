@@ -7,7 +7,7 @@ import { getMDXComponents } from '@/components/mdx';
 import { findPost, getPosts } from '@/lib/blog';
 import { blogAuthors, blogSite } from '@/lib/site';
 import { blogImageSize, getPageImageUrl } from '@/lib/shared';
-import { blogSource } from '@/lib/source';
+import type { blogSource } from '@/lib/source';
 import { ArticleHero } from '@/components/blog/article-hero';
 import { ArticleContents, ArticleContentsPopover } from '@/components/blog/article-contents';
 import { ContentShell } from '@/components/blog/content-shell';
@@ -18,9 +18,9 @@ import { TOCProvider } from 'fumadocs-ui/components/toc';
 import { cn } from '@/lib/cn';
 import { articleRailPane, eyebrow, fullStop } from '@/lib/styles';
 
-export default function ArticlePage({ slug }: { slug: string }) {
-  const page = blogSource.getPage([slug]);
-  const found = page && findPost(getPosts(blogSource.getPages(), blogAuthors), page.url);
+export default function ArticlePage({ slug, source }: { slug: string; source: typeof blogSource }) {
+  const page = source.getPage([slug]);
+  const found = page && findPost(getPosts(source.getPages(), blogAuthors), page.url);
   if (!page || !found) notFound();
 
   const { post, newer, older } = found;
@@ -97,7 +97,7 @@ export default function ArticlePage({ slug }: { slug: string }) {
             rightSidebar={<ArticleContents />}
           >
             <span id="article-text" className="block h-px" aria-hidden="true" />
-            <MDX components={getMDXComponents({ a: createRelativeLink(blogSource, page) })} />
+            <MDX components={getMDXComponents({ a: createRelativeLink(source, page) })} />
           </ReadingLayout>
           <BlogPostNav
             newer={newer}
@@ -115,8 +115,8 @@ export default function ArticlePage({ slug }: { slug: string }) {
   );
 }
 
-export function getArticleMetadata(slug: string): Metadata {
-  const page = blogSource.getPage([slug]);
+export function getArticleMetadata(slug: string, source: typeof blogSource): Metadata {
+  const page = source.getPage([slug]);
   if (!page) notFound();
 
   return {
