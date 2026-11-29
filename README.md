@@ -137,7 +137,7 @@ GitHub Actions validates each selected site, builds an image from the same sourc
 
 [pipeline.yaml](.github/workflows/pipeline.yaml) starts on pushes to `main`, pull requests targeting `main`, and manual dispatches. [detect-delivery-changes.yaml](.github/workflows/detect-delivery-changes.yaml) checks the full push range or the PR changes from its merge base. Changes under `content/<profile>/` select that profile. Shared app, build, or delivery changes select all three. For a manual run, choose one environment or `all` to deliver that selection directly.
 
-[deliver-blogs.yaml](.github/workflows/deliver-blogs.yaml) runs formatting, lint, and TypeScript checks, then builds and validates the selected profile's static export. Each selected site runs independently. Pushes and manual runs on `main` also publish and promote the image for each site that passes validation.
+[deliver-blogs.yaml](.github/workflows/deliver-blogs.yaml) runs formatting, lint, and TypeScript checks and validates each selected profile's static export in the build stage. Pushes and manual runs on `main` publish after all selected builds pass, then update Landscape after all selected images publish successfully.
 
 ### Kubernetes delivery
 

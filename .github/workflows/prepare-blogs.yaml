@@ -3,34 +3,38 @@ name: Prepare Blogs
 on:
   workflow_call:
     inputs:
-      environment:
-        description: Site GitHub Environment and blog profile
+      environments:
+        description: JSON list of selected GitHub Environments
         required: true
         type: string
     outputs:
       image-tag:
-        description: Published image tag for the selected blog
-        value: ${{ jobs.publish-image.outputs.image-tag }}
+        description: Published image tag shared by the selected blogs
+        value: ${{ jobs.publish-images.outputs.image-tag }}
 
 permissions: {}
 
 jobs:
-  publish-image:
-    name: Publish blog image
+  publish-images:
+    name: Publish ${{ matrix.environment }} image
     if: >-
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment:
-      name: ${{ inputs.environment }}
+      name: ${{ matrix.environment }}
       url: ${{ vars.SITE_URL }}
     concurrency:
-      group: publish-${{ inputs.environment }}
+      group: publish-${{ matrix.environment }}
       queue: max
     permissions:
       contents: read
       id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: ${{ fromJSON(inputs.environments) }}
     env:
       IMAGE_TAG: build-${{ github.sha }}
     outputs:
@@ -53,11 +57,11 @@ jobs:
           version: ${{ env.IMAGE_TAG }}
           registry: ${{ vars.AZURE_ACR_LOGIN_SERVER }}
           image-repository: blogs
-          component: ${{ inputs.environment }}
+          component: ${{ matrix.environment }}
           username: ${{ steps.acr-token.outputs.username }}
           password: ${{ steps.acr-token.outputs.access-token }}
           build-args: |
-            BLOG_SITE=${{ inputs.environment }}
+            BLOG_SITE=${{ matrix.environment }}
             BLOG_IMAGE_TITLE=${{ vars.SITE_TITLE }}
             BLOG_IMAGE_DESCRIPTION=${{ vars.SITE_DESCRIPTION }}
             BLOG_IMAGE_URL=${{ vars.SITE_URL }}

@@ -3,8 +3,8 @@ name: Deliver Blogs
 on:
   workflow_call:
     inputs:
-      environment:
-        description: Site GitHub Environment and blog profile
+      environments:
+        description: JSON list of selected GitHub Environments
         required: true
         type: string
     secrets:
@@ -16,13 +16,17 @@ permissions: {}
 
 jobs:
   build-blogs:
-    name: Build blog
+    name: Build ${{ matrix.environment }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: ${{ fromJSON(inputs.environments) }}
     env:
-      BLOG_SITE: ${{ inputs.environment }}
+      BLOG_SITE: ${{ matrix.environment }}
 
     steps:
       - name: Checkout and install Node dependencies
@@ -56,7 +60,7 @@ jobs:
       id-token: write
     uses: $/.github/workflows/prepare-blogs.yaml
     with:
-      environment: ${{ inputs.environment }}
+      environments: ${{ inputs.environments }}
 
   deploy-blogs:
     name: Deploy Blogs
@@ -66,7 +70,7 @@ jobs:
     permissions: {}
     uses: $/.github/workflows/deploy.yaml
     with:
-      environment: ${{ inputs.environment }}
+      environments: ${{ inputs.environments }}
       image-tag: ${{ needs.prepare-blogs.outputs.image-tag }}
     secrets:
       GITOPS_APP_PRIVATE_KEY: ${{ secrets.GITOPS_APP_PRIVATE_KEY }}
