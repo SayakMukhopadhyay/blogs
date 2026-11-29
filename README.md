@@ -152,13 +152,15 @@ Set the shared Azure variables once under **Settings → Secrets and variables �
 | `AZURE_SUBSCRIPTION_ID`  | Subscription ID of the personal registry                 |
 | `AZURE_ACR_LOGIN_SERVER` | `sayakm-gzgnczeparachshy.azurecr.io`                     |
 
-Publish and Deploy use the same GitHub Environment for each site. In **Settings → Environments**, restrict each site environment to the `main` branch and set `GITOPS_CHART_NAME` to `blogs`. The publish job uses `SITE_TITLE`, `SITE_DESCRIPTION`, and `SITE_URL` for the OCI image metadata. [GitHub environment variable setup](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables#creating-configuration-variables-for-an-environment)
+Publish and Deploy use the same GitHub Environment for each site. In **Settings → Environments**, restrict each site environment to the `main` branch. The publish job uses `SITE_TITLE`, `SITE_DESCRIPTION`, and `SITE_URL` for the OCI image metadata. [GitHub environment variable setup](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables#creating-configuration-variables-for-an-environment)
 
-| GitHub Environment   | `SITE_URL`                   | `SITE_TITLE`   | `SITE_DESCRIPTION`         | `GITOPS_ENVIRONMENT`                       |
-| -------------------- | ---------------------------- | -------------- | -------------------------- | ------------------------------------------ |
-| `cmdrgarud-blog`     | `https://cmdrgarud.blog`     | CMDR Garud     | Into the Black             | `hetzner-fsn1-dc4-prod/cmdrgarud-blog`     |
-| `garudkarmadei-blog` | `https://garudkarmadei.blog` | Garud Karmadei | The diary of Garud         | `hetzner-fsn1-dc4-prod/garudkarmadei-blog` |
-| `sayakm-me`          | `https://sayakm.me`          | Sayak's Blog   | Overengineering everything | `hetzner-fsn1-dc4-prod/sayakm-me`          |
+| GitHub Environment   | `SITE_URL`                   | `SITE_TITLE`   | `SITE_DESCRIPTION`         |
+| -------------------- | ---------------------------- | -------------- | -------------------------- |
+| `cmdrgarud-blog`     | `https://cmdrgarud.blog`     | CMDR Garud     | Into the Black             |
+| `garudkarmadei-blog` | `https://garudkarmadei.blog` | Garud Karmadei | The diary of Garud         |
+| `sayakm-me`          | `https://sayakm.me`          | Sayak's Blog   | Overengineering everything |
+
+Set the repository variables `GITOPS_CHART_NAME` to `blogs` and `GITOPS_ENVIRONMENT_PREFIX` to `hetzner-fsn1-dc4-prod`. Deploy appends `/<profile>` to the prefix to select the Landscape environment.
 
 The deploy workflow uses the repository variable `GITOPS_APP_CLIENT_ID` and repository secret `GITOPS_APP_PRIVATE_KEY`. The GitHub App needs Contents write access to `SayakMukhopadhyay/k8s-landscape-charts` and permission to update `main`.
 

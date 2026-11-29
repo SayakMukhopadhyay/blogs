@@ -46,6 +46,6 @@ jobs:
         uses: SayakMukhopadhyay/github-actions/static-site-update-deploy@v1
         with:
           token: ${{ steps.gitops-token.outputs.token }}
-          environment: ${{ vars.GITOPS_ENVIRONMENT }}
+          environment: ${{ vars.GITOPS_ENVIRONMENT_PREFIX }}/${{ inputs.environment }}
           chart-name: ${{ vars.GITOPS_CHART_NAME }}
           image-version: ${{ inputs.image-tag }}
