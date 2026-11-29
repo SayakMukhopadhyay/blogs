@@ -2,46 +2,39 @@ name: Prepare Blogs
 
 on:
   workflow_call:
+    inputs:
+      environment:
+        description: Site GitHub Environment and blog profile
+        required: true
+        type: string
     outputs:
       image-tag:
-        description: Published documentation image tag for all three images
-        value: ${{ jobs.publish-images.outputs.image-tag }}
+        description: Published image tag for the selected blog
+        value: ${{ jobs.publish-image.outputs.image-tag }}
 
 permissions: {}
 
 jobs:
-  publish-images:
-    name: Publish ${{ matrix.app }} image
+  publish-image:
+    name: Publish blog image
     if: >-
-      github.event_name == 'push' ||
-      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment:
-      name: blogs
-      url: ${{ vars[matrix.url-variable] }}
+      name: ${{ inputs.environment }}
+      url: ${{ vars.SITE_URL }}
+    concurrency:
+      group: publish-${{ inputs.environment }}
+      queue: max
     permissions:
       contents: read
       id-token: write
+    env:
+      IMAGE_TAG: build-${{ github.sha }}
     outputs:
-      image-tag: ${{ steps.image.outputs.image-reference != '' && format('build-{0}', github.sha) || '' }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - app: cmdrgarud-blog
-            title: CMDR Garud
-            description: Into the Black
-            url-variable: BLOGS_CMDRGARUD_BLOG_URL
-          - app: garudkarmadei-blog
-            title: Garud Karmadei
-            description: The diary of Garud
-            url-variable: BLOGS_GARUDKARMADEI_BLOG_URL
-          - app: sayakm-me
-            title: Sayak's Blog
-            description: Overengineering everything
-            url-variable: BLOGS_SAYAKM_ME_URL
-
+      image-tag: ${{ steps.image.outputs.image-reference != '' && env.IMAGE_TAG || '' }}
     steps:
       - id: acr-token
         name: Create short-lived ACR access token
@@ -56,16 +49,16 @@ jobs:
         name: Build and publish the site image
         uses: SayakMukhopadhyay/github-actions/image-build-push@v1
         with:
-          tag: build-${{ github.sha }}
-          version: build-${{ github.sha }}
+          tag: ${{ env.IMAGE_TAG }}
+          version: ${{ env.IMAGE_TAG }}
           registry: ${{ vars.AZURE_ACR_LOGIN_SERVER }}
           image-repository: blogs
-          component: ${{ matrix.app }}
+          component: ${{ inputs.environment }}
           username: ${{ steps.acr-token.outputs.username }}
           password: ${{ steps.acr-token.outputs.access-token }}
           build-args: |
-            BLOG_SITE=${{ matrix.app }}
-            BLOG_IMAGE_TITLE=${{ matrix.title }}
-            BLOG_IMAGE_DESCRIPTION=${{ matrix.description }}
-            BLOG_IMAGE_URL=${{ vars[matrix.url-variable] }}
+            BLOG_SITE=${{ inputs.environment }}
+            BLOG_IMAGE_TITLE=${{ vars.SITE_TITLE }}
+            BLOG_IMAGE_DESCRIPTION=${{ vars.SITE_DESCRIPTION }}
+            BLOG_IMAGE_URL=${{ vars.SITE_URL }}
           push: 'true'

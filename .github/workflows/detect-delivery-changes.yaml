@@ -3,9 +3,9 @@ name: Detect Delivery Changes
 on:
   workflow_call:
     outputs:
-      blogs-changed:
-        description: Whether blog delivery inputs changed in the selected event range
-        value: ${{ jobs.detect-changes.outputs.blogs-changed }}
+      environments:
+        description: JSON list of selected GitHub Environments
+        value: ${{ jobs.detect-changes.outputs.environments }}
 
 permissions: {}
 
@@ -17,13 +17,14 @@ jobs:
     permissions:
       contents: read
     outputs:
-      blogs-changed: ${{ steps.blogs.outputs.changed == 'true' }}
+      environments: ${{ steps.selection.outputs.environments }}
 
     steps:
       - name: Checkout event commit history
+        if: github.event_name == 'pull_request'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
           fetch-tags: false
           persist-credentials: false
@@ -34,18 +35,69 @@ jobs:
 
       - id: event-range
         name: Resolve event range
+        if: github.event_name == 'pull_request'
         shell: pwsh
         env:
           EVENT_NAME: ${{ github.event_name }}
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          SELECTED_SHA: ${{ github.sha }}
         run: ./.github/scripts/Resolve-DeliveryEventRange.ps1
 
-      - id: blogs
-        name: Detect blog delivery changes
+      - id: shared
+        name: Detect shared delivery changes
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
         uses: SayakMukhopadhyay/github-actions/is-file-changed@v1
         with:
           base-ref: ${{ steps.event-range.outputs.base-ref }}
           head-ref: ${{ steps.event-range.outputs.head-ref }}
-          pattern: '^(?:\.github/(?:scripts/Resolve-DeliveryEventRange\.ps1|workflows/(?:deploy|detect-delivery-changes|deliver-blogs|pipeline|prepare-blogs)\.yaml)|\.dockerignore|\.nvmrc|Dockerfile|nginx\.conf|package(?:-lock)?\.json|(?:next|postcss)\.config\.js|source\.config\.ts|tsconfig\.json|(?:app|components|content|lib)/.+)$'
+          pattern: '^(?:\.github/(?:scripts/Resolve-DeliveryEventRange\.ps1|workflows/(?:deploy|detect-delivery-changes|deliver-blogs|pipeline|prepare-blogs)\.yaml)|\.dockerignore|\.nvmrc|\.prettier(?:ignore|rc\.json)|Dockerfile|nginx\.conf|package(?:-lock)?\.json|(?:eslint|next|postcss)\.config\.js|source\.config\.ts|tsconfig\.json|(?:app|components|lib)/.+)$'
+
+      - id: cmdrgarud-blog
+        name: Detect CMDR Garud content changes
+        if: github.event_name != 'workflow_dispatch' && steps.shared.outputs.changed != 'true'
+        uses: SayakMukhopadhyay/github-actions/is-file-changed@v1
+        with:
+          base-ref: ${{ steps.event-range.outputs.base-ref }}
+          head-ref: ${{ steps.event-range.outputs.head-ref }}
+          pattern: '^content/cmdrgarud-blog/'
+
+      - id: garudkarmadei-blog
+        name: Detect Garud Karmadei content changes
+        if: github.event_name != 'workflow_dispatch' && steps.shared.outputs.changed != 'true'
+        uses: SayakMukhopadhyay/github-actions/is-file-changed@v1
+        with:
+          base-ref: ${{ steps.event-range.outputs.base-ref }}
+          head-ref: ${{ steps.event-range.outputs.head-ref }}
+          pattern: '^content/garudkarmadei-blog/'
+
+      - id: sayakm-me
+        name: Detect sayakm.me content changes
+        if: github.event_name != 'workflow_dispatch' && steps.shared.outputs.changed != 'true'
+        uses: SayakMukhopadhyay/github-actions/is-file-changed@v1
+        with:
+          base-ref: ${{ steps.event-range.outputs.base-ref }}
+          head-ref: ${{ steps.event-range.outputs.head-ref }}
+          pattern: '^content/sayakm-me/'
+
+      - id: selection
+        name: Select delivery environments
+        shell: pwsh
+        env:
+          REQUESTED_ENVIRONMENT: ${{ github.event.inputs.environment }}
+          SHARED_CHANGED: ${{ steps.shared.outputs.changed }}
+          CMDRGARUD_CHANGED: ${{ steps.cmdrgarud-blog.outputs.changed }}
+          GARUDKARMADEI_CHANGED: ${{ steps.garudkarmadei-blog.outputs.changed }}
+          SAYAKM_CHANGED: ${{ steps.sayakm-me.outputs.changed }}
+        run: |
+          $contentChanges = [ordered]@{
+            'cmdrgarud-blog' = $env:CMDRGARUD_CHANGED
+            'garudkarmadei-blog' = $env:GARUDKARMADEI_CHANGED
+            'sayakm-me' = $env:SAYAKM_CHANGED
+          }
+          $selected = @(foreach ($environment in $contentChanges.Keys) {
+            if ($env:REQUESTED_ENVIRONMENT -in @('all', $environment) -or
+                $env:SHARED_CHANGED -eq 'true' -or $contentChanges[$environment] -eq 'true') {
+              $environment
+            }
+          })
+          "environments=$(ConvertTo-Json -InputObject $selected -Compress)" >> $env:GITHUB_OUTPUT

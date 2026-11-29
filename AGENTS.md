@@ -36,7 +36,7 @@ Update the root `ASSET-CREDITS.md` whenever image media is added, replaced, or r
 
 ## Deployment
 
-Build and validate all three profiles before publishing private images to the personal Azure Container Registry. Promote the common tag to Landscape serially after all three images publish. Verify that Kubernetes pulls all three images and completes their rollouts before switching DNS. Keep all three sites accessible anonymously. Keep delivery change detection aligned with production build inputs.
+Build and validate each selected profile before publishing its private image to the personal Azure Container Registry. Promote each published tag to Landscape independently and serialize the GitOps writes. Verify that Kubernetes pulls the images and completes their rollouts before switching DNS. Keep all three sites accessible anonymously. Keep delivery change detection aligned with production build inputs.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

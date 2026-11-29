@@ -133,36 +133,38 @@ When cross-posting to DEV, enable **Mark the RSS source as canonical URL by defa
 
 ## Deployment
 
-GitHub Actions validates each site, builds an image from the same source revision, and promotes the published image tag in Landscape. Argo CD reconciles the chart changes to the cluster.
+GitHub Actions validates each selected site, builds an image from the same source revision, and commits the published image tag to Landscape. Argo CD reconciles the chart changes to the cluster.
 
-[pipeline.yaml](.github/workflows/pipeline.yaml) starts on pushes to `main`, pull requests targeting `main`, and manual dispatches. [detect-delivery-changes.yaml](.github/workflows/detect-delivery-changes.yaml) checks the full push range, the PR changes from its merge base, or the selected commit against its first parent for a manual run. Delivery inputs include the root application, profile content and assets, build configuration, and delivery workflows.
+[pipeline.yaml](.github/workflows/pipeline.yaml) starts on pushes to `main`, pull requests targeting `main`, and manual dispatches. [detect-delivery-changes.yaml](.github/workflows/detect-delivery-changes.yaml) checks the full push range or the PR changes from its merge base. Changes under `content/<profile>/` select that profile. Shared app, build, or delivery changes select all three. For a manual run, choose one environment or `all` to deliver that selection directly.
 
-[deliver-blogs.yaml](.github/workflows/deliver-blogs.yaml) runs formatting, lint, and TypeScript checks, then builds and validates all three static exports when delivery inputs match. Matching PRs and manual runs on other branches validate only. Matching pushes and manual runs on `main` in the Blogs source repository also publish and promote the images.
+[deliver-blogs.yaml](.github/workflows/deliver-blogs.yaml) runs formatting, lint, and TypeScript checks, then builds and validates the selected profile's static export. Each selected site runs independently. Pushes and manual runs on `main` also publish and promote the image for each site that passes validation.
 
 ### Kubernetes delivery
 
 [prepare-blogs.yaml](.github/workflows/prepare-blogs.yaml) builds one image per profile using the root [Dockerfile](Dockerfile). The image packages that profile's static export and serves it with unprivileged NGINX on port `8080`, with a health probe at `/healthz`.
 
-Before landing these workflows on `main`, configure the single `blogs` GitHub Environment.
+Set the shared Azure variables once under **Settings → Secrets and variables → Actions → Variables**. If a variable is missing at repository scope, use its current value from the `blogs` environment.
 
-1. Create or select `blogs` under **Settings → Environments**.
-2. Record the three `BLOGS_*_URL` values under **Settings → Secrets and variables → Actions → Variables**, then remove their repository entries.
-3. Under **Settings → Environments → blogs → Environment variables**, set the variables below. Include the trailing slash in the GitOps prefix and use the ACR login server hostname as shown. [GitHub environment variable setup](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables#creating-configuration-variables-for-an-environment)
+| Repository variable      | Value                                                    |
+| ------------------------ | -------------------------------------------------------- |
+| `AZURE_CLIENT_ID`        | Client ID of the personal user-assigned managed identity |
+| `AZURE_TENANT_ID`        | Microsoft Entra tenant ID of that identity               |
+| `AZURE_SUBSCRIPTION_ID`  | Subscription ID of the personal registry                 |
+| `AZURE_ACR_LOGIN_SERVER` | `sayakm-gzgnczeparachshy.azurecr.io`                     |
 
-| Environment variable           | Value                                                    |
-| ------------------------------ | -------------------------------------------------------- |
-| `BLOGS_CMDRGARUD_BLOG_URL`     | `https://cmdrgarud.blog`                                 |
-| `BLOGS_GARUDKARMADEI_BLOG_URL` | `https://garudkarmadei.blog`                             |
-| `BLOGS_SAYAKM_ME_URL`          | `https://sayakm.me`                                      |
-| `GITOPS_ENVIRONMENT_PREFIX`    | `hetzner-fsn1-dc4-prod/`                                 |
-| `AZURE_CLIENT_ID`              | Client ID of the personal user-assigned managed identity |
-| `AZURE_TENANT_ID`              | Microsoft Entra tenant ID of that identity               |
-| `AZURE_SUBSCRIPTION_ID`        | Subscription ID of the personal registry                 |
-| `AZURE_ACR_LOGIN_SERVER`       | `sayakm-gzgnczeparachshy.azurecr.io`                     |
+Publish and Deploy use the same GitHub Environment for each site. In **Settings → Environments**, restrict each site environment to the `main` branch and set `GITOPS_CHART_NAME` to `blogs`. The publish job uses `SITE_TITLE`, `SITE_DESCRIPTION`, and `SITE_URL` for the OCI image metadata. [GitHub environment variable setup](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables#creating-configuration-variables-for-an-environment)
 
-The publish and deploy jobs use `vars[matrix.url-variable]` for their GitHub deployment links. Publishing also uses that value for the image's OCI URL label. GitHub creates a deployment record for each publish and GitOps job.
+| GitHub Environment   | `SITE_URL`                   | `SITE_TITLE`   | `SITE_DESCRIPTION`         | `GITOPS_ENVIRONMENT`                       |
+| -------------------- | ---------------------------- | -------------- | -------------------------- | ------------------------------------------ |
+| `cmdrgarud-blog`     | `https://cmdrgarud.blog`     | CMDR Garud     | Into the Black             | `hetzner-fsn1-dc4-prod/cmdrgarud-blog`     |
+| `garudkarmadei-blog` | `https://garudkarmadei.blog` | Garud Karmadei | The diary of Garud         | `hetzner-fsn1-dc4-prod/garudkarmadei-blog` |
+| `sayakm-me`          | `https://sayakm.me`          | Sayak's Blog   | Overengineering everything | `hetzner-fsn1-dc4-prod/sayakm-me`          |
 
-The three private images are tagged `sayakm-gzgnczeparachshy.azurecr.io/blogs/<app>:build-<source-sha>`. As in Andromeda Docs, the shared `azure-acr-token` action signs in to Azure with GitHub OIDC and supplies a short-lived ACR login to `image-build-push`. Once all three images are published, [deploy.yaml](.github/workflows/deploy.yaml) promotes their common tag by updating `staticSites.image.tag` one site at a time in `blogs/envs/hetzner-fsn1-dc4-prod/<app>/values.yaml`.
+The deploy workflow uses the repository variable `GITOPS_APP_CLIENT_ID` and repository secret `GITOPS_APP_PRIVATE_KEY`. The GitHub App needs Contents write access to `SayakMukhopadhyay/k8s-landscape-charts` and permission to update `main`.
+
+The private images use `sayakm-gzgnczeparachshy.azurecr.io/blogs/<profile>:build-<source-sha>`. The shared `azure-acr-token` action signs in to Azure with GitHub OIDC and supplies a short-lived ACR login to `image-build-push`. Once a site image is published, [deploy.yaml](.github/workflows/deploy.yaml) updates `staticSites.image.tag` in `blogs/envs/hetzner-fsn1-dc4-prod/<profile>/values.yaml`.
+
+Publishing queues by site. Landscape writes share a queue across Blogs runs. The queues order jobs by when they arrive, so an older run can reach Deploy after a newer one. Other repositories have their own GitHub Actions queues.
 
 To build and run an image locally, set `BLOG_SITE` to the profile ID.
 
@@ -176,21 +178,22 @@ docker run --rm --read-only --tmpfs /tmp:rw,mode=1777 --publish 127.0.0.1:8080:8
 Use a personal Azure Container Registry with anonymous pulls disabled. The GitHub-hosted runner and the Kubernetes nodes both need network access to its registry endpoints. All three blog hostnames serve anonymous requests.
 
 1. Confirm that the personal ACR's **Overview → Login server** matches `sayakm-gzgnczeparachshy.azurecr.io`. The three Landscape wrappers use this hostname with their `blogs/<app>` paths.
-2. In Azure **Managed Identities**, create a dedicated user-assigned managed identity in the personal subscription. On the identity, open **Settings → Federated credentials → Add Credential**. The **GitHub Actions deploying Azure resources** scenario uses owner `SayakMukhopadhyay`, repository `blogs`, entity type **Environment**, and environment `blogs`. Confirm issuer `https://token.actions.githubusercontent.com`, audience `api://AzureADTokenExchange`, and the exact subject below. Limit the GitHub `blogs` environment's deployment branches to `main`. [Microsoft managed identity federation setup](https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation-create-trust-user-assigned-managed-identity#configure-a-federated-identity-credential-on-a-user-assigned-managed-identity) · [GitHub OIDC subjects](https://docs.github.com/en/actions/reference/security/oidc#example-subject-claims)
+2. In Azure **Managed Identities**, open the existing user-assigned publisher identity. Under **Settings → Federated credentials → Add Credential**, add one credential for each site. In **GitHub Actions deploying Azure resources**, use owner `SayakMukhopadhyay`, repository `blogs`, entity type **Environment**, and the site environment from the table. All three use issuer `https://token.actions.githubusercontent.com` and audience `api://AzureADTokenExchange`. [Microsoft managed identity federation setup](https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation-create-trust-user-assigned-managed-identity#configure-a-federated-identity-credential-on-a-user-assigned-managed-identity) · [GitHub OIDC subjects](https://docs.github.com/en/actions/reference/security/oidc#example-subject-claims)
 
-   | GitHub subject format | Azure federated credential subject                                    |
-   | --------------------- | --------------------------------------------------------------------- |
-   | Immutable default     | `repo:SayakMukhopadhyay@<owner-id>/blogs@<repo-id>:environment:blogs` |
-   | Name-based default    | `repo:SayakMukhopadhyay/blogs:environment:blogs`                      |
+   | GitHub Environment   | Name-based OIDC subject                                       |
+   | -------------------- | ------------------------------------------------------------- |
+   | `cmdrgarud-blog`     | `repo:SayakMukhopadhyay/blogs:environment:cmdrgarud-blog`     |
+   | `garudkarmadei-blog` | `repo:SayakMukhopadhyay/blogs:environment:garudkarmadei-blog` |
+   | `sayakm-me`          | `repo:SayakMukhopadhyay/blogs:environment:sayakm-me`          |
 
-   Confirm the repository's subject format before creating the credential. Repositories created after July 15, 2026 use the immutable default. If the GitHub preset supplies a different subject, use **Other issuer** to enter the exact subject for the `blogs` job. The following read-only checks show the repository creation date, IDs, and OIDC subject settings. [GitHub immutable OIDC subjects](https://docs.github.com/en/actions/reference/security/oidc#immutable-subject-claims) · [GitHub OIDC API](https://docs.github.com/en/rest/actions/oidc#get-the-customization-template-for-an-oidc-subject-claim-for-a-repository)
+   Confirm the repository's subject format before creating the credentials. For immutable subjects, use `repo:SayakMukhopadhyay@<owner-id>/blogs@<repo-id>:environment:<environment>` for each site. If the Azure preset supplies a different subject, use **Other issuer** to enter the exact subject for that site. The following read-only checks show the repository creation date, IDs, and OIDC subject settings. [GitHub immutable OIDC subjects](https://docs.github.com/en/actions/reference/security/oidc#immutable-subject-claims) · [GitHub OIDC API](https://docs.github.com/en/rest/actions/oidc#get-the-customization-template-for-an-oidc-subject-claim-for-a-repository)
 
    ```sh
    gh api repos/SayakMukhopadhyay/blogs --jq '{created_at, owner_id: .owner.id, repo_id: .id}'
    gh api -H 'X-GitHub-Api-Version: 2026-03-10' repos/SayakMukhopadhyay/blogs/actions/oidc/customization/sub
    ```
 
-3. Check the registry's permission mode under **Properties**. In the ACR resource's **Access control (IAM)**, assign the publisher role to the new managed identity.
+3. Check the registry's permission mode under **Properties**. In the ACR resource's **Access control (IAM)**, confirm the publisher role on the existing managed identity.
 
    | ACR permission mode                         | Publisher role                                                                                                                                        |
    | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -212,7 +215,7 @@ The External Secrets `ACRAccessToken` generator uses the namespaced service acco
 
 ### Complete the cutover
 
-1. Complete [private registry setup](#private-registry-setup) and configure the `blogs` variables under [Kubernetes delivery](#kubernetes-delivery). Set the GitOps App's `GITOPS_APP_CLIENT_ID` variable and `GITOPS_APP_PRIVATE_KEY` secret in the Blogs repository. The App needs Contents write access and permission to update `main` in `SayakMukhopadhyay/k8s-landscape-charts`. Review and land the three chart wrappers with the verified personal ACR hostname and the Traefik origin grants. Reconcile the production External Secrets release before activating the Blogs ApplicationSet.
+1. Complete [private registry setup](#private-registry-setup) and configure the repository variables, site environments, and GitOps App credentials under [Kubernetes delivery](#kubernetes-delivery). Review and land the three chart wrappers with the verified personal ACR hostname and the Traefik origin grants. Reconcile the production External Secrets release before activating the Blogs ApplicationSet.
 2. Confirm the Cloudflare account, KFlared provider and accepted zones, edge certificates, and any aliases or redirect rules for each domain. The current personal provider covers `sayakm.me`. Confirm or configure provider coverage for both `.blog` zones before creating their bindings. KFlared checks the zone allowlist even with DNS automation disabled, and each binding's provider reference is immutable. Record the existing DNS targets and proxy settings, and confirm the production hostnames allow anonymous requests without Cloudflare Access login.
 3. Land the Blogs workflow on `main` after the chart wrappers are in place. Confirm the personal ACR contains all three `blogs/<app>:build-<source-sha>` images and that all three Landscape wrappers pin that tag. Check each image's OCI URL label and each GitHub deployment link against its site URL.
 4. Land `product/blogs.yaml` in `k8s-landscape-appsets` once all three wrapper tags are valid. Its merge starts Argo CD reconciliation. In each `blogs-<app>` namespace, wait for `ExternalSecret/personal-acr-token` to be Ready and confirm the generated Secret's type is `kubernetes.io/dockerconfigjson`. Verify each Deployment rollout completes and its Pod events show a successful node pull of the new tag. Check that the Services are healthy and the HTTPRoutes report `Accepted` and `ResolvedRefs`. Forward Traefik's ClusterIP in one terminal.

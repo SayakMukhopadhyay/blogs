@@ -3,12 +3,8 @@ name: Deploy Blogs
 on:
   workflow_call:
     inputs:
-      deployment-environment:
+      environment:
         description: GitHub Environment selected by the pipeline
-        required: true
-        type: string
-      chart-name:
-        description: Static-site wrapper chart being deployed
         required: true
         type: string
       image-tag:
@@ -24,24 +20,16 @@ permissions: {}
 
 jobs:
   deploy:
-    name: Update GitOps deployment for ${{ matrix.app }}
+    name: Update GitOps deployment
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
-      name: ${{ inputs.deployment-environment }}
-      url: ${{ vars[matrix.url-variable] }}
+      name: ${{ inputs.environment }}
+      url: ${{ vars.SITE_URL }}
     permissions: {}
-    strategy:
-      fail-fast: false
-      max-parallel: 1
-      matrix:
-        include:
-          - app: cmdrgarud-blog
-            url-variable: BLOGS_CMDRGARUD_BLOG_URL
-          - app: garudkarmadei-blog
-            url-variable: BLOGS_GARUDKARMADEI_BLOG_URL
-          - app: sayakm-me
-            url-variable: BLOGS_SAYAKM_ME_URL
+    concurrency:
+      group: landscape-promotion
+      queue: max
 
     steps:
       - id: gitops-token
@@ -58,6 +46,6 @@ jobs:
         uses: SayakMukhopadhyay/github-actions/static-site-update-deploy@v1
         with:
           token: ${{ steps.gitops-token.outputs.token }}
-          environment: ${{ vars.GITOPS_ENVIRONMENT_PREFIX }}${{ matrix.app }}
-          chart-name: ${{ inputs.chart-name }}
+          environment: ${{ vars.GITOPS_ENVIRONMENT }}
+          chart-name: ${{ vars.GITOPS_CHART_NAME }}
           image-version: ${{ inputs.image-tag }}

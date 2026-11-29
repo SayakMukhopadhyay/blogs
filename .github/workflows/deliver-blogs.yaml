@@ -2,6 +2,11 @@ name: Deliver Blogs
 
 on:
   workflow_call:
+    inputs:
+      environment:
+        description: Site GitHub Environment and blog profile
+        required: true
+        type: string
     secrets:
       GITOPS_APP_PRIVATE_KEY:
         description: GitHub App private key used to update the GitOps repository
@@ -10,12 +15,14 @@ on:
 permissions: {}
 
 jobs:
-  quality:
-    name: Check repository quality
+  build-blogs:
+    name: Build blog
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read
+    env:
+      BLOG_SITE: ${{ inputs.environment }}
 
     steps:
       - name: Checkout and install Node dependencies
@@ -28,30 +35,6 @@ jobs:
 
       - name: Lint source
         run: npm run lint
-
-  build-blogs:
-    name: Build ${{ matrix.app }}
-    needs:
-      - quality
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: read
-    strategy:
-      fail-fast: false
-      matrix:
-        app:
-          - cmdrgarud-blog
-          - garudkarmadei-blog
-          - sayakm-me
-    env:
-      BLOG_SITE: ${{ matrix.app }}
-
-    steps:
-      - name: Checkout and install Node dependencies
-        uses: SayakMukhopadhyay/github-actions/checkout-dependencies@v1
-        with:
-          node-version-file: .nvmrc
 
       - name: Check TypeScript
         run: npm run types:check
@@ -72,6 +55,8 @@ jobs:
       contents: read
       id-token: write
     uses: $/.github/workflows/prepare-blogs.yaml
+    with:
+      environment: ${{ inputs.environment }}
 
   deploy-blogs:
     name: Deploy Blogs
@@ -81,8 +66,7 @@ jobs:
     permissions: {}
     uses: $/.github/workflows/deploy.yaml
     with:
-      deployment-environment: blogs
-      chart-name: blogs
+      environment: ${{ inputs.environment }}
       image-tag: ${{ needs.prepare-blogs.outputs.image-tag }}
     secrets:
       GITOPS_APP_PRIVATE_KEY: ${{ secrets.GITOPS_APP_PRIVATE_KEY }}
