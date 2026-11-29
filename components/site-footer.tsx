@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { mediaLicenseUrl, writingLicenseUrl } from '../lib/licenses';
-import { LicenseMark } from './license-mark';
-import { cn } from '../lib/cn';
-import { contentWidth } from '../lib/styles';
+import { mediaLicenseUrl, writingLicenseUrl } from '@/lib/licenses';
+import { LicenseMark } from '@/components/license-mark';
+import { cn } from '@/lib/cn';
+import { contentWidth } from '@/lib/styles';
 
 export function SiteFooter() {
   return (

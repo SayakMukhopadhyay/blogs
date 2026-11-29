@@ -1,11 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import type { BlogPost } from '../../lib/blog';
-import { cn } from '../../lib/cn';
-import { postImageCredit, postMeta } from '../../lib/styles';
-import { ImageCredit } from '../image-credit';
-import { BlogDate, BlogTitleText } from './index';
-import { PostTags } from './tags';
+import type { BlogPost } from '@/lib/blog';
+import { cn } from '@/lib/cn';
+import { postImageCredit, postMeta } from '@/lib/styles';
+import { ImageCredit } from '@/components/image-credit';
+import { BlogDate, BlogTitleText } from '@/components/blog/index';
+import { PostTags } from '@/components/blog/tags';
 
 export function FeaturedPost({ post, className }: { post: BlogPost; className?: string }) {
   return (

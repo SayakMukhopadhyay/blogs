@@ -1,6 +1,6 @@
-import { getSiteProfile } from './profiles';
-import { blogImageSize, getPageImageUrl } from './shared';
-import { pageSource } from './source';
+import { getSiteProfile } from '@/lib/profiles';
+import { blogImageSize, getPageImageUrl } from '@/lib/shared';
+import { pageSource } from '@/lib/source';
 
 const profile = getSiteProfile();
 

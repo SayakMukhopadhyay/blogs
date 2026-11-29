@@ -1,6 +1,6 @@
 import { pageSchema } from 'fumadocs-core/source/schema';
 import { z } from 'zod';
-import { imageCreditSchema } from './blog';
+import { imageCreditSchema } from '@/lib/blog';
 
 export const customPageSchema = pageSchema.extend({
   title: z.string().trim().min(1),

@@ -1,9 +1,9 @@
 import { Feed } from 'feed';
-import { getPosts } from './blog';
-import { writingLicenseUrl } from './licenses';
-import { renderRSSContent } from './rss-content';
-import { blogAuthors, blogSite } from './site';
-import { blogSource } from './source';
+import { getPosts } from '@/lib/blog';
+import { writingLicenseUrl } from '@/lib/licenses';
+import { renderRSSContent } from '@/lib/rss-content';
+import { blogAuthors, blogSite } from '@/lib/site';
+import { blogSource } from '@/lib/source';
 
 export async function getRSS() {
   const feed = new Feed({

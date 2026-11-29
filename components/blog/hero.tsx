@@ -1,12 +1,12 @@
 'use client';
 
 import { type ComponentPropsWithoutRef, useRef } from 'react';
-import type { BlogImageCredit } from '../../lib/blog';
-import { cn } from '../../lib/cn';
-import { wideContentWidth, heroCopyColumn, heroFrame, heroImageCredit } from '../../lib/styles';
-import { ImageCredit } from '../image-credit';
-import { HeroBackdrop } from './hero-backdrop';
-import { useHeroScroll } from './use-hero-scroll';
+import type { BlogImageCredit } from '@/lib/blog';
+import { cn } from '@/lib/cn';
+import { wideContentWidth, heroCopyColumn, heroFrame, heroImageCredit } from '@/lib/styles';
+import { ImageCredit } from '@/components/image-credit';
+import { HeroBackdrop } from '@/components/blog/hero-backdrop';
+import { useHeroScroll } from '@/components/blog/use-hero-scroll';
 
 type HeroProps = Omit<ComponentPropsWithoutRef<'section'>, 'className'> & {
   as?: 'section' | 'header';

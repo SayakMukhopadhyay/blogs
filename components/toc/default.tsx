@@ -1,8 +1,8 @@
 'use client';
 import * as Primitive from 'fumadocs-core/toc';
 import { type ComponentProps, useCallback, useMemo } from 'react';
-import { cn } from '../../lib/cn';
-import { useTOCItems } from './index';
+import { cn } from '@/lib/cn';
+import { useTOCItems } from '@/components/toc/index';
 import { useTranslations } from '@fuma-translate/react';
 
 export interface TOCItemsProps extends ComponentProps<'div'> {

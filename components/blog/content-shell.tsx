@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef } from 'react';
-import { cn } from '../../lib/cn';
-import { heroContentOverlap, wideContentWidth } from '../../lib/styles';
+import { cn } from '@/lib/cn';
+import { heroContentOverlap, wideContentWidth } from '@/lib/styles';
 
 type ContentShellProps = ComponentPropsWithoutRef<'section'> & {
   as?: 'section' | 'div';

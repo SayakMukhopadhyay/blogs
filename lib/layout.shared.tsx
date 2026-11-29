@@ -1,6 +1,6 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
-import { gitConfig } from './shared';
-import type { BlogSite } from './site';
+import { gitConfig } from '@/lib/shared';
+import type { BlogSite } from '@/lib/site';
 
 export function baseOptions(site: BlogSite): BaseLayoutProps {
   return {

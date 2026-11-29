@@ -1,11 +1,11 @@
 'use client';
 import { ChevronDown, ShareIcon } from 'lucide-react';
 import { useState } from 'react';
-import { TOCScrollArea, useTOCItems } from '../toc';
-import { TOCItem, TOCItems } from '../toc/default';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/collapsible';
+import { TOCScrollArea, useTOCItems } from '@/components/toc';
+import { TOCItem, TOCItems } from '@/components/toc/default';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { useCopyButton } from 'fumadocs-ui/utils/use-copy-button';
-import { cn } from '../../lib/cn';
+import { cn } from '@/lib/cn';
 
 const buttonClass =
   'inline-flex items-center gap-2 rounded-lg px-3 py-2 font-medium transition-all duration-150 hover:bg-fd-accent hover:text-fd-accent-foreground active:scale-95';

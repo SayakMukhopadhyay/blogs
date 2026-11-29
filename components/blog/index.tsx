@@ -1,13 +1,13 @@
 import Link from 'fumadocs-core/link';
 import { Image } from 'fumadocs-core/framework';
 import type { TOCItemType } from 'fumadocs-core/toc';
-import { TOCProvider } from '../toc';
+import { TOCProvider } from '@/components/toc';
 import { ChevronLeftIcon, ChevronRightIcon, CornerLeftUpIcon, TagIcon } from 'lucide-react';
 import type { ComponentProps, ReactNode } from 'react';
-import { cn } from '../../lib/cn';
-import type { BlogAuthor, BlogPost, BlogTag } from '../../lib/blog';
-import { fullStop } from '../../lib/styles';
-import { BlogPanel } from './panel';
+import { cn } from '@/lib/cn';
+import type { BlogAuthor, BlogPost, BlogTag } from '@/lib/blog';
+import { fullStop } from '@/lib/styles';
+import { BlogPanel } from '@/components/blog/panel';
 
 const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
 

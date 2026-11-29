@@ -2,12 +2,12 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import type { BlogAuthor, BlogImageCredit } from '../../lib/blog';
-import type { BlogSite } from '../../lib/site';
-import { cn } from '../../lib/cn';
-import { blogRoute } from '../../lib/shared';
-import { fullStop } from '../../lib/styles';
-import { Hero } from './hero';
+import type { BlogAuthor, BlogImageCredit } from '@/lib/blog';
+import type { BlogSite } from '@/lib/site';
+import { cn } from '@/lib/cn';
+import { blogRoute } from '@/lib/shared';
+import { fullStop } from '@/lib/styles';
+import { Hero } from '@/components/blog/hero';
 
 const heroBrandSize = 'block size-46.25 max-xl:size-38.75 max-lg:size-32.5 max-sm:size-33';
 

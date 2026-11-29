@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import { ArrowRightIcon } from 'lucide-react';
 import { Fragment, type ReactNode } from 'react';
-import type { BlogTag } from '../../lib/blog';
-import { cn } from '../../lib/cn';
-import { eyebrow } from '../../lib/styles';
+import type { BlogTag } from '@/lib/blog';
+import { cn } from '@/lib/cn';
+import { eyebrow } from '@/lib/styles';
 
 export function PostTags({ tags, className }: { tags: BlogTag[]; className?: string }) {
   return (

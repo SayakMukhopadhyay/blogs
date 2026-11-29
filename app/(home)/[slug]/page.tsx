@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { blogSource, pageSource } from '@/lib/source';
-import ArticlePage, { getArticleMetadata } from './article';
-import StandalonePage, { getStandaloneMetadata } from './standalone';
+import ArticlePage, { getArticleMetadata } from '@/app/(home)/[slug]/article';
+import StandalonePage, { getStandaloneMetadata } from '@/app/(home)/[slug]/standalone';
 
 export default async function EntryPage({ params }: PageProps<'/[slug]'>) {
   const { slug } = await params;

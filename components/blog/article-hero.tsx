@@ -1,10 +1,10 @@
 'use client';
 
 import { type ReactNode } from 'react';
-import type { BlogImageCredit } from '../../lib/blog';
-import { cn } from '../../lib/cn';
-import { wideContentWidth, heroCopyColumn } from '../../lib/styles';
-import { Hero } from './hero';
+import type { BlogImageCredit } from '@/lib/blog';
+import { cn } from '@/lib/cn';
+import { wideContentWidth, heroCopyColumn } from '@/lib/styles';
+import { Hero } from '@/components/blog/hero';
 
 export function ArticleHero({
   image,

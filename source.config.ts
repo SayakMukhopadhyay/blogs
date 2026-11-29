@@ -5,10 +5,10 @@ import { remarkDirectiveAdmonition } from 'fumadocs-core/mdx-plugins/remark-dire
 import { defineCollections, defineConfig } from 'fumadocs-mdx/config';
 import remarkDirective from 'remark-directive';
 import { escapePath, globSync } from 'tinyglobby';
-import { blogPageSchema } from './lib/blog';
-import { customPageSchema } from './lib/page';
-import { siteId } from './lib/profiles';
-import { rehypeImageCaptions } from './lib/rehype-image-captions';
+import { blogPageSchema } from '@/lib/blog';
+import { customPageSchema } from '@/lib/page';
+import { siteId } from '@/lib/profiles';
+import { rehypeImageCaptions } from '@/lib/rehype-image-captions';
 
 const contentDir = 'content/' + siteId();
 const blogDir = contentDir + '/blog';

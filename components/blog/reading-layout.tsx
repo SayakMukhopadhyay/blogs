@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Lightbox } from 'fumadocs-ui/components/image-zoom';
-import { cn } from '../../lib/cn';
-import { BlogBody } from './index';
+import { cn } from '@/lib/cn';
+import { BlogBody } from '@/components/blog/index';
 
 export function ReadingLayout({
   children,

@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
-import type { BlogPost } from '../../lib/blog';
-import { readFeedCount, subscribeFeed, writeFeedCount } from '../../lib/feed-state';
-import { PostRow } from './post-row';
+import type { BlogPost } from '@/lib/blog';
+import { readFeedCount, subscribeFeed, writeFeedCount } from '@/lib/feed-state';
+import { PostRow } from '@/components/blog/post-row';
 
 export function BlogFeed({ posts }: { posts: BlogPost[] }) {
   const pathname = usePathname();

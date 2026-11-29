@@ -1,5 +1,5 @@
-import { cn } from '../lib/cn';
-import { getLicenseLabel } from '../lib/licenses';
+import { cn } from '@/lib/cn';
+import { getLicenseLabel } from '@/lib/licenses';
 
 export function LicenseMark({ href, className }: { href: string; className?: string }) {
   const license = getLicenseLabel(href);

@@ -1,7 +1,7 @@
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
-import { CaptionedFigure } from './captioned-figure';
-import { MdxImage } from './mdx-image';
+import { CaptionedFigure } from '@/components/captioned-figure';
+import { MdxImage } from '@/components/mdx-image';
 
 export function getMDXComponents(components?: MDXComponents) {
   return {

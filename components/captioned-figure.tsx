@@ -1,5 +1,5 @@
 import { Children, cloneElement, isValidElement, type ComponentProps, type ReactNode } from 'react';
-import { cn } from '../lib/cn';
+import { cn } from '@/lib/cn';
 
 type CaptionedFigureProps = ComponentProps<'figure'> & { 'data-image-caption'?: boolean };
 

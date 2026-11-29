@@ -7,7 +7,7 @@ import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import { unified } from 'unified';
 import { visit } from 'unist-util-visit';
-import { rehypeImageCaptions } from './rehype-image-captions';
+import { rehypeImageCaptions } from '@/lib/rehype-image-captions';
 
 function remarkRSSCallouts() {
   return (tree: MdastRoot) => {

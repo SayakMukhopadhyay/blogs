@@ -1,4 +1,4 @@
-import type { BlogAuthor, BlogImageCredit } from './blog';
+import type { BlogAuthor, BlogImageCredit } from '@/lib/blog';
 
 interface SiteProfile {
   name: string;

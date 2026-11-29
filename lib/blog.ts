@@ -1,7 +1,7 @@
 import { createGetUrl } from 'fumadocs-core/source';
 import { pageSchema } from 'fumadocs-core/source/schema';
 import { z } from 'zod';
-import { blogRoute } from './shared';
+import { blogRoute } from '@/lib/shared';
 
 export const imageCreditSchema = z.object({
   kind: z.string().optional(),

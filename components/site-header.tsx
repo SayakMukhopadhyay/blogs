@@ -6,8 +6,8 @@ import { usePathname } from 'next/navigation';
 import { useHomeLayout } from 'fumadocs-ui/layouts/home';
 import { LinkItem } from 'fumadocs-ui/layouts/shared';
 import { type ComponentProps, useEffect, useRef } from 'react';
-import { cn } from '../lib/cn';
-import { blogRoute } from '../lib/shared';
+import { cn } from '@/lib/cn';
+import { blogRoute } from '@/lib/shared';
 
 export function SiteHeader({ className, ...props }: ComponentProps<'header'>) {
   const {

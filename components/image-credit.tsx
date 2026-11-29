@@ -1,6 +1,6 @@
-import type { BlogImageCredit } from '../lib/blog';
-import { cn } from '../lib/cn';
-import { LicenseMark } from './license-mark';
+import type { BlogImageCredit } from '@/lib/blog';
+import { cn } from '@/lib/cn';
+import { LicenseMark } from '@/components/license-mark';
 
 export function ImageCredit({ credit, className }: { credit?: BlogImageCredit; className?: string }) {
   if (!credit) return null;
