@@ -9,7 +9,7 @@ tags:
   - Gaea
 authors:
   - sayak
-image: /images/blog/gaea-exporting-landscapes-unreal/hero.jpg
+image: /images/blog/gaea-exporting-landscapes-unreal/hero.webp
 imageAlt: Snow-covered mountain in Tromso, Norway.
 imageCaption: Photo by Ferdinand Stöhr
 imageCredit:

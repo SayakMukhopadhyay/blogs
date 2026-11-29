@@ -8,7 +8,7 @@ tags:
   - Sanctuary
 authors:
   - garud
-image: /images/blog/a-journeys-end-old/hero.png
+image: /images/blog/a-journeys-end-old/hero.webp
 imageAlt: A cloaked character looking across a mountain lake in Pax Dei.
 imageCredit:
   kind: screenshot

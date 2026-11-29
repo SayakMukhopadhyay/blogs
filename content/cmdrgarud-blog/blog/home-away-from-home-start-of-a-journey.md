@@ -7,7 +7,7 @@ tags:
   - Solitude
 authors:
   - garud
-image: /images/blog/home-away-from-home-start-of-a-journey/hero.png
+image: /images/blog/home-away-from-home-start-of-a-journey/hero.webp
 imageCredit:
   kind: screenshot
   creator: CMDR Garud

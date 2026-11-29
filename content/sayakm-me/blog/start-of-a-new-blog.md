@@ -7,7 +7,7 @@ tags:
   - Getting Started
 authors:
   - sayak
-image: /images/blog/start-of-a-new-blog/hero.jpg
+image: /images/blog/start-of-a-new-blog/hero.webp
 imageAlt: Black Corona typewriter on brown wooden planks.
 imageCaption: Photo by Patrick Fore
 imageCredit:

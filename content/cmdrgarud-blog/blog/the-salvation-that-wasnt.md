@@ -7,7 +7,7 @@ tags:
   - Azimuth Saga
 authors:
   - garud
-image: /images/blog/the-salvation-that-wasnt/hero.png
+image: /images/blog/the-salvation-that-wasnt/hero.webp
 imageCredit:
   kind: screenshot
   creator: CMDR Garud
@@ -26,7 +26,7 @@ I was unsure how to begin, but I decided on starting from the point I encountere
 
 The Adamastor transmitted encrypted signals which led to the discovery of a sister megaship called the Hesperus. The decryption key was supplied by an anonymous source called "Salvation". CMDRs were able to access some data even as it was being taken apart by the Scriveners.
 
-![The Scrivener clan's Dredger(near) and the Hesperus(far)](/images/blog/the-salvation-that-wasnt/359320_20210511225338_1.png)
+![The Scrivener clan's Dredger(near) and the Hesperus(far)](/images/blog/the-salvation-that-wasnt/359320_20210511225338_1.webp)
 
 *The Scrivener clan's Dredger(near) and the Hesperus(far) · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
@@ -36,7 +36,7 @@ The Thargoids continued attacking human space, including Delphi, where Aegis was
 
 Aegis informed the media that they were presuming that the Alexandria was lost with all hands aboard. Soon after, Salvation emerged again claiming that tracking some listening posts would lead to the survivors from Hesperus. Considering that it was over 200 years old, surely no one could survive, right?
 
-![The Hesperus](/images/blog/the-salvation-that-wasnt/359320_20210511225121_1.png)
+![The Hesperus](/images/blog/the-salvation-that-wasnt/359320_20210511225121_1.webp)
 
 *The Hesperus · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
@@ -46,7 +46,7 @@ Both Aegis and Taurus Mining Ventures asked for Guardian artefacts to be deliver
 
 At this point, the timer of the mysterious "Hyford's Cache" expired releasing a message pointing to the HIP 26176 system where details regarding Project Seraph was found. This was an inhuman experiment to attempt to integrate a human pilot with a Thargoid ship. Only one test subject managed to escape, "D-2" with the help of someone from Oaken Point. There were references to something or someone called "The Witch" and Azimuth.
 
-![Hyford's crashed ship](/images/blog/the-salvation-that-wasnt/359320_20210822012725_1.png)
+![Hyford's crashed ship](/images/blog/the-salvation-that-wasnt/359320_20210822012725_1.webp)
 
 *Hyford's crashed ship · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
@@ -56,7 +56,7 @@ Aegis Admiral, Aden Tanner called out the unauthorised activation of a weapon by
 
 The superpowers started to accept that Salvation was better than what any of them could do and slowly started giving their support. Aegis was shut down and all their assets and personnel were distributed among the superpowers. Soon after, as if by coincidence, the megaship Alexandria was found after 7 months. Its condition pointed to the fact that it was attacked and no survivors or Guardian relics were found. It was found that the raiders who attacked the Alexandria worked for someone called "The Witch". This harked back to the logs found regarding Project Seraph. This "Witch", whoever they were, had managed to survive over 200 years and were determined to continue their xenological research. Other data suggested that "The Witch" worked for something called the Azimuth Biochemicals.
 
-![Fort Asch in HIP 22460 7 C](/images/blog/the-salvation-that-wasnt/359320_20210909024755_1.png)
+![Fort Asch in HIP 22460 7 C](/images/blog/the-salvation-that-wasnt/359320_20210909024755_1.webp)
 
 *Fort Asch in HIP 22460 7 C · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
@@ -64,7 +64,7 @@ This information caused some within the powers to appeal for the Aegis to be rei
 
 This information enraged a lot of CMDRs including me. I felt cheated and dragged around like a fool. I decided to join a coalition of independent CMDRs called "Operation: Wych Hunt". This was organised by CMDR Psykit, and we all wanted to try and hurt Azimuth Biotech as much as we could. Our goal was strip them off all their assets and kick them out of all systems they were in. We knew that we were going against a psychotic madman who had the backing of all three superpowers, still we tried to drag them down as much as possible, maybe until an alternative appeared. Moreoever, we were apprehensive of the outcome of his plans. Because if he fails, no one had any idea what that would result in.
 
-![Leaving a settlement after a hard fought victory against Azimuth Biotech](/images/blog/the-salvation-that-wasnt/359320_20210925215857_1.png)
+![Leaving a settlement after a hard fought victory against Azimuth Biotech](/images/blog/the-salvation-that-wasnt/359320_20210925215857_1.webp)
 
 *Leaving a settlement after a hard fought victory against Azimuth Biotech · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
@@ -74,13 +74,13 @@ But nothing like that happened and Salvation soon announced his ultimate weapon 
 
 I reached the system HIP 22460, where the weapon would be fired from a day early. No matter what happened, I wanted a front row seat. I went and landed at a few nearby planets because who knows if I would be able to do that in the future. After that, I docked at the Bright Sentinal, Salvation's megaship to take a quick look at the general mood of the people there. Everyone looked pretty confident. Maybe Salvation's confidence rubbed off of them, or maybe they actually believed the weapon would work. Anyway, with a few hours till the firing, I was considering if I should stay docked or leave the megaship. I decided to leave and that would lead to one of the best decisions I have taken as a CMDR. I parked my ship right above the permit exclusion zone of the planet 10B, almost vertically above the location of the Proteus Wave.
 
-![One last look from HIP 22460 13 E before the Proteus Wave fired](/images/blog/the-salvation-that-wasnt/359320_20220808184836_1.png)
+![One last look from HIP 22460 13 E before the Proteus Wave fired](/images/blog/the-salvation-that-wasnt/359320_20220808184836_1.webp)
 
 *One last look from HIP 22460 13 E before the Proteus Wave fired · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 At 0800 hrs, the Proteus Wave fired. There was a moment when I felt like, "Did he actually succeed?". I was hearing about Thargoid ships stopping dead in their tracks through the comms, as if someone pulled their plugs. There was a moment of joy even though I was fighting Salvation the past 2 months. Then, things went south. The Proteus Wave started generating anomalous signals and huge energy bursts. My HUD was glitched and I could hardly access my panels. My COVAS sounded like they had a sore throat. The comms were now filled with CMDRs reporting the stopped Thargoids had come back to life and were more aggressive than ever. Dread started to fill me and I knew our worst fears were coming true. I proceeded to jump to supercruise when two interceptors jumped in and tried to disable my ship. Thankfully, I was carrying a Shutdown Field Neutraliser. They proceeded to shoot me. No scanning, nothing! I wasn't carrying anything that would generally make them mad. Straight up aggression. I continued to attempt to supercruise, but they were inhibiting my ability to supercruise due to their high Mass Lock Factor. I was torn between switching to High Waking or keep boosting while watching my shields vanishing and my hull thinning. Fortunately, I was able to boost enough to get out of their Lock Factor influence and jumped to supercruise.
 
-![The site of the Proteus Wave. Came back with a better ship for one last look](/images/blog/the-salvation-that-wasnt/359320_20220809191517_1.png)
+![The site of the Proteus Wave. Came back with a better ship for one last look](/images/blog/the-salvation-that-wasnt/359320_20220809191517_1.webp)
 
 *The site of the Proteus Wave. Came back with a better ship for one last look · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 

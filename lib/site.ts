@@ -14,7 +14,7 @@ export const blogSite = {
   logo: '/images/site/logo.png',
   pages: pageSource.getPages().map((page) => ({ title: page.data.title, url: page.url })),
   cover: {
-    src: '/images/site/cover.png',
+    src: '/images/site/cover.webp',
     alt: profile.coverAlt,
   },
 };

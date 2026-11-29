@@ -8,7 +8,7 @@ tags:
   - Knights of Karma
 authors:
   - garud
-image: /images/blog/change-of-course/hero.png
+image: /images/blog/change-of-course/hero.webp
 imageCredit:
   kind: screenshot
   creator: CMDR Garud

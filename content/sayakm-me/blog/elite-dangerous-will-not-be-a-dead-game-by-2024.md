@@ -7,7 +7,7 @@ tags:
   - Elite Dangerous
 authors:
   - sayak
-image: /images/blog/elite-dangerous-will-not-be-a-dead-game-by-2024/hero.png
+image: /images/blog/elite-dangerous-will-not-be-a-dead-game-by-2024/hero.webp
 imageCredit:
   kind: screenshot
   creator: CMDR Garud
@@ -37,7 +37,7 @@ In Elite Dangerous you are not truly alone. Sure, if you want to be alone, there
 
 And although Elite Dangerous falls in the same genre as No Man's Sky and Star Citizen, it's very difficult to compare them. The comparison is not like all the generic AAA First-Person Shooters available. The above 3 games have their focus and is not trying to be like the other and this is something gamers need to understand.
 
-![A destroyed megaship looms solemnly](/images/blog/elite-dangerous-will-not-be-a-dead-game-by-2024/359320_20210909014012_1.png)
+![A destroyed megaship looms solemnly](/images/blog/elite-dangerous-will-not-be-a-dead-game-by-2024/359320_20210909014012_1.webp)
 
 *A destroyed megaship looms solemnly · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
@@ -49,7 +49,7 @@ Let me tell you an experience I had with another MMO. Elder Scrolls Online. Init
 
 Honestly, if someone says that a game was repetitive after playing it for over 1500 hours, I would suggest to take that opinion with a pinch of salt.
 
-![A world to come](/images/blog/elite-dangerous-will-not-be-a-dead-game-by-2024/359320_20210829192034_1.png)
+![A world to come](/images/blog/elite-dangerous-will-not-be-a-dead-game-by-2024/359320_20210829192034_1.webp)
 
 *A world to come · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
@@ -73,7 +73,7 @@ Demise? Seriously? The author makes some pretty wild and incorrect claims in thi
 
 Moreover, ship interiors were never cancelled. They weren't promised in the first place!
 
-![This is not the wreckage you are looking for](/images/blog/elite-dangerous-will-not-be-a-dead-game-by-2024/359320_20210822012725_1.png)
+![This is not the wreckage you are looking for](/images/blog/elite-dangerous-will-not-be-a-dead-game-by-2024/359320_20210822012725_1.webp)
 
 *This is not the wreckage you are looking for · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
@@ -113,7 +113,7 @@ Regarding the concept of generating a minimum viable product (MVP). Honestly, it
 
 Also, a note to the author. Elite Dangerous is not your game. In this "purely capitalist" world, it is the game of Frontier Development. And no manager would want to lose out on a profit margin because no one likes to lose their job.
 
-![I don't look this depressed in real life I swear](/images/blog/elite-dangerous-will-not-be-a-dead-game-by-2024/359320_20210520162949_1.png)
+![I don't look this depressed in real life I swear](/images/blog/elite-dangerous-will-not-be-a-dead-game-by-2024/359320_20210520162949_1.webp)
 
 *I don't look this depressed in real life I swear · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
@@ -127,6 +127,6 @@ I don't consider myself as a gamer. And if I can enjoy Elite Dangerous, so can y
 
 Fly safe. o7
 
-![o7](/images/blog/elite-dangerous-will-not-be-a-dead-game-by-2024/359320_20210809232217_1.png)
+![o7](/images/blog/elite-dangerous-will-not-be-a-dead-game-by-2024/359320_20210809232217_1.webp)
 
 *o7 · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*

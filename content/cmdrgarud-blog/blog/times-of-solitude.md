@@ -7,7 +7,7 @@ tags:
   - Solitude
 authors:
   - garud
-image: /images/blog/times-of-solitude/hero.png
+image: /images/blog/times-of-solitude/hero.webp
 imageCredit:
   kind: screenshot
   creator: CMDR Garud
@@ -28,7 +28,7 @@ The war was fought with utmost precision. CMDR Jorer, CMDR Blood Drunk and CMDR 
 
 With the system back in hand, I am planning to spend some days idling around. I find mining to be particularly soothing and I just offloaded a couple of hundred tons of ore at Knight's Retreat.
 
-![Preparing to offload mined ores](/images/blog/times-of-solitude/359320_20180118220312_1.png)
+![Preparing to offload mined ores](/images/blog/times-of-solitude/359320_20180118220312_1.webp)
 
 *Preparing to offload mined ores · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 

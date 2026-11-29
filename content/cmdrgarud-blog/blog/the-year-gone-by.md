@@ -10,7 +10,7 @@ tags:
   - Vision
 authors:
   - garud
-image: /images/blog/the-year-gone-by/hero.png
+image: /images/blog/the-year-gone-by/hero.webp
 imageCredit:
   kind: screenshot
   creator: CMDR Garud

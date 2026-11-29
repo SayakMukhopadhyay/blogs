@@ -9,7 +9,7 @@ tags:
   - Programming
 authors:
   - sayak
-image: /images/blog/i-tried-using-esmodules-i-really-did/hero.jpg
+image: /images/blog/i-tried-using-esmodules-i-really-did/hero.webp
 imageAlt: Shallow-focus computer code on a monitor.
 imageCaption: Photo by Shahadat Rahman
 imageCredit:

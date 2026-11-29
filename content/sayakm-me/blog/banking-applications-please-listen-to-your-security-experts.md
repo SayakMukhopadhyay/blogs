@@ -8,7 +8,7 @@ tags:
   - Security
 authors:
   - sayak
-image: /images/blog/banking-applications-please-listen-to-your-security-experts/hero.jpg
+image: /images/blog/banking-applications-please-listen-to-your-security-experts/hero.webp
 imageAlt: 500 Indian rupee banknotes.
 imageCaption: Photo by rupixen.com
 imageCredit:

@@ -19,7 +19,7 @@ const profiles = {
         name: 'Sayak Mukhopadhyay',
         title: 'Author',
         url: 'https://sayakm.me',
-        image: '/images/site/author.png',
+        image: '/images/site/author.jpg',
         bio: 'Developer, engineer, running after the next shiny piece of technology',
         location: 'Kolkata, India',
         imageCredit: {
@@ -50,7 +50,7 @@ const profiles = {
         name: 'CMDR Garud',
         title: 'Author',
         url: 'https://sayakm.me',
-        image: '/images/site/author.png',
+        image: '/images/site/author.webp',
         bio: 'Explorer, trader and occasional bounty hunter. Loves his Asp Explorer, Antrix. Always on the lookout for new mysteries.',
         location: "Carpini Terminal, Qa'wakana",
         imageCredit: {
@@ -82,7 +82,7 @@ const profiles = {
         name: 'Garud Karmadei',
         title: 'Author',
         url: 'https://sayakm.me',
-        image: '/images/site/author.png',
+        image: '/images/site/author.webp',
         bio: 'Architect, builder and occasional trader. Loves to build walls and towers.',
         location: 'Nones, Innis Galia, Danu',
         imageCredit: {

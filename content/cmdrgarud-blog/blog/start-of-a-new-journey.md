@@ -9,7 +9,7 @@ tags:
   - Knights of Karma
 authors:
   - garud
-image: /images/blog/start-of-a-new-journey/hero.png
+image: /images/blog/start-of-a-new-journey/hero.webp
 imageCredit:
   kind: screenshot
   creator: CMDR Garud
@@ -49,7 +49,7 @@ The Dangerous Games brought a lot of change in me. I saw how teamwork among comm
 
 On the 4th July, we started looking for a system we could set up offices in. After a brief discussion among the members, Qa'wakana was selected as the chosen one. A beautiful system, Qa'wakana is. Quite a few outposts, a couple of starports, planetary bases and a beautiful ringed Earth Like World. On 16th August our offices were formally setup in Carpini Terminal, and we started on a journey of making the system our own. I had found a home, friends and an objective. What more can a person ask for?
 
-![Qa'wakana 6, the beautiful Earth Like World](/images/blog/start-of-a-new-journey/359320_20171115205852_1.png)
+![Qa'wakana 6, the beautiful Earth Like World](/images/blog/start-of-a-new-journey/359320_20171115205852_1.webp)
 
 *Qa'wakana 6, the beautiful Earth Like World · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 

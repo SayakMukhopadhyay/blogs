@@ -2,7 +2,7 @@
 title: About me
 description: I am a platform engineer from India with over 10 years of experience in software development. I love everything about modern technology and am always…
 updated: 2026-01-21T12:25:24.000Z
-image: /images/site/author-cover.png
+image: /images/site/author-cover.webp
 imageAlt: Snow-covered mountain peaks beneath a cloudy sky, with trees in the foreground.
 imageCredit:
   kind: photo

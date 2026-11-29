@@ -10,7 +10,7 @@ tags:
   - KoKIE
 authors:
   - garud
-image: /images/blog/knights-of-karma-inra-expedition/hero.png
+image: /images/blog/knights-of-karma-inra-expedition/hero.webp
 imageCredit:
   kind: screenshot
   creator: CMDR Garud
@@ -32,7 +32,7 @@ The discovery of these bases struck me. I realised that the truth of INRA must b
 
 The expedition started at 1700 hrs Galaxy Time from Ray Gateway in Diaguandri. We were a bit less than 30 commanders in various ships. We had 10 systems to look through. We went from one way point to another without any incidents. The space seemed clear and the protection fleet had no hostiles in contact.
 
-![Sifting through an INRA base](/images/blog/knights-of-karma-inra-expedition/Snapshot_-_9.png)
+![Sifting through an INRA base](/images/blog/knights-of-karma-inra-expedition/Snapshot_-_9.webp)
 
 *Sifting through an INRA base - __Image by CMDR Lyxavier__*
 

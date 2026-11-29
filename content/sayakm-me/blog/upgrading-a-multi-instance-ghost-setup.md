@@ -8,7 +8,7 @@ tags:
   - Ghost
 authors:
   - sayak
-image: /images/blog/upgrading-a-multi-instance-ghost-setup/hero.jpg
+image: /images/blog/upgrading-a-multi-instance-ghost-setup/hero.webp
 imageAlt: Person wearing a ghost costume outdoors.
 imageCaption: Photo by Tandem X Visuals
 imageCredit:

@@ -10,7 +10,7 @@ tags:
   - Blender
 authors:
   - sayak
-image: /images/blog/trying-my-hand-at-game-dev/hero.jpg
+image: /images/blog/trying-my-hand-at-game-dev/hero.webp
 imageAlt: Laptop and game controller on a wooden desk.
 imageCaption: Photo by orva studio
 imageCredit:

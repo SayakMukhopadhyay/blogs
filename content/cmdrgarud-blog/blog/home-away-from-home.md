@@ -8,7 +8,7 @@ tags:
   - Qa'wakana
 authors:
   - garud
-image: /images/blog/home-away-from-home/hero.png
+image: /images/blog/home-away-from-home/hero.webp
 imageCredit:
   kind: screenshot
   creator: CMDR Garud

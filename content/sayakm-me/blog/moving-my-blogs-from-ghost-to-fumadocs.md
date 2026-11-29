@@ -10,7 +10,7 @@ tags:
   - Fumadocs
 authors:
   - sayak
-image: /images/blog/moving-my-blogs-from-ghost-to-fumadocs/hero.jpg
+image: /images/blog/moving-my-blogs-from-ghost-to-fumadocs/hero.webp
 imageAlt: Hairpin bends on a snow-dusted mountain road in Zuluk, Sikkim.
 imageCaption: Photo by Dhruvin Pandya
 imageCredit:

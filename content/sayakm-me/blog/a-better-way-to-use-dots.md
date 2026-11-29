@@ -10,7 +10,7 @@ tags:
   - Productivity
 authors:
   - sayak
-image: /images/blog/a-better-way-to-use-dots/hero.jpg
+image: /images/blog/a-better-way-to-use-dots/hero.webp
 imageAlt: A toy robot.
 imageCaption: Photo by Emilipothèse
 imageCredit:

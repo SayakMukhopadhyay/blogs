@@ -7,7 +7,7 @@ tags:
   - LHS 3447
 authors:
   - garud
-image: /images/blog/start-of-a-new-journey-looking-back/hero.png
+image: /images/blog/start-of-a-new-journey-looking-back/hero.webp
 imageCredit:
   kind: screenshot
   creator: CMDR Garud

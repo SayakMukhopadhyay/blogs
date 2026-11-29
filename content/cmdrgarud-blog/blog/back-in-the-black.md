@@ -8,7 +8,7 @@ tags:
   - Witch Head Nebula
 authors:
   - garud
-image: /images/blog/back-in-the-black/hero.jpg
+image: /images/blog/back-in-the-black/hero.webp
 imageCredit:
   kind: screenshot
   creator: CMDR Garud
@@ -25,7 +25,7 @@ To be honest this has taken the life out of me. It's not that I didn't like dipl
 
 I joined the Pilot's Federation because I wanted to explore the galaxy. I had always been keen on exploring and that's how I started out as a Commander. Thus, I started to prep my Anaconda when I realised that this would be a good point to start doing a few things I intentionally never did. I have been a CMDR for a long time now and I kid you not, but I have never bought an SLF, let alone hire a crew member. So, I decided it was time to break this and purchased a Taipan for myself. I also hired Jadelyn Lowery, a Novice Pilot, to fly the Taipan as and when required. And with the preparations done, I plotted a course towards the Witch Head Nebula.
 
-![Starting from Qa'wakana](/images/blog/back-in-the-black/359320_20190310204934_1.jpg)
+![Starting from Qa'wakana](/images/blog/back-in-the-black/359320_20190310204934_1.webp)
 
 *Starting from Qa'wakana · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 

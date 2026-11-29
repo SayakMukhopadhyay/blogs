@@ -7,7 +7,7 @@ tags:
   - Solitude
 authors:
   - garud
-image: /images/blog/reclaiming-what-is-ours/hero.png
+image: /images/blog/reclaiming-what-is-ours/hero.webp
 imageAlt: ""
 imageCredit:
   kind: screenshot

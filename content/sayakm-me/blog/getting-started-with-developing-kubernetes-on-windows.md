@@ -10,7 +10,7 @@ tags:
   - Getting Started
 authors:
   - sayak
-image: /images/blog/getting-started-with-developing-kubernetes-on-windows/hero.jpg
+image: /images/blog/getting-started-with-developing-kubernetes-on-windows/hero.webp
 imageAlt: Blue Kubernetes cluster illustration.
 imageCaption: Photo by Growtika
 imageCredit:

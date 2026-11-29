@@ -8,7 +8,7 @@ tags:
   - Hutton Run
 authors:
   - garud
-image: /images/blog/hutton-run/hero.png
+image: /images/blog/hutton-run/hero.webp
 imageCredit:
   kind: screenshot
   creator: CMDR Garud
@@ -29,7 +29,7 @@ I had lots of ship options, but I decided on my Krait Mk II since it's my trusty
 
 Once in system, I turned off all unneeded modules to save fuel and maneuvered towards the direction of Hutton Orbital. Then it was a long wait of 83 minutes.
 
-![Docked at Hutton Orbital](/images/blog/hutton-run/359320_20190623151424_1.png)
+![Docked at Hutton Orbital](/images/blog/hutton-run/359320_20190623151424_1.webp)
 
 *Docked at Hutton Orbital · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 

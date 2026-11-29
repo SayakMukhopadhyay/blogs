@@ -8,7 +8,7 @@ tags:
   - Project Dynasty
 authors:
   - garud
-image: /images/blog/the-backup-plan/hero.png
+image: /images/blog/the-backup-plan/hero.webp
 imageCredit:
   kind: screenshot
   creator: CMDR Garud
@@ -27,7 +27,7 @@ All this mystery was the result of a backup plan undertaken by a secret group of
 
 While returning from Solitude, the Scutum-Sagittarii Conflux region falls roughly on the way, so me and Roudybeest decided to take some time to visit these deserter sites once more. The deathly silence was still lingering but one needs to physically present to get some perspective on what had happened.
 
-![Conflux Beta Site](/images/blog/the-backup-plan/359320_20180525233718_1.png)
+![Conflux Beta Site](/images/blog/the-backup-plan/359320_20180525233718_1.webp)
 
 *Conflux Beta Site · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 

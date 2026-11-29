@@ -8,7 +8,7 @@ tags:
   - TRAIKAAE AA-A H2 Nebula
 authors:
   - garud
-image: /images/blog/nebulae-run/hero.png
+image: /images/blog/nebulae-run/hero.webp
 imageCredit:
   kind: screenshot
   creator: CMDR Garud
@@ -23,7 +23,7 @@ At last, I have reached my first waypoint of my journey towards Solitude. TRAIKA
 
 When I started out from Qa'wakana, I decided to take another scenic route, the previous one being a route I took while returning back to Qa'wakana last time. At that time, I took a route with strange worlds and systems, which you can find [here](https://www.edsm.net/en/galactic-routes/show/id/1230/name/The+Return+of+the+Knights/shareKey/b4768bf77a3ac28dde980ca86eeffff41588bbf0). This time, in an attempt to do something different, I have decided to set my waypoints at the various nebulae on the way. And this brings me to my first nebula en route.
 
-![TRAIKAAE AA-A H2 Nebula](/images/blog/nebulae-run/359320_20190713112028_1.png)
+![TRAIKAAE AA-A H2 Nebula](/images/blog/nebulae-run/359320_20190713112028_1.webp)
 
 *TRAIKAAE AA-A H2 Nebula · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 

@@ -14,7 +14,7 @@ tags:
   - KoKIE
 authors:
   - garud
-image: /images/blog/year-5-my-journey-as-a-cmdr/hero.png
+image: /images/blog/year-5-my-journey-as-a-cmdr/hero.webp
 imageCredit:
   kind: screenshot
   creator: CMDR Garud
@@ -36,7 +36,7 @@ A journey where I spent only a [couple of weeks flying aimlessly](/start-of-a-ne
 
 Right now, I am in a comfortable position. With 2 Elite ranks, posessing an Anaconda, T9 and T10, the corvette and the Clipper along with a Fleet Carrier, I think I did pretty good for myself. Nowadays, my main focus is in managing the BGS of our factions and doing the odd personal journey. I have a long-standing wish of arranging another expedition, but I have been getting busier and busier over the years.
 
-![A recent shot](/images/blog/year-5-my-journey-as-a-cmdr/359320_20210514232634_1.png)
+![A recent shot](/images/blog/year-5-my-journey-as-a-cmdr/359320_20210514232634_1.webp)
 
 *A recent shot · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 

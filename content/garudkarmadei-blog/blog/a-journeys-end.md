@@ -8,7 +8,7 @@ tags:
   - Diary
 authors:
   - garud
-image: /images/blog/a-journeys-end/hero.png
+image: /images/blog/a-journeys-end/hero.webp
 imageAlt: A fortified lakeside settlement surrounded by forest in Pax Dei.
 imageCredit:
   kind: screenshot

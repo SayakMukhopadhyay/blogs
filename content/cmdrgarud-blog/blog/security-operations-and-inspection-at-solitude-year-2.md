@@ -7,7 +7,7 @@ tags:
   - Solitude
 authors:
   - garud
-image: /images/blog/security-operations-and-inspection-at-solitude-year-2/hero.png
+image: /images/blog/security-operations-and-inspection-at-solitude-year-2/hero.webp
 imageCredit:
   kind: screenshot
   creator: CMDR Garud
@@ -26,6 +26,6 @@ Things were going pretty well, when there was a sudden dip in our influence at S
 
 The war was brief. With CMDR Loopios7 by my side, we made short work of the enemy ships and the conflict ended in 3 days. But, it was then we got notice of something brewing near the bubble. I started hearing rumours that a derelict megaship was found with no one on board. Also, people have been talking about the Coalsack nebula, something about stones. This has me intrigued, and thus I am back on the ISTS Interstellar on a journey back to the bubble. Hopefully, these rumours are just that and the year ends as uneventfully as it started. Nobody wants another threat after the recent resurgence of the Thargoids.
 
-![Docked and ready for departure from Colonia aboard ISTS Interstellar](/images/blog/security-operations-and-inspection-at-solitude-year-2/359320_20201030182502_1.png)
+![Docked and ready for departure from Colonia aboard ISTS Interstellar](/images/blog/security-operations-and-inspection-at-solitude-year-2/359320_20201030182502_1.webp)
 
 *Docked and ready for departure from Colonia aboard ISTS Interstellar · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*

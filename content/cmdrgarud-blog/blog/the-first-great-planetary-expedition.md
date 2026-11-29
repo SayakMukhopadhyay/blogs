@@ -8,7 +8,7 @@ tags:
   - The First Great Planetary Expedition
 authors:
   - garud
-image: /images/blog/the-first-great-planetary-expedition/hero.png
+image: /images/blog/the-first-great-planetary-expedition/hero.webp
 imageCredit:
   kind: screenshot
   creator: CMDR Garud
@@ -29,7 +29,7 @@ Today is the 50th day since. I have lost 4 of my 5 SRVs that I brought into the 
 
 I have now become invigorated with purpose now. I have to bring activity back to our squadron, join the Interstellar Initiative, all the while keeping an eye on the BGS.
 
-![Reached the end](/images/blog/the-first-great-planetary-expedition/359320_20190515131750_1.png)
+![Reached the end](/images/blog/the-first-great-planetary-expedition/359320_20190515131750_1.webp)
 
 *Reached the end · Elite Dangerous screenshot by [CMDR Garud](https://cmdrgarud.blog/) · [🅭 🅯 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
