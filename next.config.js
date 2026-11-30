@@ -1,28 +1,54 @@
 import { lstatSync, readlinkSync, realpathSync, symlinkSync, unlinkSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createMDX } from 'fumadocs-mdx/next';
+import { PHASE_DEVELOPMENT_SERVER } from 'next/constants.js';
 import { siteId } from './lib/profiles.ts';
 
-const publicPath = fileURLToPath(new URL('./public', import.meta.url));
-const profilePublic = realpathSync(new URL(`./content/${siteId()}/public`, import.meta.url));
-const existing = lstatSync(publicPath, { throwIfNoEntry: false });
+const turbopackRoot = fileURLToPath(new URL('./', import.meta.url));
 
-if (existing && !existing.isSymbolicLink()) {
-  throw new Error('Move the old generated root public directory so Next can link the selected profile assets.');
+/** @param {ReturnType<typeof siteId>} profile */
+function linkExportAssets(profile) {
+  const publicPath = fileURLToPath(new URL('./public', import.meta.url));
+  const profilePublic = realpathSync(new URL(`./content/${profile}/public`, import.meta.url));
+  const existing = lstatSync(publicPath, { throwIfNoEntry: false });
+
+  if (existing && !existing.isSymbolicLink()) {
+    throw new Error('Move the old generated root public directory so Next can link the selected profile assets.');
+  }
+
+  if (!existing || readlinkSync(publicPath) !== profilePublic) {
+    if (existing) unlinkSync(publicPath);
+    symlinkSync(profilePublic, publicPath, 'junction');
+  }
 }
 
-if (!existing || readlinkSync(publicPath) !== profilePublic) {
-  if (existing) unlinkSync(publicPath);
-  symlinkSync(profilePublic, publicPath, 'junction');
+/** @param {string} phase */
+export default function config(phase) {
+  const profile = siteId();
+  const turbopack = { root: turbopackRoot };
+  const images = { unoptimized: true };
+
+  if (phase !== PHASE_DEVELOPMENT_SERVER) {
+    linkExportAssets(profile);
+    return createMDX()({ output: 'export', turbopack, images, reactStrictMode: true });
+  }
+
+  const outDir = `.source/${profile}`;
+  const sourceEntry = `./${outDir}/server.ts`;
+
+  return createMDX({ outDir })({
+    distDir: `.next-local/${profile}`,
+    pageExtensions: ['dev.ts', 'mdx', 'md', 'jsx', 'js', 'tsx', 'ts'],
+    turbopack: {
+      ...turbopack,
+      resolveAlias: { '@/.source/server': sourceEntry },
+    },
+    webpack(config) {
+      config.resolve.alias['@/.source/server'] = fileURLToPath(new URL(sourceEntry, import.meta.url));
+      return config;
+    },
+    experimental: { strictRouteTypes: true },
+    images,
+    reactStrictMode: true,
+  });
 }
-
-const withMDX = createMDX();
-
-/** @type {import('next').NextConfig} */
-const config = {
-  output: 'export',
-  images: { unoptimized: true },
-  reactStrictMode: true,
-};
-
-export default withMDX(config);

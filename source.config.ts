@@ -44,6 +44,7 @@ export const pages = defineCollections({
 
 export default defineConfig({
   mdxOptions: {
+    remarkImageOptions: { publicDir: join(process.cwd(), contentDir, 'public') },
     remarkPlugins: [remarkDirective, remarkDirectiveAdmonition],
     rehypePlugins: [rehypeImageCaptions],
   },

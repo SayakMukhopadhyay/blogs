@@ -14,7 +14,7 @@ Keep enduring setup, authoring, architecture, and deployment documentation in th
 
 The root `app/` defines the routes and uses `app/global.css` for app-wide styles. Reusable UI lives in `components/` and the site identity, schemas, and content helpers live in `lib/`. Each profile supplies its domain, branding, authors, and credits through `lib/profiles.ts`.
 
-`source.config.ts` compiles the selected profile's `blog/` and `pages/` directories with the shared callout and image-caption plugins. `lib/source.ts` exposes the generated Fumadocs collections to the routes. Next links the Git-ignored root `public/` to the selected profile's assets, so asset edits are visible during dev and each static export includes the selected files. Fumadocs and Next generate `.source/`, `.next/`, and `out/`.
+`source.config.ts` compiles the selected profile's `blog/` and `pages/` directories with the shared callout and image-caption plugins. `lib/source.ts` exposes the generated Fumadocs collections to the routes. Development serves assets from the selected profile's `public/` directory. For static exports, Next links the Git-ignored root `public/` to that directory and exports to `out/`.
 
 ## Local development
 
@@ -25,11 +25,11 @@ npm ci
 npm run dev
 ```
 
-Use one active profile per checkout. Stop dev before checking or building because these commands regenerate `.source/`. For simultaneous dev servers, use separate checkouts and ports. Pass Next options with `npm run dev -- --port 3001`.
+Open the local URL printed by Next. To run several profiles at once, set a different `BLOG_SITE` in each terminal and run `npm run dev`. With no port configured, Next chooses an available port starting at 3000. Each profile has its own Next and Fumadocs output under `.next-local/<profile>/` and `.source/<profile>/`. Edits to shared code update all active profiles.
 
-If your checkout still has the launcher’s generated root `public/` directory, move it aside once so Next can create the link. Make asset edits within the selected profile's `public/` directory.
+If your checkout still has the launcher’s generated root `public/` directory, move it aside once so the static build can create the link. Make asset edits within the selected profile's `public/` directory.
 
-Run repository-wide formatting and lint checks, then type-check and build the selected profile.
+Run repository-wide formatting and lint checks. Run the static export and type check for one profile at a time.
 
 ```console
 npm run lint

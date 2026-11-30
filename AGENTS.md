@@ -2,7 +2,7 @@
 
 This repository is the authoritative source for `sayakm.me`, `cmdrgarud.blog`, and `garudkarmadei.blog`. One root Next.js/Fumadocs app builds each site by profile. Preserve the full domain-derived profile IDs.
 
-Keep each site's writing and assets under `content/<profile>/` and its identity in `lib/profiles.ts`. Store images in the profile's `public/images/`, grouped into `blog/`, `site/`, and `pages/`. Use root-relative `/images/...` URLs. Keep downloads in the profile's `public/files/`. Next links the Git-ignored root `public/` to the selected profile's assets. Keep independent static builds and deployment targets per site. Maintain the consolidated content licence, media-rights notice, and provenance inventory at the repository root.
+Keep each site's writing and assets under `content/<profile>/` and its identity in `lib/profiles.ts`. Store images in the profile's `public/images/`, grouped into `blog/`, `site/`, and `pages/`. Use root-relative `/images/...` URLs. Keep downloads in the profile's `public/files/`. Development serves assets from the selected profile's `public/` directory. For static exports, Next links the Git-ignored root `public/` to that directory. Keep independent static builds and deployment targets per site. Maintain the consolidated content licence, media-rights notice, and provenance inventory at the repository root.
 
 Use the root `app/` for Next routes and page composition, `components/` for reusable UI, and `lib/` for schemas and data helpers. Import app-wide CSS from `app/global.css` and keep component-specific styles beside their components. Use the Umbra presentation with Inter typography and a neutral charcoal palette. Keep Fumadocs providers, supported layout slots, native MDX rendering, search, and contents tracking. Do not port Astro functionality or add optional enhancements unless explicitly requested. See [Repository layout](README.md#repository-layout).
 
@@ -22,7 +22,7 @@ npm run types:check
 npm run build
 ```
 
-Use one active profile per checkout because Next and Fumadocs share generated directories. Use separate checkouts and ports for simultaneous servers. Stop servers started for automated work before handing work back. Each production build exports the selected site to the root `out/`.
+Run each development profile in its own terminal with a distinct `BLOG_SITE`. Next chooses an available port and writes profile-specific Next and Fumadocs output. Run static exports and type checks for one profile at a time. Stop servers started for automated work before handing work back. Each production build exports the selected site to the root `out/`.
 
 ## Content authoring
 

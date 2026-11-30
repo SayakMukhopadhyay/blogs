@@ -4,6 +4,7 @@ import { join, resolve, sep } from 'node:path';
 import { notFound } from 'next/navigation';
 import { ImageResponse } from 'next/og';
 import sharp from 'sharp';
+import { siteId } from '@/lib/profiles';
 import { blogImageSize, getPageImageUrl } from '@/lib/shared';
 import { blogSite } from '@/lib/site';
 import { blogSource, pageSource } from '@/lib/source';
@@ -33,7 +34,7 @@ export async function GET(_req: Request, { params }: RouteContext<'/og/blog/[...
   const title = entry?.data.title ?? blogSite.name;
   const cue = post ? 'Read the article →' : page ? 'Read the page →' : 'Visit the blog →';
   const { width, height } = blogImageSize;
-  const publicPath = join(process.cwd(), 'public');
+  const publicPath = join(process.cwd(), 'content', siteId(), 'public');
   const imagesPath = join(publicPath, 'images');
   const source = entry?.data.imageCredit?.licenseUrl ? entry.data.image : undefined;
   const coverPath = source?.startsWith('/images/') ? resolve(imagesPath, source.slice('/images/'.length)) : '';
