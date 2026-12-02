@@ -17,7 +17,9 @@ import { heroCopyColumn, wideContentWidth } from '@/lib/styles';
 
 export default function StandalonePage({ slug, source }: { slug: string; source: typeof pageSource }) {
   const page = source.getPage([slug]);
-  if (!page) notFound();
+  if (!page) {
+    notFound();
+  }
   const MDX = page.data.body;
   const title = (
     <BlogTitle className="text-[clamp(37px,4.9vw,66px)] leading-[1.08] font-[450] tracking-[-0.055em] text-balance wrap-anywhere max-sm:text-[38px]">
@@ -71,7 +73,9 @@ export default function StandalonePage({ slug, source }: { slug: string; source:
 
 export function getStandaloneMetadata(slug: string, source: typeof pageSource): Metadata {
   const page = source.getPage([slug]);
-  if (!page) notFound();
+  if (!page) {
+    notFound();
+  }
 
   return {
     title: page.data.title,

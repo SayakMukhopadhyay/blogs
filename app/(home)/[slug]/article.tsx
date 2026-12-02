@@ -21,7 +21,9 @@ import { articleRailPane, eyebrow, fullStop } from '@/lib/styles';
 export default function ArticlePage({ slug, source }: { slug: string; source: typeof blogSource }) {
   const page = source.getPage([slug]);
   const found = page && findPost(getPosts(source.getPages(), blogAuthors), page.url);
-  if (!page || !found) notFound();
+  if (!page || !found) {
+    notFound();
+  }
 
   const { post, newer, older } = found;
   const author = post.authors[0];
@@ -52,11 +54,13 @@ export default function ArticlePage({ slug, source }: { slug: string; source: ty
             {post.description}
           </BlogDescription>
           <div className="flex flex-wrap items-center gap-5 pt-6.5 text-[12px] max-sm:gap-x-3.75 max-sm:gap-y-1.75 max-sm:pt-5.25">
-            {post.authors.map((author) => (
-              <strong key={author.name} className="font-[550]">
-                {author.name}
-              </strong>
-            ))}
+            {post.authors.map((author) => {
+              return (
+                <strong key={author.name} className="font-[550]">
+                  {author.name}
+                </strong>
+              );
+            })}
             <div className="flex items-center gap-1">
               {post.date && <BlogDate date={post.date} className="text-[11px] text-fd-muted-foreground" />}
               <SharePost />
@@ -117,7 +121,9 @@ export default function ArticlePage({ slug, source }: { slug: string; source: ty
 
 export function getArticleMetadata(slug: string, source: typeof blogSource): Metadata {
   const page = source.getPage([slug]);
-  if (!page) notFound();
+  if (!page) {
+    notFound();
+  }
 
   return {
     title: page.data.title,

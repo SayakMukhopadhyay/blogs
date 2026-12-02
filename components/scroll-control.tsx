@@ -39,7 +39,9 @@ export function ScrollControl({ target, label }: { target: string; label: string
       setMode(modeRef.current);
     }
     function schedule() {
-      if (!frame) frame = requestAnimationFrame(refresh);
+      if (!frame) {
+        frame = requestAnimationFrame(refresh);
+      }
     }
     const observer = new ResizeObserver(schedule);
     observer.observe(document.body);

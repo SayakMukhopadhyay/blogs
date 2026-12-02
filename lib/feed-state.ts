@@ -6,7 +6,9 @@ export function readFeedCount(key: string, total: number) {
   if (stored === undefined) {
     try {
       const value = sessionStorage.getItem(key);
-      if (value !== null) stored = Number(value);
+      if (value !== null) {
+        stored = Number(value);
+      }
     } catch {
       /* Storage can be unavailable in private contexts. */
     }

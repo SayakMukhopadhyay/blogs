@@ -7,7 +7,9 @@ import { blogAuthors, blogSite, siteCoverCredit } from '@/lib/site';
 import type { previewSources } from '@/lib/source';
 
 export default function DraftsPage({ sources }: { sources: NonNullable<typeof previewSources> }) {
-  const drafts = [...sources.blog.getPages(), ...sources.pages.getPages()].filter((page) => page.data.draft === true);
+  const drafts = [...sources.blog.getPages(), ...sources.pages.getPages()].filter((page) => {
+    return page.data.draft === true;
+  });
   const posts = getPosts(drafts, blogAuthors);
 
   return (

@@ -114,20 +114,30 @@ export function getPosts(pages: BlogPage[], authors: Record<string, BlogAuthor> 
       const slug = tagSlug(name);
       post.tags.push({ name, slug, url: getBlogUrl(['tags', slug], locale) });
     }
-    for (const id of data.authors ?? []) post.authors.push(authors[id] ?? { name: id });
+    for (const id of data.authors ?? []) {
+      post.authors.push(authors[id] ?? { name: id });
+    }
     posts.push(post);
   }
 
   const now = Date.now();
-  return posts.sort((a, b) => (b.date?.getTime() ?? now) - (a.date?.getTime() ?? now));
+  return posts.sort((a, b) => {
+    return (b.date?.getTime() ?? now) - (a.date?.getTime() ?? now);
+  });
 }
 
 /** The manually selected homepage post, with one selection allowed per blog. */
 export function getFeaturedPost(posts: BlogPost[]): BlogPost | undefined {
-  const featured = posts.filter((post) => post.featured);
+  const featured = posts.filter((post) => {
+    return post.featured;
+  });
   if (featured.length > 1) {
     throw new Error(
-      `More than one featured post: ${featured.map((post) => post.url).join(', ')}. Only one post per blog may use featured: true.`,
+      `More than one featured post: ${featured
+        .map((post) => {
+          return post.url;
+        })
+        .join(', ')}. Only one post per blog may use featured: true.`,
     );
   }
   return featured[0];
@@ -138,9 +148,13 @@ export function findPost(
   posts: BlogPost[],
   url: string,
 ): { post: BlogPost; newer?: BlogPost; older?: BlogPost } | undefined {
-  const index = posts.findIndex((post) => post.url === url);
+  const index = posts.findIndex((post) => {
+    return post.url === url;
+  });
   const post = posts[index];
-  if (!post) return;
+  if (!post) {
+    return;
+  }
 
   return { post, newer: posts[index - 1], older: posts[index + 1] };
 }
@@ -152,12 +166,17 @@ export function getTags(posts: BlogPost[]): (BlogTag & { count: number })[] {
   for (const post of posts) {
     for (const tag of post.tags) {
       const info = tags.get(tag.slug);
-      if (info) info.count++;
-      else tags.set(tag.slug, { ...tag, count: 1 });
+      if (info) {
+        info.count++;
+      } else {
+        tags.set(tag.slug, { ...tag, count: 1 });
+      }
     }
   }
 
-  return Array.from(tags.values()).sort((a, b) => b.count - a.count);
+  return Array.from(tags.values()).sort((a, b) => {
+    return b.count - a.count;
+  });
 }
 
 /** a tag and its posts, `undefined` when no post has it */
@@ -167,14 +186,20 @@ export function getTagPosts(posts: BlogPost[], slug: string) {
   const tagged: BlogPost[] = [];
 
   for (const post of posts) {
-    const match = post.tags.find((item) => item.slug === key);
-    if (!match) continue;
+    const match = post.tags.find((item) => {
+      return item.slug === key;
+    });
+    if (!match) {
+      continue;
+    }
 
     tag ??= match;
     tagged.push(post);
   }
 
-  if (tag) return { tag, posts: tagged };
+  if (tag) {
+    return { tag, posts: tagged };
+  }
 }
 
 /** routers may pass the slug URI encoded */

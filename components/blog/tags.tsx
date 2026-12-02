@@ -9,14 +9,16 @@ export function PostTags({ tags, className }: { tags: BlogTag[]; className?: str
   return (
     <p className={cn(eyebrow, 'text-[#c7c2b8] wrap-anywhere', className)}>
       {tags.length > 0
-        ? tags.map((tag, index) => (
-            <Fragment key={tag.slug}>
-              {index > 0 && <span aria-hidden="true">{' · '}</span>}
-              <Link href={tag.url} className="hover:underline">
-                {tag.name}
-              </Link>
-            </Fragment>
-          ))
+        ? tags.map((tag, index) => {
+            return (
+              <Fragment key={tag.slug}>
+                {index > 0 && <span aria-hidden="true">{' · '}</span>}
+                <Link href={tag.url} className="hover:underline">
+                  {tag.name}
+                </Link>
+              </Fragment>
+            );
+          })
         : 'From the notebook'}
     </p>
   );
@@ -39,7 +41,9 @@ export function TagHeader({ label, title, description }: { label: ReactNode; tit
 }
 
 export function TagDirectory({ tags }: { tags: (BlogTag & { count: number })[] }) {
-  if (tags.length === 0) return <p className="py-10 text-fd-muted-foreground">No tags yet.</p>;
+  if (tags.length === 0) {
+    return <p className="py-10 text-fd-muted-foreground">No tags yet.</p>;
+  }
 
   return (
     <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))] gap-x-12 p-0 max-lg:gap-x-8">

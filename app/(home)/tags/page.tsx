@@ -14,7 +14,9 @@ export const metadata: Metadata = {
 
 export default function Page() {
   const posts = getPosts(blogSource.getPages());
-  const tags = getTags(posts).sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+  const tags = getTags(posts).sort((a, b) => {
+    return a.name.localeCompare(b.name, 'en', { sensitivity: 'base' });
+  });
 
   return (
     <ContentShell as="div" surface="opaque" className="pb-4">

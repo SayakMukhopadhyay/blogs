@@ -22,7 +22,11 @@ export async function getRSS() {
 
   const generatedAt = new Date();
   const pages = blogSource.getPages();
-  const pagesByUrl = new Map(pages.map((page) => [page.url, page]));
+  const pagesByUrl = new Map(
+    pages.map((page) => {
+      return [page.url, page];
+    }),
+  );
   for (const post of getPosts(pages, blogAuthors)) {
     const url = new URL(post.url, blogSite.url).href;
     const page = pagesByUrl.get(post.url)!;
@@ -33,7 +37,9 @@ export async function getRSS() {
       content: await renderRSSContent(await page.data.getText('processed'), url),
       link: url,
       date: post.date ?? generatedAt,
-      category: post.tags.map(({ name }) => ({ name })),
+      category: post.tags.map(({ name }) => {
+        return { name };
+      }),
       // RSS author requires an email; the site's authors provide names instead.
       extensions: post.authors.length
         ? [
@@ -41,7 +47,11 @@ export async function getRSS() {
               name: 'dc:creator',
               objects: {
                 _attributes: { 'xmlns:dc': 'http://purl.org/dc/elements/1.1/' },
-                _text: post.authors.map(({ name }) => name).join(', '),
+                _text: post.authors
+                  .map(({ name }) => {
+                    return name;
+                  })
+                  .join(', '),
               },
             },
           ]

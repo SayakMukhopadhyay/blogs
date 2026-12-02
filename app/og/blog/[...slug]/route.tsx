@@ -12,23 +12,29 @@ import { blogSource, pageSource } from '@/lib/source';
 export const revalidate = false;
 
 const fonts = Promise.all(
-  ([400, 800] as const).map(async (weight) => ({
-    name: 'Inter',
-    weight,
-    data: await readFile(
-      join(process.cwd(), 'node_modules/@fontsource/inter/files', `inter-latin-${weight}-normal.woff`),
-    ),
-  })),
+  ([400, 800] as const).map(async (weight) => {
+    return {
+      name: 'Inter',
+      weight,
+      data: await readFile(
+        join(process.cwd(), 'node_modules/@fontsource/inter/files', `inter-latin-${weight}-normal.woff`),
+      ),
+    };
+  }),
 );
 
 export async function GET(_req: Request, { params }: RouteContext<'/og/blog/[...slug]'>) {
   const { slug } = await params;
-  if (slug.at(-1) !== 'image.jpg') notFound();
+  if (slug.at(-1) !== 'image.jpg') {
+    notFound();
+  }
 
   const slugs = slug.slice(0, -1);
   const page = slugs.length ? pageSource.getPage(slugs) : undefined;
   const post = slugs.length && !page ? blogSource.getPage(slugs) : undefined;
-  if (slugs.length && !page && !post) notFound();
+  if (slugs.length && !page && !post) {
+    notFound();
+  }
 
   const entry = page ?? post;
   const title = entry?.data.title ?? blogSite.name;
@@ -102,7 +108,9 @@ export async function GET(_req: Request, { params }: RouteContext<'/og/blog/[...
 }
 
 export function generateStaticParams() {
-  return [{ slugs: [] }, ...blogSource.getPages(), ...pageSource.getPages()].map((page) => ({
-    slug: getPageImageUrl(page).segments,
-  }));
+  return [{ slugs: [] }, ...blogSource.getPages(), ...pageSource.getPages()].map((page) => {
+    return {
+      slug: getPageImageUrl(page).segments,
+    };
+  });
 }

@@ -12,7 +12,9 @@ export function useHeroScroll(
   useLayoutEffect(() => {
     const hero = heroRef.current;
     const copy = copyRef?.current;
-    if (!hero || (copyRef && !copy)) return;
+    if (!hero || (copyRef && !copy)) {
+      return;
+    }
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const previous = initialization.current;
@@ -24,22 +26,31 @@ export function useHeroScroll(
             canEnhance:
               window.scrollY <= 0 ||
               [hero.querySelector('.hero-backdrop'), copy]
-                .filter((element): element is Element => element != null)
-                .every((element) => window.getComputedStyle(element).visibility === 'hidden'),
+                .filter((element): element is Element => {
+                  return element != null;
+                })
+                .every((element) => {
+                  return window.getComputedStyle(element).visibility === 'hidden';
+                }),
           };
     initialization.current = state;
     let frame = 0;
     let needsMeasure = true;
     let boundaries: { cover: number; copy?: number } | undefined;
-    const focusTargets = Array.from(copy?.querySelectorAll('a[href], button') ?? [], (element) => ({
-      element,
-      tabIndex: element.getAttribute('tabindex'),
-    }));
+    const focusTargets = Array.from(copy?.querySelectorAll('a[href], button') ?? [], (element) => {
+      return {
+        element,
+        tabIndex: element.getAttribute('tabindex'),
+      };
+    });
 
     function restoreFocusTargets() {
       for (const { element, tabIndex } of focusTargets) {
-        if (tabIndex === null) element.removeAttribute('tabindex');
-        else element.setAttribute('tabindex', tabIndex);
+        if (tabIndex === null) {
+          element.removeAttribute('tabindex');
+        } else {
+          element.setAttribute('tabindex', tabIndex);
+        }
       }
     }
 
@@ -80,7 +91,11 @@ export function useHeroScroll(
         const firstTop = target.getBoundingClientRect().top + window.scrollY;
         const copyRect = copy?.getBoundingClientRect();
         const copyBottom = copy
-          ? Math.max(...Array.from(copy.children, (child) => child.getBoundingClientRect().bottom + window.scrollY))
+          ? Math.max(
+              ...Array.from(copy.children, (child) => {
+                return child.getBoundingClientRect().bottom + window.scrollY;
+              }),
+            )
           : undefined;
         if (
           !rect.width ||
@@ -108,7 +123,9 @@ export function useHeroScroll(
         }
         hero!.dataset.heroMotion = 'true';
       }
-      if (!boundaries) return;
+      if (!boundaries) {
+        return;
+      }
       const opacity = (end: number) => {
         const progress = Math.min(1, Math.max(0, window.scrollY / end));
         return 1 - progress * progress * (3 - 2 * progress);
@@ -121,14 +138,20 @@ export function useHeroScroll(
         if (hero!.dataset.heroCopyHidden !== copyHidden) {
           hero!.dataset.heroCopyHidden = copyHidden;
           if (copyOpacity === 0) {
-            for (const { element } of focusTargets) element.setAttribute('tabindex', '-1');
-          } else restoreFocusTargets();
+            for (const { element } of focusTargets) {
+              element.setAttribute('tabindex', '-1');
+            }
+          } else {
+            restoreFocusTargets();
+          }
         }
       }
     }
 
     function schedule() {
-      if (!frame) frame = window.requestAnimationFrame(update);
+      if (!frame) {
+        frame = window.requestAnimationFrame(update);
+      }
     }
     function measure() {
       needsMeasure = true;
@@ -143,8 +166,12 @@ export function useHeroScroll(
       document.querySelector(targetSelector),
       document.querySelector('[data-site-header]'),
     ]
-      .filter((element): element is Element => element !== null)
-      .forEach((element) => observer.observe(element));
+      .filter((element): element is Element => {
+        return element !== null;
+      })
+      .forEach((element) => {
+        return observer.observe(element);
+      });
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', measure);
     motion.addEventListener('change', measure);

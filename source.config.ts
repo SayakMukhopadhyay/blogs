@@ -16,7 +16,9 @@ const pageDir = contentDir + '/pages';
 const postprocess = { includeProcessedMarkdown: true };
 
 function publishedFiles(dir: string) {
-  if (process.env.NODE_ENV === 'development') return undefined;
+  if (process.env.NODE_ENV === 'development') {
+    return undefined;
+  }
 
   return globSync('**/*.{md,mdx}', { cwd: dir })
     .filter((file) => {

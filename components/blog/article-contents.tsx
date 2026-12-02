@@ -19,13 +19,15 @@ export function ArticleContents() {
         <div className="flex min-h-0 flex-col">
           <TOCScrollArea role="navigation" aria-label="On this page">
             <TOCItems>
-              {items.map((item) => (
-                <TOCItem
-                  key={item.url}
-                  item={item}
-                  aria-current={active === item.url.slice(1) ? 'location' : undefined}
-                />
-              ))}
+              {items.map((item) => {
+                return (
+                  <TOCItem
+                    key={item.url}
+                    item={item}
+                    aria-current={active === item.url.slice(1) ? 'location' : undefined}
+                  />
+                );
+              })}
             </TOCItems>
           </TOCScrollArea>
         </div>

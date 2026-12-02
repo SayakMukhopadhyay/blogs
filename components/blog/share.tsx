@@ -16,7 +16,9 @@ export function SharePost() {
         setStatus('Link copied');
       }
     } catch (error) {
-      if (!(error instanceof DOMException && error.name === 'AbortError')) setStatus('Could not share');
+      if (!(error instanceof DOMException && error.name === 'AbortError')) {
+        setStatus('Could not share');
+      }
     }
   }
 

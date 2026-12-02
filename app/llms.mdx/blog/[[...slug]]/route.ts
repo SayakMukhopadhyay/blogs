@@ -8,7 +8,9 @@ export async function GET(_req: Request, { params }: RouteContext<'/llms.mdx/blo
   const { slug } = await params;
   // remove the appended "content.md"
   const page = blogSource.getPage(slug?.slice(0, -1));
-  if (!page) notFound();
+  if (!page) {
+    notFound();
+  }
 
   return new Response(await blogLlms.page(page), {
     headers: {
@@ -18,7 +20,9 @@ export async function GET(_req: Request, { params }: RouteContext<'/llms.mdx/blo
 }
 
 export function generateStaticParams() {
-  return blogSource.getPages().map((page) => ({
-    slug: getPageMarkdownUrl(page).segments,
-  }));
+  return blogSource.getPages().map((page) => {
+    return {
+      slug: getPageMarkdownUrl(page).segments,
+    };
+  });
 }

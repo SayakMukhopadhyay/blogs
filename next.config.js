@@ -17,7 +17,9 @@ function linkExportAssets(profile) {
   }
 
   if (!existing || readlinkSync(publicPath) !== profilePublic) {
-    if (existing) unlinkSync(publicPath);
+    if (existing) {
+      unlinkSync(publicPath);
+    }
     symlinkSync(profilePublic, publicPath, 'junction');
   }
 }

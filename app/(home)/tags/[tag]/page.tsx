@@ -12,7 +12,9 @@ import { blogSource } from '@/lib/source';
 export default async function Page({ params }: PageProps<'/tags/[tag]'>) {
   const { tag } = await params;
   const result = getTagPosts(getPosts(blogSource.getPages(), blogAuthors), tag);
-  if (!result) notFound();
+  if (!result) {
+    notFound();
+  }
 
   return (
     <ContentShell as="div" surface="opaque" className="pb-4">
@@ -30,22 +32,26 @@ export default async function Page({ params }: PageProps<'/tags/[tag]'>) {
         description={`${result.posts.length} ${result.posts.length === 1 ? 'article' : 'articles'}`}
       />
       <div className="mt-10 flex flex-col gap-0 max-sm:mt-7">
-        {result.posts.map((post, index) => (
-          <PostRow key={post.url} post={post} index={index} />
-        ))}
+        {result.posts.map((post, index) => {
+          return <PostRow key={post.url} post={post} index={index} />;
+        })}
       </div>
     </ContentShell>
   );
 }
 
 export function generateStaticParams() {
-  return getTags(getPosts(blogSource.getPages())).map((tag) => ({ tag: tag.slug }));
+  return getTags(getPosts(blogSource.getPages())).map((tag) => {
+    return { tag: tag.slug };
+  });
 }
 
 export async function generateMetadata({ params }: PageProps<'/tags/[tag]'>): Promise<Metadata> {
   const { tag } = await params;
   const result = getTagPosts(getPosts(blogSource.getPages()), tag);
-  if (!result) notFound();
+  if (!result) {
+    notFound();
+  }
 
   return {
     title: result.tag.name,

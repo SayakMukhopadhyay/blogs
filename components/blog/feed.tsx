@@ -11,8 +11,12 @@ export function BlogFeed({ posts }: { posts: BlogPost[] }) {
   const key = `umbra:feed:${pathname}`;
   const count = useSyncExternalStore(
     subscribeFeed,
-    useCallback(() => readFeedCount(key, posts.length), [key, posts.length]),
-    () => posts.length,
+    useCallback(() => {
+      return readFeedCount(key, posts.length);
+    }, [key, posts.length]),
+    () => {
+      return posts.length;
+    },
   );
   const feedRef = useRef<HTMLDivElement>(null);
   const moreRef = useRef<HTMLButtonElement>(null);
@@ -21,30 +25,41 @@ export function BlogFeed({ posts }: { posts: BlogPost[] }) {
 
   useEffect(() => {
     const sentinel = sentinelRef.current;
-    if (!sentinel || !remaining || !('IntersectionObserver' in window)) return;
+    if (!sentinel || !remaining || !('IntersectionObserver' in window)) {
+      return;
+    }
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting) && document.activeElement !== moreRef.current) {
+        if (
+          entries.some((entry) => {
+            return entry.isIntersecting;
+          }) &&
+          document.activeElement !== moreRef.current
+        ) {
           writeFeedCount(key, Math.min(posts.length, count + 3));
         }
       },
       { rootMargin: '240px 0px' },
     );
     observer.observe(sentinel);
-    return () => observer.disconnect();
+    return () => {
+      return observer.disconnect();
+    };
   }, [count, key, posts.length, remaining]);
 
   function reveal() {
     writeFeedCount(key, Math.min(posts.length, count + 3));
-    requestAnimationFrame(() => feedRef.current?.querySelectorAll<HTMLElement>('h2 a')[count]?.focus());
+    requestAnimationFrame(() => {
+      return feedRef.current?.querySelectorAll<HTMLElement>('h2 a')[count]?.focus();
+    });
   }
 
   return (
     <>
       <div ref={feedRef} id="feed" className="flex flex-col gap-0" data-shown={count} data-total={posts.length}>
-        {posts.map((post, index) => (
-          <PostRow key={post.url} post={post} index={index} hidden={index >= count} />
-        ))}
+        {posts.map((post, index) => {
+          return <PostRow key={post.url} post={post} index={index} hidden={index >= count} />;
+        })}
       </div>
       <div
         hidden={!remaining}

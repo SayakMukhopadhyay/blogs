@@ -3,7 +3,9 @@ import { cn } from '@/lib/cn';
 import { LicenseMark } from '@/components/license-mark';
 
 export function ImageCredit({ credit, className }: { credit?: BlogImageCredit; className?: string }) {
-  if (!credit) return null;
+  if (!credit) {
+    return null;
+  }
   return (
     <span
       className={cn('text-[10px] leading-[1.8] text-[#d0ceca] [&_a]:underline [&_a]:underline-offset-3!', className)}

@@ -13,8 +13,12 @@ function remarkRSSCallouts() {
   return (tree: MdastRoot) => {
     visit(tree, 'containerDirective', (node) => {
       node.data = { ...node.data, hName: 'blockquote' };
-      const label = node.children.find((child) => child.type === 'paragraph' && child.data?.directiveLabel);
-      if (label?.type === 'paragraph') label.children = [{ type: 'strong', children: label.children }];
+      const label = node.children.find((child) => {
+        return child.type === 'paragraph' && child.data?.directiveLabel;
+      });
+      if (label?.type === 'paragraph') {
+        label.children = [{ type: 'strong', children: label.children }];
+      }
     });
   };
 }
@@ -24,7 +28,9 @@ function rehypeAbsoluteURLs(articleUrl: string) {
     visit(tree, 'element', (node) => {
       for (const property of ['href', 'src']) {
         const value = node.properties[property];
-        if (typeof value === 'string') node.properties[property] = new URL(value, articleUrl).href;
+        if (typeof value === 'string') {
+          node.properties[property] = new URL(value, articleUrl).href;
+        }
       }
     });
   };

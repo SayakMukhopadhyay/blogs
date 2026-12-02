@@ -51,16 +51,24 @@ function ThumbTrack({ items, thumbBox }: { items: Primitive.TOCItemType[]; thumb
         let start = -1;
         let end = -1;
         for (const [i, info] of infos.entries()) {
-          if (!info.active || !positions.has(info.original.url)) continue;
-          if (start === -1) start = i;
+          if (!info.active || !positions.has(info.original.url)) {
+            continue;
+          }
+          if (start === -1) {
+            start = i;
+          }
           end = i;
         }
-        if (start === -1) return;
+        if (start === -1) {
+          return;
+        }
 
         const first = positions.get(infos[start]!.original.url)!;
         const last = positions.get(infos[end]!.original.url)!;
         svg.style.clipPath = `polygon(0 ${first.top}px, 100% ${first.top}px, 100% ${last.bottom}px, 0 ${last.bottom}px)`;
-        if (!thumb) return;
+        if (!thumb) {
+          return;
+        }
 
         const isUp =
           previous !== undefined &&
@@ -74,9 +82,13 @@ function ThumbTrack({ items, thumbBox }: { items: Primitive.TOCItemType[]; thumb
 
       // called after layout and before paint, so the track never lags behind the items
       const observer = new ResizeObserver(() => {
-        if (container.clientHeight === 0) return;
+        if (container.clientHeight === 0) {
+          return;
+        }
         const anchors = new Map<string | null, HTMLElement>();
-        for (const anchor of container.getElementsByTagName('a')) anchors.set(anchor.getAttribute('href'), anchor);
+        for (const anchor of container.getElementsByTagName('a')) {
+          anchors.set(anchor.getAttribute('href'), anchor);
+        }
 
         let d = '';
         let width = 0;
@@ -87,7 +99,9 @@ function ThumbTrack({ items, thumbBox }: { items: Primitive.TOCItemType[]; thumb
 
         for (const item of items) {
           const anchor = anchors.get(item.url);
-          if (!anchor) continue;
+          if (!anchor) {
+            continue;
+          }
 
           const styles = getComputedStyle(anchor);
           const x = getLineOffset(item.depth) + 0.5;
@@ -115,16 +129,21 @@ function ThumbTrack({ items, thumbBox }: { items: Primitive.TOCItemType[]; thumb
         // write after all reads, a write between them forces another layout
         let step = 0;
         for (const item of items) {
-          if (item._step === undefined) continue;
+          if (item._step === undefined) {
+            continue;
+          }
           const position = positions.get(item.url);
           const g = steps[step++];
-          if (position && g)
+          if (position && g) {
             g.setAttribute('transform', `translate(${position.x}, ${(position.top + position.bottom) / 2})`);
+          }
         }
         path.setAttribute('d', d);
         track.style.width = `${width}px`;
         track.style.height = `${height}px`;
-        if (thumb) thumb.style.offsetPath = `path("${d}")`;
+        if (thumb) {
+          thumb.style.offsetPath = `path("${d}")`;
+        }
         update(toc.get());
       });
 
@@ -142,8 +161,8 @@ function ThumbTrack({ items, thumbBox }: { items: Primitive.TOCItemType[]; thumb
     <div ref={ref} className="absolute top-0 inset-s-0 origin-center rtl:-scale-x-100">
       <svg className="absolute size-full [clip-path:polygon(0_0,100%_0,100%_0,0_0)] transition-[clip-path]">
         <path className="stroke-fd-primary" strokeWidth="1" fill="none" />
-        {items.map(
-          (item) =>
+        {items.map((item) => {
+          return (
             item._step !== undefined && (
               <g key={item.url}>
                 <circle r="8" className="fill-fd-primary" />
@@ -156,8 +175,9 @@ function ThumbTrack({ items, thumbBox }: { items: Primitive.TOCItemType[]; thumb
                   {item._step}
                 </text>
               </g>
-            ),
-        )}
+            )
+          );
+        })}
       </svg>
       {thumbBox && (
         <div className="absolute left-0 size-1 bg-fd-primary rounded-full opacity-0 transition-[opacity,offset-distance]" />
@@ -169,14 +189,22 @@ function ThumbTrack({ items, thumbBox }: { items: Primitive.TOCItemType[]; thumb
 const BASE = 8;
 
 function getItemOffset(depth: number): number {
-  if (depth <= 2) return 12 + BASE;
-  if (depth === 3) return 24 + BASE;
+  if (depth <= 2) {
+    return 12 + BASE;
+  }
+  if (depth === 3) {
+    return 24 + BASE;
+  }
   return 36 + BASE;
 }
 
 function getLineOffset(depth: number): number {
-  if (depth <= 2) return BASE;
-  if (depth === 3) return 8 + BASE;
+  if (depth <= 2) {
+    return BASE;
+  }
+  if (depth === 3) {
+    return 8 + BASE;
+  }
   return 16 + BASE;
 }
 

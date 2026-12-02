@@ -109,7 +109,9 @@ const profiles = {
 
 export function siteId(): keyof typeof profiles {
   const value = process.env.BLOG_SITE;
-  if (value && Object.hasOwn(profiles, value)) return value as keyof typeof profiles;
+  if (value && Object.hasOwn(profiles, value)) {
+    return value as keyof typeof profiles;
+  }
   throw new Error('Select a site profile: ' + Object.keys(profiles).join(', '));
 }
 

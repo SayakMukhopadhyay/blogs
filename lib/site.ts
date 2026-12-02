@@ -12,7 +12,9 @@ export const blogSite = {
   description: profile.description,
   url: profile.url,
   logo: '/images/site/logo.png',
-  pages: pageSource.getPages().map((page) => ({ title: page.data.title, url: page.url })),
+  pages: pageSource.getPages().map((page) => {
+    return { title: page.data.title, url: page.url };
+  }),
   cover: {
     src: '/images/site/cover.webp',
     alt: profile.coverAlt,

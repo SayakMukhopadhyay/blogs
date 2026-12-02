@@ -6,7 +6,9 @@ import { blogRoute, getPageMarkdownUrl } from '@/lib/shared';
 export const blogSource = loader({
   baseUrl: blogRoute,
   source: toFumadocsSource(
-    blog.filter((post) => post.draft !== true),
+    blog.filter((post) => {
+      return post.draft !== true;
+    }),
     [],
   ),
   plugins: [],
@@ -15,7 +17,9 @@ export const blogSource = loader({
 export const pageSource = loader({
   baseUrl: blogRoute,
   source: toFumadocsSource(
-    pages.filter((page) => page.draft !== true),
+    pages.filter((page) => {
+      return page.draft !== true;
+    }),
     [],
   ),
   plugins: [],

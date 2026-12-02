@@ -8,7 +8,9 @@ interface Node {
 }
 
 function contentChildren(node: Node) {
-  return node.children?.filter((child) => child.type !== 'text' || child.value?.trim());
+  return node.children?.filter((child) => {
+    return child.type !== 'text' || child.value?.trim();
+  });
 }
 
 function isImage(node: Node) {

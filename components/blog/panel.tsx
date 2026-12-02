@@ -14,11 +14,11 @@ const buttonClass =
 export function BlogPanel() {
   const items = useTOCItems();
   const [open, setOpen] = useState(false);
-  const [shared, onShare] = useCopyButton(() =>
-    navigator.share
+  const [shared, onShare] = useCopyButton(() => {
+    return navigator.share
       ? navigator.share({ title: document.title, url: location.href })
-      : navigator.clipboard.writeText(location.href),
-  );
+      : navigator.clipboard.writeText(location.href);
+  });
 
   return (
     <Collapsible
@@ -29,9 +29,17 @@ export function BlogPanel() {
       <CollapsibleContent>
         <TOCScrollArea className="max-h-[min(600px,calc(100vh-7.5rem))]">
           <TOCItems>
-            {items.map((item) => (
-              <TOCItem key={item.url} item={item} onClick={() => setOpen(false)} />
-            ))}
+            {items.map((item) => {
+              return (
+                <TOCItem
+                  key={item.url}
+                  item={item}
+                  onClick={() => {
+                    return setOpen(false);
+                  }}
+                />
+              );
+            })}
           </TOCItems>
         </TOCScrollArea>
       </CollapsibleContent>

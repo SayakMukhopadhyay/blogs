@@ -18,7 +18,11 @@ export const metadata: Metadata = {
 export default function Page() {
   const posts = getPosts(blogSource.getPages(), blogAuthors);
   const featured = getFeaturedPost(posts);
-  const feedPosts = featured ? posts.filter((post) => post !== featured) : posts;
+  const feedPosts = featured
+    ? posts.filter((post) => {
+        return post !== featured;
+      })
+    : posts;
   const author = Object.values(blogAuthors)[0];
 
   return (

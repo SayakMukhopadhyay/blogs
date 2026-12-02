@@ -15,7 +15,9 @@ export function SiteHeader({ className, ...props }: ComponentProps<'header'>) {
     navItems,
     slots,
   } = useHomeLayout();
-  const pageLinks = navItems.filter((item) => 'url' in item && item.type !== 'menu' && item.type !== 'icon');
+  const pageLinks = navItems.filter((item) => {
+    return 'url' in item && item.type !== 'menu' && item.type !== 'icon';
+  });
   const pathname = usePathname();
   const hasHomeHero = pathname === blogRoute || (process.env.NODE_ENV === 'development' && pathname === draftsRoute);
   const headerRef = useRef<HTMLElement>(null);
@@ -24,14 +26,18 @@ export function SiteHeader({ className, ...props }: ComponentProps<'header'>) {
   useEffect(() => {
     const header = headerRef.current;
     const brand = brandRef.current;
-    if (!header || !brand) return;
+    if (!header || !brand) {
+      return;
+    }
     const hero = document.getElementById('hero-brand');
     const heroRoot = hero?.closest<HTMLElement>('[data-home-hero]');
     let frame = 0;
 
     function refresh() {
       frame = 0;
-      if (!header || !brand) return;
+      if (!header || !brand) {
+        return;
+      }
       const homeTop = hasHomeHero && window.scrollY <= 0;
       header.dataset.homeTop = String(homeTop);
 
@@ -48,7 +54,9 @@ export function SiteHeader({ className, ...props }: ComponentProps<'header'>) {
       if (destination) {
         destination.inert = false;
         destination.removeAttribute('aria-hidden');
-        if ((visible ? hero : brand)?.contains(document.activeElement)) destination.focus({ preventScroll: true });
+        if ((visible ? hero : brand)?.contains(document.activeElement)) {
+          destination.focus({ preventScroll: true });
+        }
       }
       brand.inert = !visible;
       brand.setAttribute('aria-hidden', String(!visible));
@@ -59,13 +67,19 @@ export function SiteHeader({ className, ...props }: ComponentProps<'header'>) {
     }
 
     function schedule() {
-      if (!frame) frame = requestAnimationFrame(refresh);
+      if (!frame) {
+        frame = requestAnimationFrame(refresh);
+      }
     }
     const observer = new ResizeObserver(schedule);
     observer.observe(header);
-    if (hero) observer.observe(hero);
+    if (hero) {
+      observer.observe(hero);
+    }
     const heroVisibility = new MutationObserver(schedule);
-    if (heroRoot) heroVisibility.observe(heroRoot, { attributes: true, attributeFilter: ['data-hero-copy-hidden'] });
+    if (heroRoot) {
+      heroVisibility.observe(heroRoot, { attributes: true, attributeFilter: ['data-hero-copy-hidden'] });
+    }
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
     refresh();
@@ -113,11 +127,13 @@ export function SiteHeader({ className, ...props }: ComponentProps<'header'>) {
           aria-label="Pages"
           className="flex items-center gap-6 max-lg:gap-4.5 max-sm:gap-3.5 [&_a]:py-3.5 [&_a]:text-[12px] [&_a]:outline-offset-2 [&_a:hover]:underline max-sm:[&_a]:text-[11px]"
         >
-          {pageLinks.map((item, index) => (
-            <LinkItem key={index} item={item}>
-              {item.text}
-            </LinkItem>
-          ))}
+          {pageLinks.map((item, index) => {
+            return (
+              <LinkItem key={index} item={item}>
+                {item.text}
+              </LinkItem>
+            );
+          })}
         </nav>
       )}
       {slots.searchTrigger && (

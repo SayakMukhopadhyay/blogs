@@ -14,9 +14,9 @@ const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZ
 export function BlogCards({ posts, className, ...props }: ComponentProps<'div'> & { posts: BlogPost[] }) {
   return (
     <div {...props} className={cn('grid grid-cols-1 gap-2 md:grid-cols-3 xl:grid-cols-4', className)}>
-      {posts.map((post) => (
-        <BlogCard key={post.url} post={post} />
-      ))}
+      {posts.map((post) => {
+        return <BlogCard key={post.url} post={post} />;
+      })}
     </div>
   );
 }
@@ -41,8 +41,8 @@ export function BlogCard({ post }: { post: BlogPost }) {
         <p className="font-medium">{post.title}</p>
         <p className="text-sm text-fd-muted-foreground empty:hidden">{post.description}</p>
         <div className="mt-auto flex flex-row items-center pt-4">
-          {post.authors.map(
-            (author) =>
+          {post.authors.map((author) => {
+            return (
               author.image && (
                 <Image
                   key={author.name}
@@ -53,8 +53,9 @@ export function BlogCard({ post }: { post: BlogPost }) {
                   height={24}
                   className="-ms-2 size-6 rounded-full border-2 border-fd-card first:ms-0 group-hover:border-fd-accent"
                 />
-              ),
-          )}
+              )
+            );
+          })}
           {post.date && <BlogDate date={post.date} className="ms-auto text-xs text-fd-primary" />}
         </div>
       </div>
@@ -79,7 +80,9 @@ export function BlogPage({ toc, className, ...props }: BlogPageProps) {
       )}
     />
   );
-  if (!toc) return article;
+  if (!toc) {
+    return article;
+  }
 
   return (
     <TOCProvider toc={toc}>
@@ -169,20 +172,24 @@ export function BlogAuthors({ authors, className, ...props }: ComponentProps<'di
 }
 
 export function BlogTags({ tags, className, ...props }: ComponentProps<'div'> & { tags: BlogTag[] }) {
-  if (tags.length === 0) return;
+  if (tags.length === 0) {
+    return;
+  }
 
   return (
     <div {...props} className={cn('flex flex-row flex-wrap items-center gap-2', className)}>
       <TagIcon className="size-4 text-fd-muted-foreground" />
-      {tags.map((tag) => (
-        <Link
-          key={tag.slug}
-          href={tag.url}
-          className="rounded-lg bg-fd-primary px-1.5 py-0.5 font-mono text-sm text-fd-primary-foreground"
-        >
-          {tag.name}
-        </Link>
-      ))}
+      {tags.map((tag) => {
+        return (
+          <Link
+            key={tag.slug}
+            href={tag.url}
+            className="rounded-lg bg-fd-primary px-1.5 py-0.5 font-mono text-sm text-fd-primary-foreground"
+          >
+            {tag.name}
+          </Link>
+        );
+      })}
     </div>
   );
 }
@@ -209,7 +216,9 @@ export function BlogPostNav({
   className,
   ...props
 }: ComponentProps<'nav'> & { newer?: BlogPost; older?: BlogPost }) {
-  if (!newer && !older) return;
+  if (!newer && !older) {
+    return;
+  }
 
   return (
     <nav {...props} className={cn('grid gap-2 sm:grid-cols-2', className)}>
@@ -252,17 +261,19 @@ export function BlogTagCards({
 }: ComponentProps<'div'> & { tags: (BlogTag & { count: number })[] }) {
   return (
     <div {...props} className={cn('grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6', className)}>
-      {tags.map((tag) => (
-        <Link
-          key={tag.slug}
-          href={tag.url}
-          className="flex flex-row items-center gap-2 rounded-lg border bg-fd-card px-2 py-1 font-mono text-fd-card-foreground transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground"
-        >
-          <TagIcon className="size-3.5 shrink-0 text-fd-muted-foreground" />
-          <span className="font-medium">{tag.name}</span>
-          <span className="ms-auto text-sm text-fd-muted-foreground">{tag.count}</span>
-        </Link>
-      ))}
+      {tags.map((tag) => {
+        return (
+          <Link
+            key={tag.slug}
+            href={tag.url}
+            className="flex flex-row items-center gap-2 rounded-lg border bg-fd-card px-2 py-1 font-mono text-fd-card-foreground transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground"
+          >
+            <TagIcon className="size-3.5 shrink-0 text-fd-muted-foreground" />
+            <span className="font-medium">{tag.name}</span>
+            <span className="ms-auto text-sm text-fd-muted-foreground">{tag.count}</span>
+          </Link>
+        );
+      })}
     </div>
   );
 }

@@ -10,7 +10,9 @@ export function baseOptions(site: BlogSite): BaseLayoutProps {
     links: [
       ...(process.env.NODE_ENV === 'development' ? [{ text: 'Drafts', url: draftsRoute }] : []),
       { text: 'Tags', url: '/tags', active: 'nested-url' },
-      ...site.pages.map((page) => ({ text: page.title, url: page.url, active: 'url' as const })),
+      ...site.pages.map((page) => {
+        return { text: page.title, url: page.url, active: 'url' as const };
+      }),
     ],
     githubUrl: `https://github.com/${gitConfig.user}/${gitConfig.repo}`,
     themeSwitch: { enabled: false },
