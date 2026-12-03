@@ -1,14 +1,18 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
+import { HomeLayout } from 'fumadocs-ui/layouts/home';
 import { Provider } from '@/components/provider';
-import { getSiteProfile } from '@/lib/profiles';
+import { SiteFooter } from '@/components/site-footer';
+import { SiteHeader } from '@/components/site-header';
+import { baseOptions } from '@/lib/layout.shared';
+import { blogSite } from '@/lib/site';
 import '@/app/global.css';
 
 const inter = Inter({
   subsets: ['latin'],
 });
 
-const { name, description, url } = getSiteProfile();
+const { name, description, url } = blogSite;
 
 export const metadata: Metadata = {
   metadataBase: new URL(url),
@@ -40,7 +44,14 @@ export default function Layout({ children }: LayoutProps<'/'>) {
         >
           Skip to content
         </a>
-        <Provider>{children}</Provider>
+        <Provider>
+          <HomeLayout {...baseOptions(blogSite)} slots={{ header: SiteHeader }}>
+            <div id="main" tabIndex={-1} className="min-w-0 flex-1">
+              {children}
+              <SiteFooter />
+            </div>
+          </HomeLayout>
+        </Provider>
       </body>
     </html>
   );

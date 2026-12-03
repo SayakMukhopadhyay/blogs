@@ -60,3 +60,41 @@ html > body[data-scroll-locked] {
   margin-right: 0 !important;
   --removed-body-scroll-bar-size: 0 !important;
 }
+
+html:has([data-not-found-page]) {
+  scrollbar-gutter: auto;
+}
+
+body:has([data-not-found-page]) {
+  min-height: 100dvh;
+}
+
+#main:has([data-not-found-page]) {
+  display: flex;
+  flex-direction: column;
+
+  & > footer {
+    margin-top: 0;
+    padding-block: clamp(10px, 2dvh, 20px);
+    row-gap: 4px;
+    line-height: 1.5;
+  }
+}
+
+#nd-home-layout:has([data-not-found-page]) [data-site-header]:not([data-scrolled='true']) {
+  border-color: transparent;
+  background-color: transparent;
+  backdrop-filter: none;
+}
+
+[data-not-found-page] {
+  --not-found-gutter: max(56px, calc((100vw - 1600px) / 2));
+
+  @variant max-lg {
+    --not-found-gutter: 32px;
+  }
+
+  @variant max-sm {
+    --not-found-gutter: 20px;
+  }
+}

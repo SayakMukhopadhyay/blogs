@@ -38,7 +38,9 @@ export function SiteHeader({ className, ...props }: ComponentProps<'header'>) {
       if (!header || !brand) {
         return;
       }
-      const homeTop = hasHomeHero && window.scrollY <= 0;
+      const atTop = window.scrollY <= 0;
+      const homeTop = hasHomeHero && atTop;
+      header.dataset.scrolled = String(!atTop);
       header.dataset.homeTop = String(homeTop);
 
       const cutoff = header.getBoundingClientRect().bottom;

@@ -5,6 +5,8 @@ import ArticlePage, { getArticleMetadata } from '@/app/(home)/[slug]/article';
 import DraftsPage from '@/app/(home)/[slug]/drafts';
 import StandalonePage, { getStandaloneMetadata } from '@/app/(home)/[slug]/standalone';
 
+export const dynamicParams = false;
+
 const draftsSlug = draftsRoute.slice(1);
 
 function getEntry(slug: string) {

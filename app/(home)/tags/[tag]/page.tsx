@@ -9,6 +9,8 @@ import { getPosts, getTagPosts, getTags } from '@/lib/blog';
 import { blogAuthors, getSiteOpenGraph } from '@/lib/site';
 import { blogSource } from '@/lib/source';
 
+export const dynamicParams = false;
+
 export default async function Page({ params }: PageProps<'/tags/[tag]'>) {
   const { tag } = await params;
   const result = getTagPosts(getPosts(blogSource.getPages(), blogAuthors), tag);
