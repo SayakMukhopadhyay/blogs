@@ -56,13 +56,15 @@ a:hover {
   }
 }
 
-html > body[data-scroll-locked] {
-  margin-right: 0 !important;
-  --removed-body-scroll-bar-size: 0 !important;
-}
+html {
+  & > body[data-scroll-locked] {
+    margin-right: 0 !important;
+    --removed-body-scroll-bar-size: 0 !important;
+  }
 
-html:has([data-not-found-page]) {
-  scrollbar-gutter: auto;
+  &:has([data-not-found-page]) {
+    scrollbar-gutter: auto;
+  }
 }
 
 body:has([data-not-found-page]) {

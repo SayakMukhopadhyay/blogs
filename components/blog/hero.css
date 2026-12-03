@@ -56,14 +56,39 @@
     --cover-start: 17%;
     --cover-overlap: 0px;
   }
-}
 
-@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .hero-cover:not([data-hero-ready='true']) {
-    & .hero-backdrop,
-    & .hero-copy {
-      /* Reveal the static fallback after one second even if hydration fails. */
-      animation: hero-await-layout 1s step-end;
+  @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    &:not([data-hero-ready='true']) {
+      & .hero-backdrop,
+      & .hero-copy {
+        /* Reveal the static fallback after one second even if hydration fails. */
+        animation: hero-await-layout 1s step-end;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce), print {
+    &[data-hero-motion='true'] {
+      & .hero-copy-space {
+        height: auto;
+      }
+
+      & .hero-copy {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      & .hero-backdrop {
+        position: absolute;
+        inset: 0;
+        width: auto;
+        height: auto;
+        opacity: 1;
+      }
     }
   }
 }
@@ -72,30 +97,5 @@
   from,
   to {
     visibility: hidden;
-  }
-}
-
-@media (prefers-reduced-motion: reduce), print {
-  .hero-cover[data-hero-motion='true'] {
-    & .hero-copy-space {
-      height: auto;
-    }
-
-    & .hero-copy {
-      position: relative;
-      top: auto;
-      left: auto;
-      width: 100%;
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    & .hero-backdrop {
-      position: absolute;
-      inset: 0;
-      width: auto;
-      height: auto;
-      opacity: 1;
-    }
   }
 }
