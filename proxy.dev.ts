@@ -5,8 +5,8 @@ import { getContentType } from 'next/dist/server/serve-static';
 import { NextResponse, type NextRequest } from 'next/server';
 import { siteId } from '@/lib/profiles';
 
-const profilePublic = resolve(process.cwd(), 'content', siteId(), 'public');
-const exportPublic = resolve(process.cwd(), 'public');
+const profilePublic = resolve('content', siteId(), 'public');
+const exportPublic = resolve('public');
 
 async function publicFile(directory: string, segments: string[]) {
   try {
