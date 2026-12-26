@@ -50,7 +50,7 @@ jobs:
         with:
           base-ref: ${{ steps.event-range.outputs.base-ref }}
           head-ref: ${{ steps.event-range.outputs.head-ref }}
-          pattern: '^(?:\.github/(?:scripts/Resolve-DeliveryEventRange\.ps1|workflows/(?:deploy|detect-delivery-changes|deliver-blogs|pipeline|prepare-blogs)\.yaml)|\.dockerignore|\.nvmrc|\.prettier(?:ignore|rc\.json)|Dockerfile|nginx\.conf|package(?:-lock)?\.json|(?:eslint|next|postcss)\.config\.js|source\.config\.ts|tsconfig\.json|(?:app|components|lib)/.+)$'
+          pattern: '^(?:\.github/(?:scripts/Resolve-DeliveryEventRange\.ps1|workflows/(?:deploy|detect-delivery-changes|deliver-blogs|pipeline|prepare-blogs)\.yaml)|\.dockerignore|\.nvmrc|\.prettier(?:ignore|rc\.json)|Containerfile|nginx\.conf|package(?:-lock)?\.json|(?:eslint|next|postcss)\.config\.js|source\.config\.ts|tsconfig\.json|(?:app|components|lib)/.+)$'
 
       - id: cmdrgarud-blog
         name: Detect CMDR Garud content changes

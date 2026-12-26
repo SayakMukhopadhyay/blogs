@@ -141,7 +141,7 @@ GitHub Actions validates each selected site, builds an image from the same sourc
 
 ### Kubernetes delivery
 
-[prepare-blogs.yaml](.github/workflows/prepare-blogs.yaml) builds one image per profile using the root [Dockerfile](Dockerfile). The image packages that profile's static export and serves it with unprivileged NGINX on port `8080`, with a health probe at `/healthz`.
+[prepare-blogs.yaml](.github/workflows/prepare-blogs.yaml) builds one image per profile using the root [Containerfile](Containerfile). The image packages that profile's static export and serves it with unprivileged NGINX on port `8080`, with a health probe at `/healthz`.
 
 Set the shared Azure variables once under **Settings → Secrets and variables → Actions → Variables**. If a variable is missing at repository scope, use its current value from the `blogs` environment.
 
@@ -171,7 +171,7 @@ Publishing queues by site. Landscape writes share a queue across Blogs runs. The
 To build and run an image locally, set `BLOG_SITE` to the profile ID.
 
 ```sh
-docker buildx build --build-arg BLOG_SITE=sayakm-me --load --tag blogs/sayakm-me:local .
+docker buildx build --file Containerfile --build-arg BLOG_SITE=sayakm-me --load --tag blogs/sayakm-me:local .
 docker run --rm --read-only --tmpfs /tmp:rw,mode=1777 --publish 127.0.0.1:8080:8080 blogs/sayakm-me:local
 ```
 
